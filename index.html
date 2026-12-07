@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Le Code Bar — Saumur | Vin Chaud Épicé</title>
-  <meta name="description" content="Le Code Bar à Saumur : Vin Chaud Épicé 20CL à 4€ — La chaleur des fêtes dans votre verre.">
+  <title>Le Code Bar — Saumur | Vin Chaud Épicé &amp; Carte</title>
+  <meta name="description" content="Le Code Bar à Saumur : Vin Chaud Épicé 20CL à 4€ et carte des boissons au comptoir.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,6 +131,7 @@
       border: 1px solid rgba(212, 163, 89, 0.38); border-radius: 18px;
       max-width: 600px; width: 100%; padding: 32px; position: relative;
       box-shadow: 0 20px 60px rgba(0,0,0,0.95), 0 0 35px rgba(212, 163, 89, 0.15);
+      max-height: 92vh; overflow-y: auto;
     }
 
     .pin-display-box { width: 100%; max-width: 240px; margin: 15px auto 20px auto; background: #040405; border: 1px solid rgba(212, 163, 89, 0.4); border-radius: 12px; padding: 12px; }
@@ -141,15 +142,48 @@
     .numpad-btn { aspect-ratio: 1; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(212, 163, 89, 0.25); border-radius: 12px; color: #fff; font-family: var(--font-tech); font-size: 18px; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .numpad-btn:hover { background: rgba(212, 163, 89, 0.2); border-color: var(--gold-bright); }
 
-    .admin-grid { display: grid; grid-template-columns: 210px 1fr; gap: 18px; margin-top: 15px; }
+    .admin-grid { display: grid; grid-template-columns: 220px 1fr; gap: 18px; margin-top: 15px; }
     @media (max-width: 768px) { .admin-grid { grid-template-columns: 1fr; } }
     .admin-sidebar { display: flex; flex-direction: column; gap: 6px; }
     .admin-module-btn { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 163, 89, 0.15); color: var(--grey-light); text-align: left; padding: 11px 14px; border-radius: 8px; font-size: 13px; cursor: pointer; }
     .admin-module-btn.active { background: rgba(212, 163, 89, 0.18); border-color: var(--gold); color: #fff; }
     .admin-textarea { width: 100%; height: 290px; background-color: #040405; color: #64d2ff; font-family: 'Consolas', monospace; font-size: 12px; padding: 14px; border: 1px solid rgba(212, 163, 89, 0.25); border-radius: 8px; resize: vertical; outline: none; }
-    .admin-btn-group { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
-    .admin-save-btn { background: var(--gold); color: #08080a; padding: 10px 18px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .admin-reset-btn { background: transparent; color: #ff5555; border: 1px solid rgba(255, 85, 85, 0.35); padding: 10px 14px; border-radius: 8px; cursor: pointer; }
+    .admin-btn-group { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 10px; }
+    .admin-save-btn { background: var(--gold); color: #08080a; padding: 10px 18px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
+    .admin-secondary-btn { background: rgba(212, 163, 89, 0.15); color: var(--gold-bright); border: 1px solid rgba(212, 163, 89, 0.45); padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .admin-reset-btn { background: transparent; color: #ff5555; border: 1px solid rgba(255, 85, 85, 0.35); padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+
+    /* Éditeur visuel de la Carte dans l'Admin */
+    .carte-editor-panel { display: none; flex-direction: column; gap: 14px; max-height: 440px; overflow-y: auto; padding-right: 4px; }
+    .carte-editor-panel.active { display: flex; }
+    .editor-cat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 163, 89, 0.28);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .editor-cat-header { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .editor-input {
+      background: #060608; border: 1px solid rgba(212, 163, 89, 0.28);
+      color: #fff; border-radius: 7px; padding: 8px 10px; font-family: var(--font-main); font-size: 12px; width: 100%;
+    }
+    .editor-input:focus { outline: none; border-color: var(--gold-bright); }
+    .editor-item-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1.5fr 0.7fr 0.7fr 0.8fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(255,255,255,0.08);
+    }
+    @media (max-width: 768px) {
+      .editor-item-row { grid-template-columns: 1fr 1fr; }
+    }
+    .editor-del-btn {
+      background: rgba(255, 85, 85, 0.14); border: 1px solid rgba(255, 85, 85, 0.4);
+      color: #ff8888; border-radius: 7px; padding: 7px 10px; cursor: pointer; font-size: 11px;
+    }
 
     footer { border-top: 1px solid rgba(212, 163, 89, 0.2); padding: 14px 20px; color: var(--grey-light); font-size: 11px; background: var(--bg-charcoal); }
     .footer-content { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
@@ -304,7 +338,202 @@
     @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
     /* =====================================================================
-       [BLOC CARTE — CSS] STYLES DÉDIÉS À LA PAGE CARTE
+       [BLOC CARTE — CSS] CARTE DU COMPTOIR À L'IMAGE DU SITE
+       ===================================================================== */
+    .carte-stage {
+      position: relative;
+      overflow: hidden;
+      padding: 40px 24px 34px 24px;
+      border-radius: 26px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(212, 163, 89, 0.2) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(140, 28, 38, 0.18) 0%, transparent 45%),
+        linear-gradient(175deg, #161316 0%, #09090c 100%);
+      border: 1.5px solid rgba(212, 163, 89, 0.45);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.9), inset 0 0 55px rgba(212, 163, 89, 0.1);
+    }
+
+    .carte-hero {
+      text-align: center;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 2;
+    }
+    .carte-hero-title {
+      font-family: var(--font-tech);
+      font-size: clamp(22px, 3.5vw, 34px);
+      letter-spacing: 3px;
+      background: linear-gradient(180deg, #fff8e2 0%, #d4a359 58%, #9e712e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 16px rgba(212, 163, 89, 0.45));
+    }
+    .carte-hero-script {
+      font-family: var(--font-magic);
+      font-size: clamp(34px, 5vw, 50px);
+      color: #ffffff;
+      text-shadow: 0 0 22px rgba(250, 224, 168, 0.7), 0 4px 10px rgba(0,0,0,0.85);
+      margin-top: -4px;
+      line-height: 1.15;
+    }
+
+    .carte-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 22px 0 30px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .carte-filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 163, 89, 0.28);
+      color: var(--grey-light);
+      padding: 9px 16px;
+      border-radius: 30px;
+      font-family: var(--font-main);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .carte-filter-btn:hover,
+    .carte-filter-btn.active {
+      background: linear-gradient(90deg, rgba(212, 163, 89, 0.28), rgba(250, 224, 168, 0.2));
+      border-color: var(--gold-bright);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(212, 163, 89, 0.25);
+    }
+
+    .carte-sections-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .carte-category-block {
+      background: rgba(14, 14, 18, 0.86);
+      border: 1px solid rgba(212, 163, 89, 0.3);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .carte-category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(212, 163, 89, 0.25);
+    }
+    .carte-category-title {
+      font-family: var(--font-tech);
+      font-size: clamp(13px, 2vw, 16px);
+      color: var(--gold-bright);
+      letter-spacing: 1.5px;
+    }
+    .carte-category-count {
+      font-size: 11px;
+      color: var(--grey-light);
+      background: rgba(212, 163, 89, 0.12);
+      border: 1px solid rgba(212, 163, 89, 0.3);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .carte-items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .carte-item-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(26, 24, 28, 0.92), rgba(14, 14, 18, 0.96));
+      border: 1px solid rgba(212, 163, 89, 0.22);
+      transition: var(--transition);
+    }
+    .carte-item-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(250, 224, 168, 0.65);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), 0 0 22px rgba(212, 163, 89, 0.16);
+    }
+    .carte-item-card.featured {
+      background: radial-gradient(circle at 15% 20%, rgba(165, 32, 42, 0.35), rgba(18, 16, 20, 0.96));
+      border: 1.5px solid rgba(250, 224, 168, 0.6);
+      box-shadow: 0 10px 28px rgba(212, 163, 89, 0.14);
+    }
+
+    .carte-item-info { flex: 1; min-width: 0; }
+    .carte-item-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .carte-item-name { font-size: 16px; font-weight: 700; color: #ffffff; }
+    .carte-item-badge {
+      font-family: var(--font-tech);
+      font-size: 8px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: rgba(250, 224, 168, 0.18);
+      color: var(--gold-bright);
+      border: 1px solid rgba(250, 224, 168, 0.5);
+    }
+    .carte-item-desc { font-size: 12px; color: var(--grey-light); line-height: 1.45; }
+
+    .carte-price-pill {
+      flex-shrink: 0;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f4efe6 100%);
+      color: #1a1a1a;
+      border-radius: 12px;
+      padding: 8px 13px;
+      min-width: 78px;
+      border: 1px solid rgba(212, 163, 89, 0.75);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+    .carte-price-format {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #4a453d;
+      text-transform: uppercase;
+    }
+    .carte-price-value {
+      display: block;
+      font-size: 19px;
+      font-weight: 700;
+      color: #b58338;
+      line-height: 1.15;
+    }
+
+    .carte-footer-note {
+      margin-top: 26px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 163, 89, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--grey-light);
+    }
+
+    /* =====================================================================
+       [BLOC BOUTIQUE / FDJ / SERVICES / CONTACT — CSS]
        ===================================================================== */
     .construction-container {
       text-align: center; padding: 50px 20px; display: flex; flex-direction: column; align-items: center;
@@ -315,21 +544,6 @@
     .cyber-loader-ring:nth-child(2) { inset: 8px; border-top-color: transparent; border-bottom-color: var(--gold-bright); animation: spin 1.2s linear infinite reverse; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
 
-    /* =====================================================================
-       [BLOC BOUTIQUE — CSS] STYLES DÉDIÉS À LA PAGE BOUTIQUE
-       ===================================================================== */
-
-    /* =====================================================================
-       [BLOC FDJ — CSS] STYLES DÉDIÉS À LA PAGE ESPACE FDJ
-       ===================================================================== */
-
-    /* =====================================================================
-       [BLOC SERVICES — CSS] STYLES DÉDIÉS À LA PAGE SERVICES
-       ===================================================================== */
-
-    /* =====================================================================
-       [BLOC CONTACT — CSS] STYLES DÉDIÉS À LA PAGE CONTACT
-       ===================================================================== */
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 24px; }
     .info-card { background: var(--bg-card); border: 1px solid rgba(212, 163, 89, 0.25); border-radius: 16px; padding: 24px; }
     .info-card h3 { font-size: 17px; color: var(--gold-bright); margin: 10px 0 8px 0; }
@@ -397,7 +611,7 @@
   </div>
 
   <!-- ===================================================================
-       [BLOC ACCUEIL — HTML] REMPLACE UNIQUEMENT CE TEMPLATE POUR L'ACCUEIL
+       [BLOC ACCUEIL — HTML] PAGE D'ACCUEIL VIN CHAUD ÉPICÉ
        =================================================================== -->
   <template id="tpl-accueil">
     <section class="fairy-stage">
@@ -457,8 +671,9 @@
             <li>🥂 À consommer avec modération</li>
           </ul>
 
-          <div style="margin-top: 6px;">
-            <button class="cyber-btn" onclick="showModule('contact', document.querySelectorAll('.nav-link')[5])">📍 Venir au Code Bar à Saumur</button>
+          <div style="margin-top: 6px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="cyber-btn" onclick="showModule('carte', document.querySelectorAll('.nav-link')[1])">🍹 Voir toute la Carte</button>
+            <button class="cyber-btn" style="background: transparent; color: var(--gold-bright); border: 1px solid rgba(212,163,89,0.5);" onclick="showModule('contact', document.querySelectorAll('.nav-link')[5])">📍 Venir à Saumur</button>
           </div>
         </div>
       </div>
@@ -472,32 +687,37 @@
           <span class="status-dot"></span>
           <strong style="color:#fff;">Le Code Bar</strong> — Bar, Tabac, FDJ &amp; services de proximité à Saumur.
         </div>
-        <button class="cyber-btn" onclick="showModule('carte', document.querySelectorAll('.nav-link')[1])">🍹 Voir la Carte</button>
+        <button class="cyber-btn" onclick="showModule('carte', document.querySelectorAll('.nav-link')[1])">🍹 Ouvrir la Carte</button>
       </div>
     </section>
   </template>
 
   <!-- ===================================================================
-       [BLOC CARTE — HTML] REMPLACE UNIQUEMENT CE TEMPLATE POUR LA CARTE
+       [BLOC CARTE — HTML] STRUCTURE DE LA CARTE DYNAMIQUE
        =================================================================== -->
   <template id="tpl-carte">
-    <div class="construction-container">
-      <div class="cyber-loader">
-        <div class="cyber-loader-ring"></div>
-        <div class="cyber-loader-ring"></div>
-        <span style="font-family: var(--font-tech); font-size: 11px; color: var(--gold-bright);">WIP</span>
+    <section class="carte-stage">
+      <div class="carte-hero">
+        <div class="cyber-badge">AU COMPTOIR • SAUMUR</div>
+        <h2 class="carte-hero-title">LA CARTE DU CODE BAR</h2>
+        <div class="carte-hero-script">Boissons chaudes, fraîcheurs &amp; instants conviviaux</div>
+        <p style="color: var(--grey-light); max-width: 600px; margin: 10px auto 0 auto; font-size: 14px; line-height: 1.5;">
+          Retrouvez nos boissons servies au comptoir. Les tarifs affichés sont indicatifs et modifiables à tout moment depuis l'espace gestion.
+        </p>
       </div>
-      <div class="cyber-badge">ESPACE BAR</div>
-      <h2 style="font-size: 24px; color: #fff; margin-bottom: 10px;">Carte &amp; Boissons</h2>
-      <p style="color: var(--grey-light); max-width: 480px; font-size: 14px; line-height: 1.5; margin-bottom: 22px;">
-        Cette rubrique est en cours de préparation. Retrouvez notre Vin Chaud Épicé directement sur l'accueil ou passez nous voir au comptoir à Saumur.
-      </p>
-      <button class="cyber-btn" onclick="showModule('accueil', document.querySelector('.nav-link'))">🍷 Retour à l'accueil</button>
-    </div>
+
+      <div id="carte-filter-bar" class="carte-filter-bar"></div>
+      <div id="carte-sections-wrap" class="carte-sections-wrap"></div>
+
+      <div class="carte-footer-note">
+        <div>🥂 L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Prix TTC service compris.</div>
+        <button class="cyber-btn" onclick="showModule('accueil', document.querySelector('.nav-link'))">🍷 Retour à l'accueil</button>
+      </div>
+    </section>
   </template>
 
   <!-- ===================================================================
-       [BLOC BOUTIQUE — HTML] REMPLACE UNIQUEMENT CE TEMPLATE POUR LA BOUTIQUE
+       [BLOC BOUTIQUE — HTML]
        =================================================================== -->
   <template id="tpl-boutique">
     <div class="construction-container">
@@ -516,7 +736,7 @@
   </template>
 
   <!-- ===================================================================
-       [BLOC FDJ — HTML] REMPLACE UNIQUEMENT CE TEMPLATE POUR L'ESPACE FDJ
+       [BLOC FDJ — HTML]
        =================================================================== -->
   <template id="tpl-fdj">
     <div class="construction-container">
@@ -535,7 +755,7 @@
   </template>
 
   <!-- ===================================================================
-       [BLOC SERVICES — HTML] REMPLACE UNIQUEMENT CE TEMPLATE POUR LES SERVICES
+       [BLOC SERVICES — HTML]
        =================================================================== -->
   <template id="tpl-services">
     <div class="construction-container">
@@ -554,7 +774,7 @@
   </template>
 
   <!-- ===================================================================
-       [BLOC CONTACT — HTML] REMPLACE UNIQUEMENT CE TEMPLATE POUR CONTACT
+       [BLOC CONTACT — HTML]
        =================================================================== -->
   <template id="tpl-contact">
     <div class="construction-container" style="text-align: left; align-items: stretch;">
@@ -581,7 +801,7 @@
   </template>
 
   <!-- ===================================================================
-       [BLOC POP-UP ÂGE — HTML] REMPLACE UNIQUEMENT CE TEMPLATE POUR +18
+       [BLOC POP-UP ÂGE — HTML]
        =================================================================== -->
   <template id="tpl-age">
     <div class="pedago-shield">🔞</div>
@@ -662,26 +882,47 @@
   </div>
 
   <div class="modal-overlay" id="modal-admin">
-    <div class="modal-container" style="max-width: 880px;">
+    <div class="modal-container" style="max-width: 980px;">
       <button onclick="closeAdmin()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--grey-light); font-size: 18px; cursor: pointer;">✕</button>
       <div class="cyber-badge">CONSOLE CONCEPTEUR — LILYLAN CONCEPT</div>
-      <h2 style="font-size: 20px; color: #fff; margin-bottom: 6px;">Gestionnaire de Modules HTML</h2>
+      <h2 style="font-size: 20px; color: #fff; margin-bottom: 6px;">Gestionnaire de Contenu &amp; Carte</h2>
       <div class="admin-grid">
         <div class="admin-sidebar">
-          <button class="admin-module-btn active" onclick="selectAdminModule('accueil', this)">🍷 Accueil (Vin Chaud)</button>
-          <button class="admin-module-btn" onclick="selectAdminModule('carte', this)">🍹 Carte & Boissons</button>
-          <button class="admin-module-btn" onclick="selectAdminModule('boutique', this)">🛍️ Boutique</button>
-          <button class="admin-module-btn" onclick="selectAdminModule('fdj', this)">🍀 Espace FDJ</button>
-          <button class="admin-module-btn" onclick="selectAdminModule('services', this)">🛠️ Services</button>
-          <button class="admin-module-btn" onclick="selectAdminModule('contact', this)">📍 Contact & Infos</button>
-          <button class="admin-module-btn" onclick="selectAdminModule('age', this)">🔞 Pop-up Majorité</button>
+          <button class="admin-module-btn active" onclick="selectAdminCarteEditor(this)">🍹 Éditeur Carte (Produits &amp; Prix)</button>
+          <button class="admin-module-btn" onclick="selectAdminModule('accueil', this)">🍷 HTML Accueil</button>
+          <button class="admin-module-btn" onclick="selectAdminModule('carte', this)">📄 HTML Carte</button>
+          <button class="admin-module-btn" onclick="selectAdminModule('boutique', this)">🛍️ HTML Boutique</button>
+          <button class="admin-module-btn" onclick="selectAdminModule('fdj', this)">🍀 HTML Espace FDJ</button>
+          <button class="admin-module-btn" onclick="selectAdminModule('services', this)">🛠️ HTML Services</button>
+          <button class="admin-module-btn" onclick="selectAdminModule('contact', this)">📍 HTML Contact</button>
+          <button class="admin-module-btn" onclick="selectAdminModule('age', this)">🔞 HTML Pop-up +18</button>
           <button style="margin-top:12px; background: rgba(255, 85, 85, 0.12); border: 1px solid #ff5555; color: #ff5555; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer;" onclick="forceResetAgeSecurity()">🔒 Tester verrouillage âge</button>
         </div>
+
         <div>
-          <textarea id="admin-code-input" class="admin-textarea" spellcheck="false"></textarea>
-          <div class="admin-btn-group">
-            <button class="admin-reset-btn" onclick="confirmResetModule()">Réinitialiser la page</button>
-            <button class="admin-save-btn" onclick="saveModule()">⚡ Publier les modifications</button>
+          <!-- PANNEAU 1 : ÉDITEUR VISUEL PRODUITS & PRIX -->
+          <div id="admin-carte-visual" class="carte-editor-panel active">
+            <div style="font-size: 12px; color: var(--grey-light); line-height: 1.45;">
+              Modifie tes catégories, noms de boissons, descriptions, formats et prix ci-dessous. Clique sur <strong style="color:#fff;">Appliquer sur la Carte</strong> pour enregistrer.
+            </div>
+            <div id="carte-editor-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+            <div>
+              <button class="admin-secondary-btn" onclick="addCarteCategory()">+ Ajouter une catégorie</button>
+            </div>
+            <div class="admin-btn-group">
+              <button class="admin-reset-btn" onclick="confirmResetCarteData()">Réinitialiser les tarifs</button>
+              <button class="admin-secondary-btn" onclick="copyCarteConfigForGithub()">📋 Copier le code pour GitHub</button>
+              <button class="admin-save-btn" onclick="saveCarteVisualEditor()">⚡ Appliquer sur la Carte</button>
+            </div>
+          </div>
+
+          <!-- PANNEAU 2 : ÉDITEUR HTML DES MODULES -->
+          <div id="admin-html-editor" style="display:none;">
+            <textarea id="admin-code-input" class="admin-textarea" spellcheck="false"></textarea>
+            <div class="admin-btn-group">
+              <button class="admin-reset-btn" onclick="confirmResetModule()">Réinitialiser la page</button>
+              <button class="admin-save-btn" onclick="saveModule()">⚡ Publier les modifications</button>
+            </div>
           </div>
         </div>
       </div>
@@ -689,47 +930,75 @@
   </div>
 
   <script>
-    const PAGES_HTML = {};
+    /* =====================================================================
+       [DONNÉES DE LA CARTE — MODIFIABLES ICI OU VIA L'ADMIN PIN 1234]
+       ===================================================================== */
+    const DEFAULT_CARTE_DATA = [
+      {
+        categorie: "🍷 Spécial Hiver & Fêtes",
+        items: [
+          {
+            nom: "Vin Chaud Épicé",
+            detail: "Orange fraîche, bâtons de cannelle & étoile de badiane",
+            format: "20CL",
+            prix: "4,00 €",
+            badge: "À LA UNE",
+            featured: true
+          }
+        ]
+      },
+      {
+        categorie: "☕ Boissons Chaudes",
+        items: [
+          { nom: "Café Espresso / Allongé", detail: "Torréfaction traditionnelle au comptoir", format: "Tasse", prix: "1,60 €", badge: "", featured: false },
+          { nom: "Café Noisette / Décaféiné", detail: "Avec une pointe de lait chaud", format: "Tasse", prix: "1,80 €", badge: "", featured: false },
+          { nom: "Grand Crème / Cappuccino", detail: "Mousse de lait onctueuse", format: "Bol", prix: "3,00 €", badge: "", featured: false },
+          { nom: "Chocolat Chaud", detail: "Douceur réconfortante", format: "Tasse", prix: "3,20 €", badge: "", featured: false },
+          { nom: "Thé ou Infusion", detail: "Sélection parfumée", format: "Tasse", prix: "2,80 €", badge: "", featured: false }
+        ]
+      },
+      {
+        categorie: "🍺 Bières & Pressions",
+        items: [
+          { nom: "Bière Blonde Pression", detail: "Servie bien fraîche au comptoir", format: "25CL", prix: "3,20 €", badge: "", featured: false },
+          { nom: "Bière Blonde Pression", detail: "Grand format convivial", format: "50CL", prix: "6,00 €", badge: "", featured: false },
+          { nom: "Monaco / Panaché", detail: "Pression, limonade ou grenadine", format: "25CL", prix: "3,40 €", badge: "", featured: false },
+          { nom: "Bière Bouteille Spéciale", detail: "Sélection du moment au frais", format: "33CL", prix: "4,50 €", badge: "", featured: false }
+        ]
+      },
+      {
+        categorie: "🥤 Softs, Jus & Eaux",
+        items: [
+          { nom: "Sodas & Colas", detail: "Coca-Cola, Orangina, Schweppes, Ice Tea", format: "33CL", prix: "3,00 €", badge: "", featured: false },
+          { nom: "Jus de Fruits", detail: "Orange, pomme, ananas, abricot", format: "25CL", prix: "3,00 €", badge: "", featured: false },
+          { nom: "Diabolo / Sirop à l'eau", detail: "Menthe, grenadine, fraise, pêche", format: "25CL", prix: "2,20 €", badge: "", featured: false },
+          { nom: "Eau Minérale Plate ou Gazeuse", detail: "Servie fraîche", format: "50CL", prix: "2,50 €", badge: "", featured: false }
+        ]
+      },
+      {
+        categorie: "🥂 Vins & Apéritifs",
+        items: [
+          { nom: "Verre de Vin de Loire", detail: "Rouge, blanc ou rosé de la région", format: "12,5CL", prix: "3,20 €", badge: "LOCAL", featured: false },
+          { nom: "Kir Classique", detail: "Vin blanc & crème de cassis, mûre ou pêche", format: "12,5CL", prix: "3,50 €", badge: "", featured: false },
+          { nom: "Pastis / Ricard", detail: "Servi avec carafe d'eau fraîche", format: "2CL", prix: "2,80 €", badge: "", featured: false }
+        ]
+      }
+    ];
+
+    const PAGES_HTML = {
+      accueil: document.getElementById('tpl-accueil').innerHTML,
+      carte: document.getElementById('tpl-carte').innerHTML,
+      boutique: document.getElementById('tpl-boutique').innerHTML,
+      fdj: document.getElementById('tpl-fdj').innerHTML,
+      services: document.getElementById('tpl-services').innerHTML,
+      contact: document.getElementById('tpl-contact').innerHTML,
+      age: document.getElementById('tpl-age').innerHTML
+    };
 
     /* =====================================================================
-       [BLOC ACCUEIL — JS] CHARGEMENT DE LA PAGE ACCUEIL
+       [BLOC COMMUN — JS] VERSIONING, CARTE DYNAMIQUE, NAVIGATION & ADMIN
        ===================================================================== */
-    PAGES_HTML.accueil = document.getElementById('tpl-accueil').innerHTML;
-
-    /* =====================================================================
-       [BLOC CARTE — JS] CHARGEMENT DE LA PAGE CARTE
-       ===================================================================== */
-    PAGES_HTML.carte = document.getElementById('tpl-carte').innerHTML;
-
-    /* =====================================================================
-       [BLOC BOUTIQUE — JS] CHARGEMENT DE LA PAGE BOUTIQUE
-       ===================================================================== */
-    PAGES_HTML.boutique = document.getElementById('tpl-boutique').innerHTML;
-
-    /* =====================================================================
-       [BLOC FDJ — JS] CHARGEMENT DE LA PAGE ESPACE FDJ
-       ===================================================================== */
-    PAGES_HTML.fdj = document.getElementById('tpl-fdj').innerHTML;
-
-    /* =====================================================================
-       [BLOC SERVICES — JS] CHARGEMENT DE LA PAGE SERVICES
-       ===================================================================== */
-    PAGES_HTML.services = document.getElementById('tpl-services').innerHTML;
-
-    /* =====================================================================
-       [BLOC CONTACT — JS] CHARGEMENT DE LA PAGE CONTACT
-       ===================================================================== */
-    PAGES_HTML.contact = document.getElementById('tpl-contact').innerHTML;
-
-    /* =====================================================================
-       [BLOC POP-UP ÂGE — JS] CHARGEMENT DU POP-UP +18
-       ===================================================================== */
-    PAGES_HTML.age = document.getElementById('tpl-age').innerHTML;
-
-    /* =====================================================================
-       [BLOC COMMUN — JS] NAVIGATION, ÂGE, PIN & CONSOLE ADMIN
-       ===================================================================== */
-    const SITE_VERSION = "v3.2-vin-chaud-jpg";
+    const SITE_VERSION = "v4.0-carte-design";
     if (localStorage.getItem('site_version') !== SITE_VERSION) {
       Object.keys(PAGES_HTML).forEach(k => localStorage.removeItem(`mod_${k}`));
       localStorage.setItem('site_version', SITE_VERSION);
@@ -737,7 +1006,77 @@
 
     let currentAdminKey = 'accueil';
     let currentPinInput = "";
+    let activeCarteFilter = "ALL";
+    let draftCarteData = [];
     const SECRET_PIN = "1234";
+
+    function getCarteData() {
+      try {
+        const saved = localStorage.getItem('codebar_carte_data');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CARTE_DATA));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderCarteView(filterCat = activeCarteFilter) {
+      activeCarteFilter = filterCat;
+      const filterBar = document.getElementById('carte-filter-bar');
+      const sectionsWrap = document.getElementById('carte-sections-wrap');
+      if (!filterBar || !sectionsWrap) return;
+
+      const data = getCarteData();
+
+      let filtersHtml = `<button class="carte-filter-btn ${filterCat === 'ALL' ? 'active' : ''}" onclick="renderCarteView('ALL')">✨ Toute la Carte</button>`;
+      data.forEach((cat, idx) => {
+        const key = String(idx);
+        filtersHtml += `<button class="carte-filter-btn ${filterCat === key ? 'active' : ''}" onclick="renderCarteView('${key}')">${escapeHtml(cat.categorie)}</button>`;
+      });
+      filterBar.innerHTML = filtersHtml;
+
+      let sectionsHtml = '';
+      data.forEach((cat, idx) => {
+        if (filterCat !== 'ALL' && filterCat !== String(idx)) return;
+        const items = Array.isArray(cat.items) ? cat.items : [];
+        sectionsHtml += `
+          <div class="carte-category-block">
+            <div class="carte-category-header">
+              <h3 class="carte-category-title">${escapeHtml(cat.categorie)}</h3>
+              <span class="carte-category-count">${items.length} produit${items.length > 1 ? 's' : ''}</span>
+            </div>
+            <div class="carte-items-grid">
+              ${items.map(item => `
+                <div class="carte-item-card ${item.featured ? 'featured' : ''}">
+                  <div class="carte-item-info">
+                    <div class="carte-item-top">
+                      <span class="carte-item-name">${escapeHtml(item.nom)}</span>
+                      ${item.badge ? `<span class="carte-item-badge">${escapeHtml(item.badge)}</span>` : ''}
+                    </div>
+                    ${item.detail ? `<div class="carte-item-desc">${escapeHtml(item.detail)}</div>` : ''}
+                  </div>
+                  <div class="carte-price-pill">
+                    ${item.format ? `<span class="carte-price-format">${escapeHtml(item.format)}</span>` : ''}
+                    <span class="carte-price-value">${escapeHtml(item.prix)}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      sectionsWrap.innerHTML = sectionsHtml;
+    }
 
     function showToast(msg, type = 'info') {
       const container = document.getElementById('toast-container');
@@ -776,6 +1115,7 @@
       if (target) {
         target.innerHTML = localStorage.getItem(`mod_${key}`) || PAGES_HTML[key] || '';
         target.classList.add('active');
+        if (key === 'carte') renderCarteView('ALL');
       }
       document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
       if (linkEl) linkEl.classList.add('active');
@@ -845,9 +1185,8 @@
     }
 
     function openAdmin() {
-      currentAdminKey = 'accueil';
-      document.querySelectorAll('.admin-module-btn').forEach((btn, i) => btn.classList.toggle('active', i === 0));
-      document.getElementById('admin-code-input').value = localStorage.getItem(`mod_${currentAdminKey}`) || PAGES_HTML[currentAdminKey] || '';
+      const firstBtn = document.querySelector('.admin-module-btn');
+      selectAdminCarteEditor(firstBtn);
       document.getElementById('modal-admin').classList.add('active');
     }
 
@@ -855,10 +1194,104 @@
       document.getElementById('modal-admin').classList.remove('active');
     }
 
+    function selectAdminCarteEditor(btnEl) {
+      document.querySelectorAll('.admin-module-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('admin-html-editor').style.display = 'none';
+      const panel = document.getElementById('admin-carte-visual');
+      panel.classList.add('active');
+      draftCarteData = getCarteData();
+      renderCarteEditorForm();
+    }
+
+    function renderCarteEditorForm() {
+      const container = document.getElementById('carte-editor-list');
+      if (!container) return;
+
+      container.innerHTML = draftCarteData.map((cat, cIdx) => `
+        <div class="editor-cat-box">
+          <div class="editor-cat-header">
+            <input class="editor-input" style="font-weight:700; color:var(--gold-bright);" value="${escapeHtml(cat.categorie)}" placeholder="Nom de la catégorie" onchange="updateCarteCat(${cIdx}, this.value)">
+            <button class="admin-secondary-btn" style="white-space:nowrap;" onclick="addCarteItem(${cIdx})">+ Produit</button>
+            <button class="editor-del-btn" onclick="deleteCarteCat(${cIdx})" title="Supprimer catégorie">✕</button>
+          </div>
+          ${(cat.items || []).map((item, iIdx) => `
+            <div class="editor-item-row">
+              <input class="editor-input" value="${escapeHtml(item.nom)}" placeholder="Produit" onchange="updateCarteField(${cIdx}, ${iIdx}, 'nom', this.value)">
+              <input class="editor-input" value="${escapeHtml(item.detail)}" placeholder="Description" onchange="updateCarteField(${cIdx}, ${iIdx}, 'detail', this.value)">
+              <input class="editor-input" value="${escapeHtml(item.format)}" placeholder="Format (20CL)" onchange="updateCarteField(${cIdx}, ${iIdx}, 'format', this.value)">
+              <input class="editor-input" style="color:var(--gold-bright); font-weight:700;" value="${escapeHtml(item.prix)}" placeholder="Prix (4,00 €)" onchange="updateCarteField(${cIdx}, ${iIdx}, 'prix', this.value)">
+              <input class="editor-input" value="${escapeHtml(item.badge)}" placeholder="Badge (opt.)" onchange="updateCarteField(${cIdx}, ${iIdx}, 'badge', this.value)">
+              <button class="editor-del-btn" onclick="deleteCarteItem(${cIdx}, ${iIdx})" title="Supprimer produit">🗑</button>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function updateCarteCat(cIdx, val) { draftCarteData[cIdx].categorie = val; }
+    function updateCarteField(cIdx, iIdx, field, val) { draftCarteData[cIdx].items[iIdx][field] = val; }
+
+    function addCarteCategory() {
+      draftCarteData.push({
+        categorie: "✨ Nouvelle Catégorie",
+        items: [{ nom: "Nouveau produit", detail: "Description au comptoir", format: "25CL", prix: "3,50 €", badge: "", featured: false }]
+      });
+      renderCarteEditorForm();
+    }
+
+    function deleteCarteCat(cIdx) {
+      draftCarteData.splice(cIdx, 1);
+      renderCarteEditorForm();
+    }
+
+    function addCarteItem(cIdx) {
+      draftCarteData[cIdx].items.push({ nom: "Nouveau produit", detail: "", format: "25CL", prix: "3,00 €", badge: "", featured: false });
+      renderCarteEditorForm();
+    }
+
+    function deleteCarteItem(cIdx, iIdx) {
+      draftCarteData[cIdx].items.splice(iIdx, 1);
+      renderCarteEditorForm();
+    }
+
+    function saveCarteVisualEditor() {
+      localStorage.setItem('codebar_carte_data', JSON.stringify(draftCarteData));
+      renderCarteView(activeCarteFilter);
+      showToast('Carte mise à jour avec vos produits et prix !', 'success');
+    }
+
+    function confirmResetCarteData() {
+      showCustomDialog(
+        'Réinitialiser la Carte',
+        'Restaurer les produits et tarifs par défaut ?',
+        () => {
+          localStorage.removeItem('codebar_carte_data');
+          draftCarteData = getCarteData();
+          renderCarteEditorForm();
+          renderCarteView('ALL');
+          showToast('Carte réinitialisée aux tarifs par défaut.', 'success');
+        }
+      );
+    }
+
+    function copyCarteConfigForGithub() {
+      const codeBlock = `const DEFAULT_CARTE_DATA = ${JSON.stringify(draftCarteData, null, 2)};`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(codeBlock).then(() => {
+          showToast('Bloc DEFAULT_CARTE_DATA copié ! Colle-le dans index.html sur GitHub.', 'success');
+        }).catch(() => {
+          showToast('Copie automatique bloquée par le navigateur.', 'error');
+        });
+      }
+    }
+
     function selectAdminModule(key, btnEl) {
       currentAdminKey = key;
       document.querySelectorAll('.admin-module-btn').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
+      document.getElementById('admin-carte-visual').classList.remove('active');
+      document.getElementById('admin-html-editor').style.display = 'block';
       document.getElementById('admin-code-input').value = localStorage.getItem(`mod_${key}`) || PAGES_HTML[key] || '';
     }
 
@@ -870,6 +1303,7 @@
       } else {
         const slot = document.getElementById(`module-${currentAdminKey}`);
         if (slot) slot.innerHTML = code;
+        if (currentAdminKey === 'carte') renderCarteView('ALL');
       }
       showToast(`Module "${currentAdminKey}" publié.`, 'success');
     }
@@ -887,18 +1321,21 @@
           } else {
             const slot = document.getElementById(`module-${currentAdminKey}`);
             if (slot) slot.innerHTML = def;
+            if (currentAdminKey === 'carte') renderCarteView('ALL');
           }
           showToast(`Module "${currentAdminKey}" réinitialisé.`, 'success');
         }
       );
     }
 
+    /* Initialisation au chargement */
     Object.keys(PAGES_HTML).forEach(key => {
       if (key !== 'age') {
         const el = document.getElementById(`module-${key}`);
         if (el) el.innerHTML = localStorage.getItem(`mod_${key}`) || PAGES_HTML[key];
       }
     });
+    renderCarteView('ALL');
 
     document.getElementById('module-age').innerHTML = localStorage.getItem('mod_age') || PAGES_HTML.age;
 
