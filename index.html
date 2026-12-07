@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Le Code Bar — Saumur | Vin Chaud Épicé &amp; Carte</title>
-  <meta name="description" content="Le Code Bar à Saumur : Vin Chaud Épicé 20CL à 4€ et carte des boissons au comptoir.">
+  <meta name="description" content="Le Code Bar à Saumur : Vin Chaud Épicé 20CL à 4€ et carte illustrée des boissons au comptoir.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,7 +154,7 @@
     .admin-reset-btn { background: transparent; color: #ff5555; border: 1px solid rgba(255, 85, 85, 0.35); padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; }
 
     /* Éditeur visuel de la Carte dans l'Admin */
-    .carte-editor-panel { display: none; flex-direction: column; gap: 14px; max-height: 440px; overflow-y: auto; padding-right: 4px; }
+    .carte-editor-panel { display: none; flex-direction: column; gap: 14px; max-height: 450px; overflow-y: auto; padding-right: 4px; }
     .carte-editor-panel.active { display: flex; }
     .editor-cat-box {
       background: rgba(255, 255, 255, 0.03);
@@ -163,21 +163,21 @@
       padding: 14px;
     }
     .editor-cat-header { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
-    .editor-input {
+    .editor-input, .editor-select {
       background: #060608; border: 1px solid rgba(212, 163, 89, 0.28);
-      color: #fff; border-radius: 7px; padding: 8px 10px; font-family: var(--font-main); font-size: 12px; width: 100%;
+      color: #fff; border-radius: 7px; padding: 8px 9px; font-family: var(--font-main); font-size: 12px; width: 100%;
     }
-    .editor-input:focus { outline: none; border-color: var(--gold-bright); }
+    .editor-input:focus, .editor-select:focus { outline: none; border-color: var(--gold-bright); }
     .editor-item-row {
       display: grid;
-      grid-template-columns: 1.4fr 1.5fr 0.7fr 0.7fr 0.8fr auto;
+      grid-template-columns: 1.05fr 1.25fr 1.35fr 0.65fr 0.65fr 0.75fr auto;
       gap: 6px;
       align-items: center;
       margin-bottom: 8px;
       padding-bottom: 8px;
       border-bottom: 1px dashed rgba(255,255,255,0.08);
     }
-    @media (max-width: 768px) {
+    @media (max-width: 820px) {
       .editor-item-row { grid-template-columns: 1fr 1fr; }
     }
     .editor-del-btn {
@@ -338,24 +338,34 @@
     @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
     /* =====================================================================
-       [BLOC CARTE — CSS] CARTE DU COMPTOIR À L'IMAGE DU SITE
+       [BLOC CARTE — CSS] CARTE ILLUSTRÉE DU COMPTOIR
        ===================================================================== */
     .carte-stage {
       position: relative;
       overflow: hidden;
-      padding: 40px 24px 34px 24px;
+      padding: 42px 24px 34px 24px;
       border-radius: 26px;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(212, 163, 89, 0.2) 0%, transparent 55%),
-        radial-gradient(circle at 85% 90%, rgba(140, 28, 38, 0.18) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 0%, rgba(212, 163, 89, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(140, 28, 38, 0.2) 0%, transparent 45%),
         linear-gradient(175deg, #161316 0%, #09090c 100%);
-      border: 1.5px solid rgba(212, 163, 89, 0.45);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.9), inset 0 0 55px rgba(212, 163, 89, 0.1);
+      border: 1.5px solid rgba(212, 163, 89, 0.48);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.9), inset 0 0 55px rgba(212, 163, 89, 0.12);
     }
+
+    /* Motifs décoratifs en arrière-plan de la carte */
+    .carte-bg-ornament {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.08;
+      z-index: 1;
+    }
+    .carte-bg-ornament.left { top: 20px; left: -20px; width: 220px; height: 220px; transform: rotate(-12deg); }
+    .carte-bg-ornament.right { bottom: 30px; right: -20px; width: 240px; height: 240px; transform: rotate(15deg); }
 
     .carte-hero {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       position: relative;
       z-index: 2;
     }
@@ -370,11 +380,50 @@
     }
     .carte-hero-script {
       font-family: var(--font-magic);
-      font-size: clamp(34px, 5vw, 50px);
+      font-size: clamp(34px, 5vw, 52px);
       color: #ffffff;
       text-shadow: 0 0 22px rgba(250, 224, 168, 0.7), 0 4px 10px rgba(0,0,0,0.85);
       margin-top: -4px;
       line-height: 1.15;
+    }
+
+    /* Encart Vedette illustré avec la photo vin-chaud.jpg en haut de la carte */
+    .carte-spotlight-card {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto 26px auto;
+      display: grid;
+      grid-template-columns: 150px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 20% 40%, rgba(165, 32, 42, 0.42), rgba(16, 15, 20, 0.96));
+      border: 1.5px solid rgba(250, 224, 168, 0.62);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72), inset 0 0 28px rgba(212, 163, 89, 0.14);
+    }
+    @media (max-width: 720px) {
+      .carte-spotlight-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+    }
+    .carte-spotlight-thumb {
+      width: 145px;
+      height: 145px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(250, 224, 168, 0.65);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
+      flex-shrink: 0;
+    }
+    .carte-spotlight-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .carte-filter-bar {
@@ -382,7 +431,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin: 22px 0 30px 0;
+      margin: 10px 0 28px 0;
       position: relative;
       z-index: 2;
     }
@@ -416,8 +465,10 @@
     }
 
     .carte-category-block {
-      background: rgba(14, 14, 18, 0.86);
-      border: 1px solid rgba(212, 163, 89, 0.3);
+      position: relative;
+      overflow: hidden;
+      background: rgba(14, 14, 18, 0.88);
+      border: 1px solid rgba(212, 163, 89, 0.32);
       border-radius: 20px;
       padding: 22px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
@@ -431,6 +482,11 @@
       padding-bottom: 14px;
       margin-bottom: 18px;
       border-bottom: 1px solid rgba(212, 163, 89, 0.25);
+    }
+    .carte-category-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
     .carte-category-title {
       font-family: var(--font-tech);
@@ -449,8 +505,8 @@
 
     .carte-items-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 15px;
     }
 
     .carte-item-card {
@@ -459,26 +515,61 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 16px 18px;
-      border-radius: 15px;
-      background: linear-gradient(145deg, rgba(26, 24, 28, 0.92), rgba(14, 14, 18, 0.96));
-      border: 1px solid rgba(212, 163, 89, 0.22);
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(26, 24, 28, 0.94), rgba(14, 14, 18, 0.97));
+      border: 1px solid rgba(212, 163, 89, 0.24);
       transition: var(--transition);
     }
     .carte-item-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(250, 224, 168, 0.65);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), 0 0 22px rgba(212, 163, 89, 0.16);
+      border-color: rgba(250, 224, 168, 0.68);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), 0 0 22px rgba(212, 163, 89, 0.18);
+    }
+    .carte-item-card:hover .carte-illus-box {
+      transform: scale(1.06) rotate(-2deg);
+      border-color: var(--gold-bright);
     }
     .carte-item-card.featured {
-      background: radial-gradient(circle at 15% 20%, rgba(165, 32, 42, 0.35), rgba(18, 16, 20, 0.96));
-      border: 1.5px solid rgba(250, 224, 168, 0.6);
-      box-shadow: 0 10px 28px rgba(212, 163, 89, 0.14);
+      background: radial-gradient(circle at 15% 20%, rgba(165, 32, 42, 0.38), rgba(18, 16, 20, 0.96));
+      border: 1.5px solid rgba(250, 224, 168, 0.62);
+      box-shadow: 0 10px 28px rgba(212, 163, 89, 0.16);
     }
 
+    /* Médaillon illustré de chaque boisson */
+    .carte-illus-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(212, 163, 89, 0.42);
+      box-shadow: inset 0 0 16px rgba(255, 255, 255, 0.05), 0 6px 14px rgba(0, 0, 0, 0.45);
+      transition: var(--transition);
+      overflow: hidden;
+    }
+    .carte-illus-box svg {
+      width: 36px;
+      height: 36px;
+      display: block;
+    }
+    .carte-illus-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .illus-warm   { background: radial-gradient(circle at 30% 25%, rgba(185, 42, 52, 0.55), rgba(38, 16, 18, 0.95)); }
+    .illus-coffee { background: radial-gradient(circle at 30% 25%, rgba(166, 112, 62, 0.5), rgba(26, 19, 14, 0.95)); }
+    .illus-beer   { background: radial-gradient(circle at 30% 25%, rgba(224, 168, 54, 0.48), rgba(34, 25, 12, 0.95)); }
+    .illus-fresh  { background: radial-gradient(circle at 30% 25%, rgba(56, 168, 156, 0.42), rgba(14, 28, 30, 0.95)); }
+    .illus-wine   { background: radial-gradient(circle at 30% 25%, rgba(154, 48, 86, 0.52), rgba(28, 14, 22, 0.95)); }
+
     .carte-item-info { flex: 1; min-width: 0; }
-    .carte-item-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
-    .carte-item-name { font-size: 16px; font-weight: 700; color: #ffffff; }
+    .carte-item-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 4px; }
+    .carte-item-name { font-size: 15px; font-weight: 700; color: #ffffff; }
     .carte-item-badge {
       font-family: var(--font-tech);
       font-size: 8px;
@@ -488,7 +579,7 @@
       color: var(--gold-bright);
       border: 1px solid rgba(250, 224, 168, 0.5);
     }
-    .carte-item-desc { font-size: 12px; color: var(--grey-light); line-height: 1.45; }
+    .carte-item-desc { font-size: 12px; color: var(--grey-light); line-height: 1.42; }
 
     .carte-price-pill {
       flex-shrink: 0;
@@ -496,8 +587,8 @@
       background: linear-gradient(180deg, #ffffff 0%, #f4efe6 100%);
       color: #1a1a1a;
       border-radius: 12px;
-      padding: 8px 13px;
-      min-width: 78px;
+      padding: 8px 12px;
+      min-width: 74px;
       border: 1px solid rgba(212, 163, 89, 0.75);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
     }
@@ -511,7 +602,7 @@
     }
     .carte-price-value {
       display: block;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       color: #b58338;
       line-height: 1.15;
@@ -530,6 +621,8 @@
       gap: 12px;
       font-size: 12px;
       color: var(--grey-light);
+      position: relative;
+      z-index: 2;
     }
 
     /* =====================================================================
@@ -693,17 +786,47 @@
   </template>
 
   <!-- ===================================================================
-       [BLOC CARTE — HTML] STRUCTURE DE LA CARTE DYNAMIQUE
+       [BLOC CARTE — HTML] STRUCTURE DE LA CARTE ILLUSTRÉE
        =================================================================== -->
   <template id="tpl-carte">
     <section class="carte-stage">
+      <!-- Ornements graphiques dorés en filigrane -->
+      <svg class="carte-bg-ornament left" viewBox="0 0 120 120" fill="none" stroke="#fae0a8" stroke-width="2">
+        <path d="M35 20h50l-8 38c-2 11-10 18-17 18s-15-7-17-18L35 20z"/>
+        <path d="M60 76v28M42 104h36"/>
+        <circle cx="60" cy="36" r="10"/>
+      </svg>
+      <svg class="carte-bg-ornament right" viewBox="0 0 120 120" fill="none" stroke="#fae0a8" stroke-width="2">
+        <rect x="34" y="28" width="44" height="68" rx="10"/>
+        <path d="M78 42h14c6 0 10 4 10 10v16c0 6-4 10-10 10H78"/>
+        <path d="M44 18c2-6 8-6 10 0M58 14c2-6 8-6 10 0"/>
+      </svg>
+
       <div class="carte-hero">
         <div class="cyber-badge">AU COMPTOIR • SAUMUR</div>
-        <h2 class="carte-hero-title">LA CARTE DU CODE BAR</h2>
+        <h2 class="carte-hero-title">LA CARTE ILLUSTRÉE</h2>
         <div class="carte-hero-script">Boissons chaudes, fraîcheurs &amp; instants conviviaux</div>
         <p style="color: var(--grey-light); max-width: 600px; margin: 10px auto 0 auto; font-size: 14px; line-height: 1.5;">
-          Retrouvez nos boissons servies au comptoir. Les tarifs affichés sont indicatifs et modifiables à tout moment depuis l'espace gestion.
+          Découvrez nos suggestions illustrées servies au comptoir à Saumur.
         </p>
+      </div>
+
+      <!-- Encart Vedette avec la vraie photo vin-chaud.jpg -->
+      <div class="carte-spotlight-card">
+        <div class="carte-spotlight-thumb">
+          <img src="vin-chaud.jpg" alt="Vin Chaud Épicé 20CL 4€">
+        </div>
+        <div>
+          <div class="cyber-badge" style="margin-bottom: 8px;">✨ SUGGESTION DU MOMENT</div>
+          <h3 style="font-size: 20px; color: #fff; margin-bottom: 4px;">Vin Chaud Épicé — La chaleur des fêtes</h3>
+          <p style="color: var(--grey-light); font-size: 13px; line-height: 1.45;">
+            Préparé avec orange fraîche, bâtons de cannelle et étoile de badiane. Servi fumant au comptoir.
+          </p>
+        </div>
+        <div class="carte-price-pill" style="padding: 10px 16px;">
+          <span class="carte-price-format">20CL</span>
+          <span class="carte-price-value" style="font-size: 24px;">4,00 €</span>
+        </div>
       </div>
 
       <div id="carte-filter-bar" class="carte-filter-bar"></div>
@@ -717,7 +840,7 @@
   </template>
 
   <!-- ===================================================================
-       [BLOC BOUTIQUE — HTML]
+       [BLOC BOUTIQUE / FDJ / SERVICES / CONTACT / AGE — HTML]
        =================================================================== -->
   <template id="tpl-boutique">
     <div class="construction-container">
@@ -735,9 +858,6 @@
     </div>
   </template>
 
-  <!-- ===================================================================
-       [BLOC FDJ — HTML]
-       =================================================================== -->
   <template id="tpl-fdj">
     <div class="construction-container">
       <div class="cyber-loader">
@@ -754,9 +874,6 @@
     </div>
   </template>
 
-  <!-- ===================================================================
-       [BLOC SERVICES — HTML]
-       =================================================================== -->
   <template id="tpl-services">
     <div class="construction-container">
       <div class="cyber-loader">
@@ -773,9 +890,6 @@
     </div>
   </template>
 
-  <!-- ===================================================================
-       [BLOC CONTACT — HTML]
-       =================================================================== -->
   <template id="tpl-contact">
     <div class="construction-container" style="text-align: left; align-items: stretch;">
       <div style="text-align: center;">
@@ -800,9 +914,6 @@
     </div>
   </template>
 
-  <!-- ===================================================================
-       [BLOC POP-UP ÂGE — HTML]
-       =================================================================== -->
   <template id="tpl-age">
     <div class="pedago-shield">🔞</div>
     <div class="cyber-badge" style="border-color:#ff5555; color:#ff8888; background:rgba(255,85,85,0.12);">ACCÈS RÉSERVÉ AUX MAJEURS (+18)</div>
@@ -882,7 +993,7 @@
   </div>
 
   <div class="modal-overlay" id="modal-admin">
-    <div class="modal-container" style="max-width: 980px;">
+    <div class="modal-container" style="max-width: 1040px;">
       <button onclick="closeAdmin()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--grey-light); font-size: 18px; cursor: pointer;">✕</button>
       <div class="cyber-badge">CONSOLE CONCEPTEUR — LILYLAN CONCEPT</div>
       <h2 style="font-size: 20px; color: #fff; margin-bottom: 6px;">Gestionnaire de Contenu &amp; Carte</h2>
@@ -900,10 +1011,9 @@
         </div>
 
         <div>
-          <!-- PANNEAU 1 : ÉDITEUR VISUEL PRODUITS & PRIX -->
           <div id="admin-carte-visual" class="carte-editor-panel active">
             <div style="font-size: 12px; color: var(--grey-light); line-height: 1.45;">
-              Modifie tes catégories, noms de boissons, descriptions, formats et prix ci-dessous. Clique sur <strong style="color:#fff;">Appliquer sur la Carte</strong> pour enregistrer.
+              Choisis l'illustration, le nom, la description, le format et le prix de chaque boisson, puis clique sur <strong style="color:#fff;">⚡ Appliquer sur la Carte</strong>.
             </div>
             <div id="carte-editor-list" style="display:flex; flex-direction:column; gap:12px;"></div>
             <div>
@@ -916,7 +1026,6 @@
             </div>
           </div>
 
-          <!-- PANNEAU 2 : ÉDITEUR HTML DES MODULES -->
           <div id="admin-html-editor" style="display:none;">
             <textarea id="admin-code-input" class="admin-textarea" spellcheck="false"></textarea>
             <div class="admin-btn-group">
@@ -931,6 +1040,100 @@
 
   <script>
     /* =====================================================================
+       [ILLUSTRATIONS SVG DORÉES & VIGNETTES DE LA CARTE]
+       ===================================================================== */
+    const CARTE_ILLUSTRATIONS = {
+      "vin-chaud-photo": {
+        label: "🍷 Photo Vin Chaud",
+        cls: "illus-warm",
+        html: `<img src="vin-chaud.jpg" alt="Vin Chaud Épicé">`
+      },
+      "mug-epice": {
+        label: "🔥 Mug Épicé & Orange",
+        cls: "illus-warm",
+        html: `<svg viewBox="0 0 48 48" fill="none">
+          <path d="M11 19h20v15a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6V19z" fill="rgba(212,163,89,0.22)" stroke="#fae0a8" stroke-width="2"/>
+          <path d="M31 22h4a4 4 0 0 1 0 8h-4" stroke="#fae0a8" stroke-width="2"/>
+          <circle cx="27" cy="18" r="5" fill="#d4a359" stroke="#fff8e2" stroke-width="1.3"/>
+          <path d="M16 12c0-3 2-4 2-6M22 11c0-3 2-4 2-6" stroke="#fae0a8" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      },
+      "cafe": {
+        label: "☕ Tasse Café Fumant",
+        cls: "illus-coffee",
+        html: `<svg viewBox="0 0 48 48" fill="none">
+          <path d="M10 21h22v9a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9v-9z" fill="rgba(212,163,89,0.25)" stroke="#fae0a8" stroke-width="2"/>
+          <path d="M32 23h4a3.5 3.5 0 0 1 0 7h-4" stroke="#fae0a8" stroke-width="2"/>
+          <path d="M8 41h26" stroke="#d4a359" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M16 15c0-2.5 2-3.5 2-5.5M22 14c0-2.5 2-3.5 2-5.5" stroke="#fae0a8" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      },
+      "chocolat": {
+        label: "🍫 Chocolat & Mousse",
+        cls: "illus-coffee",
+        html: `<svg viewBox="0 0 48 48" fill="none">
+          <path d="M12 20h20l-2 17a4 4 0 0 1-4 3.5h-8a4 4 0 0 1-4-3.5L12 20z" fill="rgba(212,163,89,0.24)" stroke="#fae0a8" stroke-width="2"/>
+          <path d="M13 19c1-4 5-6 9-5 4-1 8 1 9 5" fill="#fff8e2" opacity="0.85"/>
+          <path d="M32 23h3.5a3 3 0 0 1 0 6H31.5" stroke="#fae0a8" stroke-width="2"/>
+        </svg>`
+      },
+      "the": {
+        label: "🫖 Thé & Feuille",
+        cls: "illus-coffee",
+        html: `<svg viewBox="0 0 48 48" fill="none">
+          <path d="M11 21h22v8a10 10 0 0 1-10 10h-2a10 10 0 0 1-10-10v-8z" fill="rgba(212,163,89,0.2)" stroke="#fae0a8" stroke-width="2"/>
+          <path d="M22 21v8" stroke="#d4a359" stroke-width="1.6"/>
+          <rect x="19" y="28" width="6" height="6" rx="1" fill="#d4a359"/>
+          <path d="M23 14c4-4 9-3 10 1-4 2-8 1-10-1z" fill="#fae0a8"/>
+        </svg>`
+      },
+      "biere": {
+        label: "🍺 Chope Pression",
+        cls: "illus-beer",
+        html: `<svg viewBox="0 0 48 48" fill="none">
+          <rect x="12" y="16" width="18" height="24" rx="4" fill="rgba(235,178,56,0.34)" stroke="#fae0a8" stroke-width="2"/>
+          <path d="M30 20h5a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-5" stroke="#fae0a8" stroke-width="2"/>
+          <path d="M11 16c0-3.5 3-6 6.5-5.5 2-2.5 6-2.5 8 0C29 10 31.5 12.5 31 16H11z" fill="#fff8e2"/>
+          <path d="M17 22v12M21 22v12M25 22v12" stroke="#fae0a8" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>`
+      },
+      "bouteille": {
+        label: "🍾 Bouteille Fraîche",
+        cls: "illus-beer",
+        html: `<svg viewBox="0 0 48 48" fill="none">
+          <path d="M21 8h6v6l4 6v18a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V20l4-6V8z" fill="rgba(212,163,89,0.28)" stroke="#fae0a8" stroke-width="2"/>
+          <rect x="19" y="25" width="10" height="8" rx="1.5" fill="#d4a359"/>
+          <path d="M20 8h8" stroke="#fff8e2" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`
+      },
+      "soft": {
+        label: "🥤 Verre Glacé & Paille",
+        cls: "illus-fresh",
+        html: `<svg viewBox="0 0 48 48" fill="none">
+          <path d="M14 17h20l-2.5 23a3 3 0 0 1-3 2.5h-9a3 3 0 0 1-3-2.5L14 17z" fill="rgba(86,196,184,0.26)" stroke="#fae0a8" stroke-width="2"/>
+          <path d="M26 17l5-9h4" stroke="#fae0a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="19" cy="16" r="4.5" fill="#d4a359" stroke="#fff8e2" stroke-width="1.2"/>
+          <rect x="19" y="24" width="5" height="5" rx="1" stroke="#fff8e2" stroke-width="1.4"/>
+          <rect x="24" y="30" width="5" height="5" rx="1" stroke="#fff8e2" stroke-width="1.4"/>
+        </svg>`
+      },
+      "vin": {
+        label: "🍷 Verre de Vin de Loire",
+        cls: "illus-wine",
+        html: `<svg viewBox="0 0 48 48" fill="none">
+          <path d="M15 10h18l-1.5 11c-1 6-4.5 9.5-7.5 9.5S17.5 27 16.5 21L15 10z" fill="rgba(176,42,76,0.45)" stroke="#fae0a8" stroke-width="2"/>
+          <path d="M16 18h16" stroke="#fae0a8" stroke-width="1.4"/>
+          <path d="M24 30.5V40M17 40h14" stroke="#fae0a8" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      }
+    };
+
+    function renderCarteIllustration(illusKey) {
+      const entry = CARTE_ILLUSTRATIONS[illusKey] || CARTE_ILLUSTRATIONS["soft"];
+      return `<div class="carte-illus-box ${entry.cls}">${entry.html}</div>`;
+    }
+
+    /* =====================================================================
        [DONNÉES DE LA CARTE — MODIFIABLES ICI OU VIA L'ADMIN PIN 1234]
        ===================================================================== */
     const DEFAULT_CARTE_DATA = [
@@ -938,6 +1141,7 @@
         categorie: "🍷 Spécial Hiver & Fêtes",
         items: [
           {
+            illus: "vin-chaud-photo",
             nom: "Vin Chaud Épicé",
             detail: "Orange fraîche, bâtons de cannelle & étoile de badiane",
             format: "20CL",
@@ -950,37 +1154,37 @@
       {
         categorie: "☕ Boissons Chaudes",
         items: [
-          { nom: "Café Espresso / Allongé", detail: "Torréfaction traditionnelle au comptoir", format: "Tasse", prix: "1,60 €", badge: "", featured: false },
-          { nom: "Café Noisette / Décaféiné", detail: "Avec une pointe de lait chaud", format: "Tasse", prix: "1,80 €", badge: "", featured: false },
-          { nom: "Grand Crème / Cappuccino", detail: "Mousse de lait onctueuse", format: "Bol", prix: "3,00 €", badge: "", featured: false },
-          { nom: "Chocolat Chaud", detail: "Douceur réconfortante", format: "Tasse", prix: "3,20 €", badge: "", featured: false },
-          { nom: "Thé ou Infusion", detail: "Sélection parfumée", format: "Tasse", prix: "2,80 €", badge: "", featured: false }
+          { illus: "cafe", nom: "Café Espresso / Allongé", detail: "Torréfaction traditionnelle au comptoir", format: "Tasse", prix: "1,60 €", badge: "", featured: false },
+          { illus: "cafe", nom: "Café Noisette / Décaféiné", detail: "Avec une pointe de lait chaud", format: "Tasse", prix: "1,80 €", badge: "", featured: false },
+          { illus: "chocolat", nom: "Grand Crème / Cappuccino", detail: "Mousse de lait onctueuse", format: "Bol", prix: "3,00 €", badge: "", featured: false },
+          { illus: "chocolat", nom: "Chocolat Chaud", detail: "Douceur réconfortante", format: "Tasse", prix: "3,20 €", badge: "", featured: false },
+          { illus: "the", nom: "Thé ou Infusion", detail: "Sélection parfumée", format: "Tasse", prix: "2,80 €", badge: "", featured: false }
         ]
       },
       {
         categorie: "🍺 Bières & Pressions",
         items: [
-          { nom: "Bière Blonde Pression", detail: "Servie bien fraîche au comptoir", format: "25CL", prix: "3,20 €", badge: "", featured: false },
-          { nom: "Bière Blonde Pression", detail: "Grand format convivial", format: "50CL", prix: "6,00 €", badge: "", featured: false },
-          { nom: "Monaco / Panaché", detail: "Pression, limonade ou grenadine", format: "25CL", prix: "3,40 €", badge: "", featured: false },
-          { nom: "Bière Bouteille Spéciale", detail: "Sélection du moment au frais", format: "33CL", prix: "4,50 €", badge: "", featured: false }
+          { illus: "biere", nom: "Bière Blonde Pression", detail: "Servie bien fraîche au comptoir", format: "25CL", prix: "3,20 €", badge: "", featured: false },
+          { illus: "biere", nom: "Bière Blonde Pression", detail: "Grand format convivial", format: "50CL", prix: "6,00 €", badge: "", featured: false },
+          { illus: "biere", nom: "Monaco / Panaché", detail: "Pression, limonade ou grenadine", format: "25CL", prix: "3,40 €", badge: "", featured: false },
+          { illus: "bouteille", nom: "Bière Bouteille Spéciale", detail: "Sélection du moment au frais", format: "33CL", prix: "4,50 €", badge: "", featured: false }
         ]
       },
       {
         categorie: "🥤 Softs, Jus & Eaux",
         items: [
-          { nom: "Sodas & Colas", detail: "Coca-Cola, Orangina, Schweppes, Ice Tea", format: "33CL", prix: "3,00 €", badge: "", featured: false },
-          { nom: "Jus de Fruits", detail: "Orange, pomme, ananas, abricot", format: "25CL", prix: "3,00 €", badge: "", featured: false },
-          { nom: "Diabolo / Sirop à l'eau", detail: "Menthe, grenadine, fraise, pêche", format: "25CL", prix: "2,20 €", badge: "", featured: false },
-          { nom: "Eau Minérale Plate ou Gazeuse", detail: "Servie fraîche", format: "50CL", prix: "2,50 €", badge: "", featured: false }
+          { illus: "soft", nom: "Sodas & Colas", detail: "Coca-Cola, Orangina, Schweppes, Ice Tea", format: "33CL", prix: "3,00 €", badge: "", featured: false },
+          { illus: "soft", nom: "Jus de Fruits", detail: "Orange, pomme, ananas, abricot", format: "25CL", prix: "3,00 €", badge: "", featured: false },
+          { illus: "soft", nom: "Diabolo / Sirop à l'eau", detail: "Menthe, grenadine, fraise, pêche", format: "25CL", prix: "2,20 €", badge: "", featured: false },
+          { illus: "bouteille", nom: "Eau Minérale Plate ou Gazeuse", detail: "Servie fraîche", format: "50CL", prix: "2,50 €", badge: "", featured: false }
         ]
       },
       {
         categorie: "🥂 Vins & Apéritifs",
         items: [
-          { nom: "Verre de Vin de Loire", detail: "Rouge, blanc ou rosé de la région", format: "12,5CL", prix: "3,20 €", badge: "LOCAL", featured: false },
-          { nom: "Kir Classique", detail: "Vin blanc & crème de cassis, mûre ou pêche", format: "12,5CL", prix: "3,50 €", badge: "", featured: false },
-          { nom: "Pastis / Ricard", detail: "Servi avec carafe d'eau fraîche", format: "2CL", prix: "2,80 €", badge: "", featured: false }
+          { illus: "vin", nom: "Verre de Vin de Loire", detail: "Rouge, blanc ou rosé de la région", format: "12,5CL", prix: "3,20 €", badge: "LOCAL", featured: false },
+          { illus: "vin", nom: "Kir Classique", detail: "Vin blanc & crème de cassis, mûre ou pêche", format: "12,5CL", prix: "3,50 €", badge: "", featured: false },
+          { illus: "soft", nom: "Pastis / Ricard", detail: "Servi avec carafe d'eau fraîche", format: "2CL", prix: "2,80 €", badge: "", featured: false }
         ]
       }
     ];
@@ -998,7 +1202,7 @@
     /* =====================================================================
        [BLOC COMMUN — JS] VERSIONING, CARTE DYNAMIQUE, NAVIGATION & ADMIN
        ===================================================================== */
-    const SITE_VERSION = "v4.0-carte-design";
+    const SITE_VERSION = "v4.1-carte-illustree";
     if (localStorage.getItem('site_version') !== SITE_VERSION) {
       Object.keys(PAGES_HTML).forEach(k => localStorage.removeItem(`mod_${k}`));
       localStorage.setItem('site_version', SITE_VERSION);
@@ -1051,12 +1255,15 @@
         sectionsHtml += `
           <div class="carte-category-block">
             <div class="carte-category-header">
-              <h3 class="carte-category-title">${escapeHtml(cat.categorie)}</h3>
+              <div class="carte-category-title-wrap">
+                <h3 class="carte-category-title">${escapeHtml(cat.categorie)}</h3>
+              </div>
               <span class="carte-category-count">${items.length} produit${items.length > 1 ? 's' : ''}</span>
             </div>
             <div class="carte-items-grid">
               ${items.map(item => `
                 <div class="carte-item-card ${item.featured ? 'featured' : ''}">
+                  ${renderCarteIllustration(item.illus)}
                   <div class="carte-item-info">
                     <div class="carte-item-top">
                       <span class="carte-item-name">${escapeHtml(item.nom)}</span>
@@ -1204,6 +1411,14 @@
       renderCarteEditorForm();
     }
 
+    function buildIllustrationSelect(selectedKey, cIdx, iIdx) {
+      const options = Object.keys(CARTE_ILLUSTRATIONS).map(key => {
+        const selected = (selectedKey || 'soft') === key ? 'selected' : '';
+        return `<option value="${key}" ${selected}>${CARTE_ILLUSTRATIONS[key].label}</option>`;
+      }).join('');
+      return `<select class="editor-select" onchange="updateCarteField(${cIdx}, ${iIdx}, 'illus', this.value)">${options}</select>`;
+    }
+
     function renderCarteEditorForm() {
       const container = document.getElementById('carte-editor-list');
       if (!container) return;
@@ -1217,6 +1432,7 @@
           </div>
           ${(cat.items || []).map((item, iIdx) => `
             <div class="editor-item-row">
+              ${buildIllustrationSelect(item.illus, cIdx, iIdx)}
               <input class="editor-input" value="${escapeHtml(item.nom)}" placeholder="Produit" onchange="updateCarteField(${cIdx}, ${iIdx}, 'nom', this.value)">
               <input class="editor-input" value="${escapeHtml(item.detail)}" placeholder="Description" onchange="updateCarteField(${cIdx}, ${iIdx}, 'detail', this.value)">
               <input class="editor-input" value="${escapeHtml(item.format)}" placeholder="Format (20CL)" onchange="updateCarteField(${cIdx}, ${iIdx}, 'format', this.value)">
@@ -1235,7 +1451,7 @@
     function addCarteCategory() {
       draftCarteData.push({
         categorie: "✨ Nouvelle Catégorie",
-        items: [{ nom: "Nouveau produit", detail: "Description au comptoir", format: "25CL", prix: "3,50 €", badge: "", featured: false }]
+        items: [{ illus: "soft", nom: "Nouveau produit", detail: "Description au comptoir", format: "25CL", prix: "3,50 €", badge: "", featured: false }]
       });
       renderCarteEditorForm();
     }
@@ -1246,7 +1462,7 @@
     }
 
     function addCarteItem(cIdx) {
-      draftCarteData[cIdx].items.push({ nom: "Nouveau produit", detail: "", format: "25CL", prix: "3,00 €", badge: "", featured: false });
+      draftCarteData[cIdx].items.push({ illus: "soft", nom: "Nouveau produit", detail: "", format: "25CL", prix: "3,00 €", badge: "", featured: false });
       renderCarteEditorForm();
     }
 
@@ -1258,7 +1474,7 @@
     function saveCarteVisualEditor() {
       localStorage.setItem('codebar_carte_data', JSON.stringify(draftCarteData));
       renderCarteView(activeCarteFilter);
-      showToast('Carte mise à jour avec vos produits et prix !', 'success');
+      showToast('Carte illustrée mise à jour !', 'success');
     }
 
     function confirmResetCarteData() {
