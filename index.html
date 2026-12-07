@@ -11,6 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Space+Grotesk:wght@300;400;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
 
   <style>
+    /* =========================================================================
+       [CSS 01] COULEURS, POLICES & BASE GLOBALE
+       ========================================================================= */
     :root {
       --bg-black: #060608;
       --bg-charcoal: #101014;
@@ -27,7 +30,7 @@
       --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%; min-height: 100vh;
@@ -46,7 +49,9 @@
     #app { display: flex; flex-direction: column; min-height: 100vh; }
     body.age-restricted { overflow: hidden; }
 
-    /* HEADER */
+    /* =========================================================================
+       [CSS 02] HEADER & MENU NAVIGATION
+       ========================================================================= */
     header {
       background: var(--bg-glass); backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(212, 163, 89, 0.25);
@@ -88,7 +93,9 @@
       .nav-link { width: 100%; text-align: center; }
     }
 
-    /* MAIN */
+    /* =========================================================================
+       [CSS 03] CONTENEUR PRINCIPAL DES PAGES
+       ========================================================================= */
     main {
       flex: 1; padding: 30px 20px 50px 20px; max-width: 1180px; margin: 0 auto; width: 100%;
       display: flex; flex-direction: column; justify-content: center;
@@ -97,7 +104,9 @@
     .module-slot.active { display: block; animation: fadeIn 0.5s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* SCÈNE FÉERIQUE ANIMÉE */
+    /* =========================================================================
+       [CSS 04] PAGE D'ACCUEIL — SCÈNE FÉERIQUE & POCHETTES FDJ
+       ========================================================================= */
     .fairy-stage {
       position: relative; overflow: hidden;
       padding: 46px 24px 34px 24px; border-radius: 26px;
@@ -109,7 +118,6 @@
       text-align: center;
     }
 
-    /* Halo lumineux d'arrière-plan qui respire */
     .fairy-aura {
       position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
       width: 650px; height: 320px;
@@ -122,7 +130,6 @@
       50% { transform: translateX(-50%) scale(1.22); opacity: 1; }
     }
 
-    /* Poussière d'étoiles et flocons dorés bien visibles */
     .magic-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
     .star-flake {
       position: absolute; top: -35px; color: var(--gold-bright);
@@ -148,7 +155,6 @@
       100% { transform: translateY(720px) translateX(-12px) rotate(360deg); opacity: 0; }
     }
 
-    /* Titre */
     .fairy-header { position: relative; z-index: 2; margin-bottom: 14px; }
     .fairy-gold-title {
       font-family: var(--font-tech);
@@ -173,7 +179,6 @@
       50%      { text-shadow: 0 0 34px rgba(250, 224, 168, 1), 0 0 50px rgba(212, 163, 89, 0.7); }
     }
 
-    /* Grille des 3 Pochettes Jours de Chance */
     .pochettes-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
       max-width: 960px; margin: 34px auto 28px auto; position: relative; z-index: 2;
@@ -200,7 +205,6 @@
       z-index: 5;
     }
 
-    /* Reflet scintillant qui balaye les pochettes */
     .shimmer-overlay {
       position: absolute; inset: 0; border-radius: 18px; overflow: hidden; pointer-events: none;
     }
@@ -235,7 +239,6 @@
       box-shadow: 0 15px 38px rgba(185, 28, 38, 0.35), inset 0 0 28px rgba(250, 224, 168, 0.15);
     }
 
-    /* Couronne dorée pulsante */
     .wreath-emblem {
       width: 132px; height: 132px; margin: 6px auto 14px auto;
       border-radius: 50%;
@@ -268,7 +271,6 @@
       padding: 2px 10px; border-radius: 12px;
     }
 
-    /* Étiquette prix blanche façon tag cadeau */
     .gift-tag {
       background: linear-gradient(180deg, #ffffff 0%, #f4efe6 100%);
       color: #1a1a1a;
@@ -307,7 +309,6 @@
 
     .pochette-desc { font-size: 13px; color: #e4e7ed; line-height: 1.45; }
 
-    /* Bandeau STOCKS LIMITÉS */
     .reserve-banner {
       position: relative; z-index: 2;
       margin: 12px auto 20px auto; max-width: 760px;
@@ -354,7 +355,9 @@
       font-size: 10px; padding: 6px 14px; border-radius: 30px; margin-bottom: 14px;
     }
 
-    /* PAGES INTERNES */
+    /* =========================================================================
+       [CSS 05] PAGES SECONDAIRES (CARTE, BOUTIQUE, FDJ, SERVICES, CONTACT)
+       ========================================================================= */
     .construction-container {
       text-align: center; padding: 50px 20px; display: flex; flex-direction: column; align-items: center;
       background: var(--bg-card); border: 1px solid rgba(212, 163, 89, 0.25); border-radius: 22px;
@@ -369,7 +372,9 @@
     .info-card h3 { font-size: 17px; color: var(--gold-bright); margin: 10px 0 8px 0; }
     .info-card p { font-size: 13px; color: var(--grey-light); line-height: 1.55; }
 
-    /* TOASTS & MODALES */
+    /* =========================================================================
+       [CSS 06] MODALES, POP-UP ÂGE, PIN & CONSOLE ADMIN
+       ========================================================================= */
     #toast-container { position: fixed; bottom: 25px; right: 25px; z-index: 5000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
     .toast { pointer-events: auto; min-width: 280px; padding: 14px 20px; border-radius: 10px; background: rgba(18, 18, 20, 0.96); border-left: 4px solid var(--gold); color: #fff; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,0.65); }
     .toast.success { border-left-color: #55ff99; }
@@ -389,7 +394,6 @@
       box-shadow: 0 20px 60px rgba(0,0,0,0.95), 0 0 35px rgba(212, 163, 89, 0.15);
     }
 
-    /* ÉCRAN MINEURS & NUMPAD */
     .pedago-shield { width: 68px; height: 68px; margin: 0 auto 14px auto; background: rgba(255, 85, 85, 0.12); border: 2px solid #ff5555; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; }
     .pedago-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; text-align: left; }
     @media (max-width: 600px) { .pedago-cards { grid-template-columns: 1fr; } }
@@ -405,7 +409,6 @@
     .numpad-btn { aspect-ratio: 1; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(212, 163, 89, 0.25); border-radius: 12px; color: #fff; font-family: var(--font-tech); font-size: 18px; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .numpad-btn:hover { background: rgba(212, 163, 89, 0.2); border-color: var(--gold-bright); }
 
-    /* ADMIN */
     .admin-grid { display: grid; grid-template-columns: 210px 1fr; gap: 18px; margin-top: 15px; }
     @media (max-width: 768px) { .admin-grid { grid-template-columns: 1fr; } }
     .admin-sidebar { display: flex; flex-direction: column; gap: 6px; }
@@ -416,7 +419,9 @@
     .admin-save-btn { background: var(--gold); color: #08080a; padding: 10px 18px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
     .admin-reset-btn { background: transparent; color: #ff5555; border: 1px solid rgba(255, 85, 85, 0.35); padding: 10px 14px; border-radius: 8px; cursor: pointer; }
 
-    /* FOOTER */
+    /* =========================================================================
+       [CSS 07] FOOTER
+       ========================================================================= */
     footer { border-top: 1px solid rgba(212, 163, 89, 0.2); padding: 14px 20px; color: var(--grey-light); font-size: 11px; background: var(--bg-charcoal); }
     .footer-content { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .footer-legal { font-size: 10px; opacity: 0.85; }
@@ -428,6 +433,7 @@
 <body class="age-restricted">
 
   <div id="app">
+    <!-- [HTML 01] EN-TÊTE & BARRE DE NAVIGATION -->
     <header id="main-header">
       <div class="header-container">
         <a class="brand-group" onclick="showModule('accueil', document.querySelector('.nav-link'))">
@@ -452,6 +458,7 @@
       </div>
     </header>
 
+    <!-- [HTML 02] ZONE DES PAGES (remplie automatiquement par le JS ci-dessous) -->
     <main>
       <div id="module-accueil" class="module-slot active"></div>
       <div id="module-carte" class="module-slot"></div>
@@ -461,6 +468,7 @@
       <div id="module-contact" class="module-slot"></div>
     </main>
 
+    <!-- [HTML 03] PIED DE PAGE -->
     <footer>
       <div class="footer-content">
         <div>© Le Code Bar — Saumur (Bar, Tabac, Presse locale, FDJ)</div>
@@ -472,16 +480,15 @@
     </footer>
   </div>
 
+  <!-- [HTML 04] MODALES & NOTIFICATIONS -->
   <div id="toast-container"></div>
 
-  <!-- MODALE MAJORITÉ -->
   <div class="modal-overlay" id="modal-age">
     <div class="modal-container" style="text-align: center;">
       <div id="module-age"></div>
     </div>
   </div>
 
-  <!-- MODALE PIN -->
   <div class="modal-overlay" id="modal-pin">
     <div class="modal-container" style="max-width: 370px; text-align: center;">
       <button onclick="closePinModal()" style="position: absolute; top: 18px; right: 20px; background: none; border: none; color: var(--grey-light); font-size: 20px; cursor: pointer;">✕</button>
@@ -510,7 +517,6 @@
     </div>
   </div>
 
-  <!-- MODALE DIALOGUE -->
   <div class="modal-overlay" id="modal-dialog">
     <div class="modal-container" style="max-width: 440px; text-align: center;">
       <div class="cyber-badge">CONFIRMATION</div>
@@ -523,7 +529,6 @@
     </div>
   </div>
 
-  <!-- CONSOLE ADMIN -->
   <div class="modal-overlay" id="modal-admin">
     <div class="modal-container" style="max-width: 880px;">
       <button onclick="closeAdmin()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--grey-light); font-size: 18px; cursor: pointer;">✕</button>
@@ -552,19 +557,14 @@
   </div>
 
   <script>
-    const SITE_VERSION = "v2.1-feerie";
-    if (localStorage.getItem('site_version') !== SITE_VERSION) {
-      ['accueil', 'carte', 'boutique', 'fdj', 'services', 'contact', 'age'].forEach(k => {
-        localStorage.removeItem(`mod_${k}`);
-      });
-      localStorage.setItem('site_version', SITE_VERSION);
-    }
+    /* =========================================================================
+       [JS 01] CONTENU PAR PAGE — MODIFIE DIRECTEMENT LA FONCTION QUI T'INTÉRESSE
+       Astuce : incrémente SITE_VERSION (ex: "v2.2-feerie") si tu veux forcer
+       les navigateurs à ignorer les anciennes sauvegardes localStorage.
+       ========================================================================= */
 
-    let currentAdminKey = 'accueil';
-    let currentPinInput = "";
-    const SECRET_PIN = "1234";
-
-    function getFairyAdventHTML() {
+    // --- PAGE 1 : ACCUEIL (FÉERIE FDJ) ---
+    function getPageAccueilHTML() {
       return `
         <section class="fairy-stage">
           <div class="fairy-aura"></div>
@@ -610,7 +610,7 @@
               <div class="pochette-desc">Le tout dernier sorti cette année : une pochette prestige étoilée pour un maximum de surprises.</div>
             </div>
 
-            <!-- OFFRE 2 : VERT 45€ -->
+            <!-- OFFRE 2 : VERT 20€ -->
             <div class="pochette-card pochette-green">
               <div class="shimmer-overlay"></div>
               <div>
@@ -620,13 +620,13 @@
                 </div>
                 <div class="gift-tag">
                   <div class="gift-tag-label">OFFRE 2 • ÉDITION VERTE</div>
-                  <div class="gift-tag-price">45 €</div>
+                  <div class="gift-tag-price">20 €</div>
                 </div>
               </div>
-              <div class="pochette-desc">La magie traditionnelle de Noël pour patienter jusqu'au réveillon avec une dose quotidienne de chance.</div>
+              <div class="pochette-desc">Le format idéal pour glisser sous le sapin ou partager la magie des fêtes en douceur.</div>
             </div>
 
-            <!-- OFFRE 3 : ROUGE 35€ -->
+            <!-- OFFRE 3 : ROUGE 30€ -->
             <div class="pochette-card pochette-red">
               <div class="shimmer-overlay"></div>
               <div>
@@ -636,206 +636,317 @@
                 </div>
                 <div class="gift-tag">
                   <div class="gift-tag-label">OFFRE 3 • ÉDITION ROUGE</div>
-                  <div class="gift-tag-price">35 €</div>
+                  <div class="gift-tag-price">30 €</div>
                 </div>
               </div>
-              <div class="pochette-desc">Le plaisir de gratter chaque jour à prix doux — idéal à glisser au pied du sapin !</div>
+              <div class="pochette-desc">L'édition festive incontournable aux couleurs de Noël pour faire pétiller le compte à rebours.</div>
             </div>
           </div>
 
           <div class="reserve-banner">
-            <div class="reserve-banner-text">✨ STOCKS LIMITÉS — RÉSERVEZ LE VÔTRE EN BOUTIQUE ! ✨</div>
+            <div class="reserve-banner-text">✨ STOCKS LIMITÉS • DISPONIBLES AU COMPTOIR À SAUMUR ✨</div>
           </div>
 
-          <p style="font-size: 10px; color: var(--grey-light); opacity: 0.75; max-width: 640px; margin: 0 auto; position: relative; z-index: 2;">
-            Interdit aux moins de 18 ans (-18). Les jeux d'argent et de hasard peuvent être dangereux : pertes d'argent, conflits familiaux, addiction... Retrouvez nos conseils sur joueurs-info-service.fr (09 74 75 13 13 - appel non surtaxé).
-          </p>
-
           <div class="wip-bar">
-            <div style="font-size: 13px; color: #fff;">
+            <div style="font-size: 13px; color: var(--grey-light);">
               <span class="status-dot"></span>
-              <strong>Site web en cours de création</strong> — Toute notre équipe vous accueille au comptoir à Saumur.
+              <strong style="color:#fff;">Le Code Bar</strong> — Bar, Tabac, FDJ &amp; services de proximité à Saumur.
             </div>
-            <button class="cyber-btn" onclick="showModule('contact', document.querySelectorAll('.nav-link')[5])">
-              INFOS & ACCÈS →
-            </button>
+            <button class="cyber-btn" onclick="showModule('contact', document.querySelectorAll('.nav-link')[5])">📍 Infos &amp; Accès</button>
           </div>
         </section>
       `;
     }
 
-    function getConstructionHTML(pageTitle, subtitle) {
-      return `
-        <div class="construction-container">
-          <div class="cyber-badge">SECTION EN COURS DE PRÉPARATION</div>
-          <div class="cyber-loader">
-            <div class="cyber-loader-ring"></div>
-            <div class="cyber-loader-ring"></div>
-            <span style="color:var(--gold-bright);font-size:18px;">✨</span>
-          </div>
-          <h2 style="font-size: 28px; margin-bottom: 10px;">${pageTitle.toUpperCase()}</h2>
-          <p style="color: var(--grey-light); max-width: 500px; margin: 0 auto 24px auto; font-size: 14px; line-height: 1.6;">${subtitle}</p>
-          <button class="cyber-btn" onclick="showModule('accueil', document.querySelector('.nav-link'))">
-            🎄 RETOUR AUX CALENDRIERS FDJ
-          </button>
-        </div>
-      `;
+    // --- PAGE 2 : CARTE & BOISSONS ---
+    function getPageCarteHTML() {
+      return getPlaceholderPageHTML("Carte & Boissons", "ESPACE BAR");
     }
 
-    function getContactHTML() {
+    // --- PAGE 3 : BOUTIQUE & TABAC ---
+    function getPageBoutiqueHTML() {
+      return getPlaceholderPageHTML("Boutique & Tabac", "ESPACE BOUTIQUE");
+    }
+
+    // --- PAGE 4 : ESPACE FDJ ---
+    function getPageFdjHTML() {
+      return getPlaceholderPageHTML("Espace FDJ", "JEUX DE GRATTAGE & TIRAGE");
+    }
+
+    // --- PAGE 5 : SERVICES DE PROXIMITÉ ---
+    function getPageServicesHTML() {
+      return getPlaceholderPageHTML("Services de Proximité", "PRATIQUE AU QUOTIDIEN");
+    }
+
+    // --- PAGE 6 : CONTACT & INFOS ---
+    function getPageContactHTML() {
       return `
-        <div class="fairy-stage" style="text-align: left;">
+        <div class="construction-container" style="text-align: left; align-items: stretch;">
           <div style="text-align: center;">
-            <div class="cyber-badge">📍 SAUMUR • PAYS DE LA LOIRE</div>
-            <div class="fairy-gold-title">LE CODE BAR</div>
-            <div class="fairy-script-sub" style="font-size: 40px;">Votre commerce de proximité</div>
+            <div class="cyber-badge">SAUMUR • MAINE-ET-LOIRE</div>
+            <h2 style="font-size: 24px; color: #fff; margin-bottom: 8px;">Le Code Bar — Contact &amp; Infos</h2>
+            <p style="color: var(--grey-light); font-size: 14px;">Retrouvez vos calendriers Jours de Chance FDJ et nos services sur place à Saumur.</p>
           </div>
           <div class="info-grid">
             <div class="info-card">
-              <div style="font-size:28px;">☕</div>
-              <h3>Bar & Convivialité</h3>
-              <p>Pause café, boissons fraîches et accueil chaleureux toute l'année à Saumur.</p>
+              <h3>📍 Localisation</h3>
+              <p>Saumur (49400)<br>Accès facile et accueil convivial au comptoir.</p>
             </div>
             <div class="info-card">
-              <div style="font-size:28px;">🍀</div>
-              <h3>Point de vente FDJ</h3>
-              <p>Calendriers de l'Avent Jours de Chance, jeux illiko, Loto, EuroMillions et Parions Sport.</p>
+              <h3>🎄 Calendriers FDJ</h3>
+              <p>Éditions limitées Jours de Chance (20 €, 30 € et 50 €) disponibles dans la limite des stocks.</p>
             </div>
             <div class="info-card">
-              <div style="font-size:28px;">📰</div>
-              <h3>Tabac & Presse Locale</h3>
-              <p>Tabac, accessoires fumeurs, Le Courrier de l'Ouest et services du quotidien.</p>
+              <h3>⚠️ Jeu Responsable</h3>
+              <p>Interdit aux mineurs (-18 ans). Jouer comporte des risques : endettement, isolement, dépendance. Appelez le 09 74 75 13 13.</p>
             </div>
-          </div>
-          <div style="text-align: center; margin-top: 28px;">
-            <button class="cyber-btn" onclick="showModule('accueil', document.querySelector('.nav-link'))">
-              🎄 DÉCOUVRIR LES 3 OFFRES CALENDRIERS FDJ
-            </button>
           </div>
         </div>
       `;
+    }
+
+    // --- POP-UP MAJORITÉ (+18) ---
+    function getPopupAgeHTML() {
+      return `
+        <div class="pedago-shield">🔞</div>
+        <div class="cyber-badge" style="border-color:#ff5555; color:#ff8888; background:rgba(255,85,85,0.12);">ACCÈS RÉSERVÉ AUX MAJEURS (+18)</div>
+        <h2 style="font-size: 22px; color: #fff; margin-bottom: 8px;">Vérification de majorité</h2>
+        <p style="color: var(--grey-light); font-size: 13px; line-height: 1.5;">
+          Ce site présente des offres liées aux jeux d'argent et de hasard (FDJ) ainsi qu'un espace bar/tabac.
+        </p>
+        <div class="pedago-cards">
+          <div class="pedago-card">
+            <div class="pedago-card-title">18+ Uniquement</div>
+            <div class="pedago-card-text">Jeux FDJ strictement interdits aux mineurs.</div>
+          </div>
+          <div class="pedago-card">
+            <div class="pedago-card-title">Modération</div>
+            <div class="pedago-card-text">L'abus d'alcool est dangereux pour la santé.</div>
+          </div>
+          <div class="pedago-card">
+            <div class="pedago-card-title">Aide &amp; Prévention</div>
+            <div class="pedago-card-text">Joueurs Info Service : 09 74 75 13 13.</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+          <button class="cyber-btn" onclick="confirmAge(true)">✓ J'ai 18 ans ou plus</button>
+          <button class="cyber-btn" style="background: transparent; color: #ff8888; border: 1px solid rgba(255,85,85,0.45);" onclick="confirmAge(false)">✕ J'ai moins de 18 ans</button>
+        </div>
+      `;
+    }
+
+    // Modèle générique pour les pages encore en préparation
+    function getPlaceholderPageHTML(title, subtitle) {
+      return `
+        <div class="construction-container">
+          <div class="cyber-loader">
+            <div class="cyber-loader-ring"></div>
+            <div class="cyber-loader-ring"></div>
+            <span style="font-family: var(--font-tech); font-size: 11px; color: var(--gold-bright);">WIP</span>
+          </div>
+          <div class="cyber-badge">${subtitle}</div>
+          <h2 style="font-size: 24px; color: #fff; margin-bottom: 10px;">${title}</h2>
+          <p style="color: var(--grey-light); max-width: 480px; font-size: 14px; line-height: 1.5; margin-bottom: 22px;">
+            Cette rubrique est en cours de préparation. Retrouvez nos calendriers de l'Avent FDJ directement sur l'accueil ou passez nous voir au comptoir à Saumur.
+          </p>
+          <button class="cyber-btn" onclick="showModule('accueil', document.querySelector('.nav-link'))">🎄 Retour à la Féerie FDJ</button>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       [JS 02] NAVIGATION, ÂGE, PIN & CONSOLE ADMIN (technique)
+       ========================================================================= */
+    const SITE_VERSION = "v2.1-feerie";
+    if (localStorage.getItem('site_version') !== SITE_VERSION) {
+      ['accueil', 'carte', 'boutique', 'fdj', 'services', 'contact', 'age'].forEach(k => {
+        localStorage.removeItem(`mod_${k}`);
+      });
+      localStorage.setItem('site_version', SITE_VERSION);
     }
 
     const DEFAULT_MODULES = {
-      age: `<div class="cyber-badge" style="border-color:#ff5555; color:#ff7777;">ACCÈS RÉGLEMENTÉ</div>
-<h2 style="font-size:24px; color:#fff; margin-bottom:12px;">AVEZ-VOUS PLUS DE 18 ANS ?</h2>
-<p style="color: var(--grey-light); margin-bottom: 24px; font-size: 14px; line-height:1.5;">L'accès à ce site est strictement réservé aux personnes majeures, conformément à la réglementation sur la vente d'alcool, de tabac et les jeux de hasard (FDJ).</p>
-<div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-  <button class="cyber-btn" style="flex: 1; min-width: 160px;" onclick="confirmAge()">J'AI 18 ANS OU PLUS</button>
-  <button class="cyber-btn" style="flex: 1; min-width: 160px; background: transparent; color: #ff5555; border: 1px solid #ff5555;" onclick="rejectAge()">MOINS DE 18 ANS</button>
-</div>`,
-      accueil: getFairyAdventHTML(),
-      carte: getConstructionHTML('Carte & Boissons', 'Notre carte complète des boissons sera bientôt disponible en ligne.'),
-      boutique: getConstructionHTML('Boutique & Tabac', 'Présentation de nos articles fumeurs et accessoires prochainement en ligne.'),
-      fdj: getFairyAdventHTML(),
-      services: getConstructionHTML('Nos Services', 'Presse locale (Le Courrier de l\'Ouest) et services de proximité bientôt détaillés.'),
-      contact: getContactHTML()
+      accueil: getPageAccueilHTML(),
+      carte: getPageCarteHTML(),
+      boutique: getPageBoutiqueHTML(),
+      fdj: getPageFdjHTML(),
+      services: getPageServicesHTML(),
+      contact: getPageContactHTML(),
+      age: getPopupAgeHTML()
     };
 
-    function toggleMenu() { document.getElementById('nav-menu').classList.toggle('mobile-open'); }
+    let currentAdminKey = 'accueil';
+    let currentPinInput = "";
+    const SECRET_PIN = "1234";
+
     function showToast(msg, type = 'info') {
-      const t = document.createElement('div');
-      t.className = `toast ${type}`;
-      t.innerText = msg;
-      document.getElementById('toast-container').appendChild(t);
-      setTimeout(() => t.remove(), 3000);
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
     }
 
     function showCustomDialog(title, message, onConfirm) {
-      const dialog = document.getElementById('modal-dialog');
-      document.getElementById('dialog-title').innerText = title;
-      document.getElementById('dialog-message').innerText = message;
-      document.getElementById('dialog-btn-confirm').onclick = () => { dialog.classList.remove('active'); if (onConfirm) onConfirm(); };
-      document.getElementById('dialog-btn-cancel').onclick = () => dialog.classList.remove('active');
-      dialog.classList.add('active');
+      document.getElementById('dialog-title').textContent = title;
+      document.getElementById('dialog-message').textContent = message;
+      const modal = document.getElementById('modal-dialog');
+      const btnOk = document.getElementById('dialog-btn-confirm');
+      const btnCancel = document.getElementById('dialog-btn-cancel');
+
+      const cleanup = () => {
+        modal.classList.remove('active');
+        btnOk.onclick = null;
+        btnCancel.onclick = null;
+      };
+
+      btnOk.onclick = () => { cleanup(); if (onConfirm) onConfirm(); };
+      btnCancel.onclick = cleanup;
+      modal.classList.add('active');
     }
 
-    function renderModules() {
-      Object.keys(DEFAULT_MODULES).forEach(key => {
-        const slot = document.getElementById(`module-${key}`);
-        if (slot) slot.innerHTML = localStorage.getItem(`mod_${key}`) || DEFAULT_MODULES[key];
-      });
+    function toggleMenu() {
+      document.getElementById('nav-menu').classList.toggle('mobile-open');
     }
 
-    function showModule(key, navEl) {
-      document.querySelectorAll('.module-slot').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    function showModule(key, linkEl) {
+      document.querySelectorAll('.module-slot').forEach(slot => slot.classList.remove('active'));
       const target = document.getElementById(`module-${key}`);
-      if (target) target.classList.add('active');
-      if (navEl) navEl.classList.add('active');
+      if (target) {
+        target.innerHTML = localStorage.getItem(`mod_${key}`) || DEFAULT_MODULES[key] || '';
+        target.classList.add('active');
+      }
+      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+      if (linkEl) linkEl.classList.add('active');
       document.getElementById('nav-menu').classList.remove('mobile-open');
     }
 
-    function openPinModal() { currentPinInput = ""; updatePinDisplay(); document.getElementById('modal-pin').classList.add('active'); }
-    function closePinModal() { document.getElementById('modal-pin').classList.remove('active'); }
-    function pressNumpad(n) {
-      if (currentPinInput.length < 4) {
-        currentPinInput += n; updatePinDisplay();
-        if (currentPinInput.length === 4) setTimeout(checkAdminPin, 200);
+    function confirmAge(isAdult) {
+      if (isAdult) {
+        localStorage.setItem('age_verified', 'true');
+        document.body.classList.remove('age-restricted');
+        document.getElementById('modal-age').classList.remove('active');
+        showToast('Bienvenue au Code Bar à Saumur !', 'success');
+      } else {
+        localStorage.removeItem('age_verified');
+        showToast('Accès réservé aux personnes majeures (18+).', 'error');
       }
     }
-    function clearNumpad() { currentPinInput = currentPinInput.slice(0, -1); updatePinDisplay(); }
-    function updatePinDisplay() {
-      document.querySelectorAll('#pin-dots-container .pin-dot').forEach((d, i) => d.classList.toggle('filled', i < currentPinInput.length));
-    }
-    function checkAdminPin() {
-      if (currentPinInput === SECRET_PIN) { closePinModal(); openAdmin(); showToast('Accès administrateur accordé', 'success'); }
-      else { showToast('Code PIN incorrect !', 'error'); currentPinInput = ""; updatePinDisplay(); }
+
+    function forceResetAgeSecurity() {
+      localStorage.removeItem('age_verified');
+      closeAdmin();
+      document.body.classList.add('age-restricted');
+      document.getElementById('module-age').innerHTML = localStorage.getItem('mod_age') || DEFAULT_MODULES.age;
+      document.getElementById('modal-age').classList.add('active');
     }
 
-    window.addEventListener('keydown', (e) => {
-      if (document.getElementById('modal-pin').classList.contains('active')) {
-        if (e.key >= '0' && e.key <= '9') pressNumpad(e.key);
-        else if (e.key === 'Backspace') clearNumpad();
-        else if (e.key === 'Enter') checkAdminPin();
+    function updatePinDots() {
+      const dots = document.querySelectorAll('#pin-dots-container .pin-dot');
+      dots.forEach((dot, idx) => dot.classList.toggle('filled', idx < currentPinInput.length));
+    }
+
+    function openPinModal() {
+      currentPinInput = "";
+      updatePinDots();
+      document.getElementById('modal-pin').classList.add('active');
+    }
+
+    function closePinModal() {
+      currentPinInput = "";
+      updatePinDots();
+      document.getElementById('modal-pin').classList.remove('active');
+    }
+
+    function pressNumpad(digit) {
+      if (currentPinInput.length < 4) {
+        currentPinInput += digit;
+        updatePinDots();
+        if (currentPinInput.length === 4) checkAdminPin();
+      }
+    }
+
+    function clearNumpad() {
+      currentPinInput = currentPinInput.slice(0, -1);
+      updatePinDots();
+    }
+
+    function checkAdminPin() {
+      if (currentPinInput === SECRET_PIN) {
+        closePinModal();
+        openAdmin();
+        showToast('Console concepteur déverrouillée.', 'success');
+      } else {
+        showToast('Code PIN incorrect.', 'error');
+        currentPinInput = "";
+        updatePinDots();
+      }
+    }
+
+    function openAdmin() {
+      currentAdminKey = 'accueil';
+      document.querySelectorAll('.admin-module-btn').forEach((btn, i) => btn.classList.toggle('active', i === 0));
+      document.getElementById('admin-code-input').value = localStorage.getItem(`mod_${currentAdminKey}`) || DEFAULT_MODULES[currentAdminKey] || '';
+      document.getElementById('modal-admin').classList.add('active');
+    }
+
+    function closeAdmin() {
+      document.getElementById('modal-admin').classList.remove('active');
+    }
+
+    function selectAdminModule(key, btnEl) {
+      currentAdminKey = key;
+      document.querySelectorAll('.admin-module-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('admin-code-input').value = localStorage.getItem(`mod_${key}`) || DEFAULT_MODULES[key] || '';
+    }
+
+    function saveModule() {
+      const code = document.getElementById('admin-code-input').value;
+      localStorage.setItem(`mod_${currentAdminKey}`, code);
+      if (currentAdminKey === 'age') {
+        document.getElementById('module-age').innerHTML = code;
+      } else {
+        const slot = document.getElementById(`module-${currentAdminKey}`);
+        if (slot) slot.innerHTML = code;
+      }
+      showToast(`Module "${currentAdminKey}" publié.`, 'success');
+    }
+
+    function confirmResetModule() {
+      showCustomDialog(
+        'Réinitialiser le module',
+        `Restaurer le contenu d'origine pour "${currentAdminKey}" ?`,
+        () => {
+          localStorage.removeItem(`mod_${currentAdminKey}`);
+          const def = DEFAULT_MODULES[currentAdminKey] || '';
+          document.getElementById('admin-code-input').value = def;
+          if (currentAdminKey === 'age') {
+            document.getElementById('module-age').innerHTML = def;
+          } else {
+            const slot = document.getElementById(`module-${currentAdminKey}`);
+            if (slot) slot.innerHTML = def;
+          }
+          showToast(`Module "${currentAdminKey}" réinitialisé.`, 'success');
+        }
+      );
+    }
+
+    Object.keys(DEFAULT_MODULES).forEach(key => {
+      if (key !== 'age') {
+        const el = document.getElementById(`module-${key}`);
+        if (el) el.innerHTML = localStorage.getItem(`mod_${key}`) || DEFAULT_MODULES[key];
       }
     });
 
-    function checkAge() {
-      const ageModal = document.getElementById('modal-age');
-      if (sessionStorage.getItem('is_adult_session') === 'true') {
-        document.body.classList.remove('age-restricted');
-        ageModal.classList.remove('active');
-      } else {
-        document.body.classList.add('age-restricted');
-        renderModules();
-        ageModal.classList.add('active');
-      }
-    }
-    function confirmAge() { sessionStorage.setItem('is_adult_session', 'true'); checkAge(); showToast('Bienvenue au Code Bar — Saumur !', 'success'); }
-    function rejectAge() {
-      document.getElementById('module-age').innerHTML = `
-        <div class="pedago-shield">🛡️</div>
-        <div class="cyber-badge" style="border-color:#ff5555; color:#ff7777;">ACCÈS RÉSERVÉ AUX MAJEURS</div>
-        <h2 style="font-size:22px; color:#fff; margin-bottom:8px;">POURQUOI CE SITE EST BLOQUÉ ?</h2>
-        <p style="color: var(--grey-light); font-size: 13px;">Ce site présente des produits réservés exclusivement aux adultes.</p>
-        <div class="pedago-cards">
-          <div class="pedago-card"><div style="font-size:20px;">🔞</div><div class="pedago-card-title">Règle de la Loi</div><div class="pedago-card-text">Vente interdite aux moins de 18 ans.</div></div>
-          <div class="pedago-card"><div style="font-size:20px;">🫀</div><div class="pedago-card-title">Santé</div><div class="pedago-card-text">Produits dangereux pour la santé des jeunes.</div></div>
-          <div class="pedago-card"><div style="font-size:20px;">🎲</div><div class="pedago-card-title">Jeux FDJ</div><div class="pedago-card-text">Jeux d'argent strictement réservés aux adultes.</div></div>
-        </div>
-        <button class="cyber-btn" style="width:100%; background:#ff5555; color:#fff;" onclick="window.location.href='https://www.google.fr'">QUITTER LE SITE</button>
-      `;
-    }
-    function forceResetAgeSecurity() { sessionStorage.removeItem('is_adult_session'); closeAdmin(); checkAge(); }
+    document.getElementById('module-age').innerHTML = localStorage.getItem('mod_age') || DEFAULT_MODULES.age;
 
-    function openAdmin() { document.getElementById('modal-admin').classList.add('active'); loadAdminModuleCode(currentAdminKey); }
-    function closeAdmin() { document.getElementById('modal-admin').classList.remove('active'); }
-    function selectAdminModule(key, btn) {
-      currentAdminKey = key;
-      document.querySelectorAll('.admin-module-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      loadAdminModuleCode(key);
+    if (localStorage.getItem('age_verified') === 'true') {
+      document.body.classList.remove('age-restricted');
+    } else {
+      document.getElementById('modal-age').classList.add('active');
     }
-    function loadAdminModuleCode(key) { document.getElementById('admin-code-input').value = localStorage.getItem(`mod_${key}`) || DEFAULT_MODULES[key]; }
-    function saveModule() { localStorage.setItem(`mod_${currentAdminKey}`, document.getElementById('admin-code-input').value); renderModules(); showToast('Modifications publiées !', 'success'); }
-    function confirmResetModule() {
-      showCustomDialog('RÉINITIALISER LA PAGE', 'Restaurer la version par défaut ?', () => {
-        localStorage.removeItem(`mod_${currentAdminKey}`); loadAdminModuleCode(currentAdminKey); renderModules(); showToast('Page réinitialisée', 'info');
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', () => { renderModules(); checkAge(); });
   </script>
 </body>
 </html>
