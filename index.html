@@ -2,23 +2,24 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Lab 2714 — Bistro Nocturne</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cochons 007 — Bistro Nocturne</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg: #0c0a09;
-      --panel: rgba(20, 17, 15, 0.96);
-      --surface: #1b1714;
-      --cream: #f4ece1;
-      --muted: #b6aa9c;
-      --brass: #d4a857;
-      --copper: #c67856;
-      --ok: #5ec296;
-      --err: #d95d6e;
+      --bg: #05070e;
+      --panel: rgba(11, 15, 28, 0.94);
+      --surface: #12182b;
+      --cream: #f4f8ff;
+      --muted: #95a4c4;
+      --brass: #38e8ff;
+      --copper: #a855f7;
+      --gold: #f6c965;
+      --ok: #2ee6a6;
+      --err: #ff5b79;
     }
 
     * {
@@ -32,12 +33,25 @@
       width: 100%;
       min-height: 100dvh;
       background:
-        radial-gradient(circle at 18% 10%, rgba(212, 168, 87, 0.14), transparent 44%),
-        radial-gradient(circle at 86% 22%, rgba(198, 120, 86, 0.14), transparent 48%),
-        var(--bg);
+        radial-gradient(circle at 16% 12%, rgba(56, 232, 255, 0.16), transparent 44%),
+        radial-gradient(circle at 86% 18%, rgba(168, 85, 247, 0.16), transparent 48%),
+        linear-gradient(180deg, #05070e 0%, #090d1a 100%);
       color: var(--cream);
-      font-family: "DM Sans", system-ui, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       overflow-x: hidden;
+    }
+
+    html::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(56, 232, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 232, 255, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(circle at 50% 35%, #000 30%, transparent 82%);
     }
 
     #fx {
@@ -47,7 +61,6 @@
       z-index: 0;
     }
 
-    /* Film letterbox & grain overlays */
     .cinema-bars {
       position: fixed;
       inset: 0;
@@ -92,17 +105,48 @@
       max-width: 420px;
       min-height: 100dvh;
       margin: 0 auto;
-      background: var(--panel);
-      border-left: 1px solid rgba(212, 168, 87, 0.22);
-      border-right: 1px solid rgba(212, 168, 87, 0.22);
+      background: linear-gradient(180deg, rgba(13, 18, 34, 0.96), rgba(8, 11, 21, 0.98));
+      border-left: 1px solid rgba(56, 232, 255, 0.24);
+      border-right: 1px solid rgba(56, 232, 255, 0.24);
       padding:
         calc(12px + env(safe-area-inset-top))
         12px
-        calc(18px + env(safe-area-inset-bottom));
+        calc(16px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.88);
+      gap: 9px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(56, 232, 255, 0.16);
+    }
+
+    .tableau-frame {
+      position: relative;
+      border-radius: 14px;
+      padding: 8px;
+      background: linear-gradient(155deg, rgba(19, 27, 48, 0.92), rgba(9, 13, 25, 0.96));
+      border: 1px solid rgba(56, 232, 255, 0.28);
+      box-shadow: inset 0 0 24px rgba(56, 232, 255, 0.06), 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .tableau-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(56, 232, 255, 0.55), transparent 35%, transparent 65%, rgba(168, 85, 247, 0.55));
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding: 1px;
+      opacity: 0.65;
+    }
+
+    .board-shell {
+      background: transparent;
+      border: 0;
+      border-radius: 12px;
+      padding: 0;
+      box-shadow: none;
     }
 
     .top {
@@ -110,7 +154,7 @@
       align-items: center;
       gap: 10px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(212, 168, 87, 0.26);
+      border-bottom: 1px solid rgba(56, 232, 255, 0.22);
     }
 
     .pig-box {
@@ -119,8 +163,9 @@
       height: 52px;
       flex: 0 0 auto;
       border-radius: 14px;
-      background: linear-gradient(155deg, rgba(212, 168, 87, 0.2), rgba(198, 120, 86, 0.16));
-      border: 1px solid rgba(212, 168, 87, 0.5);
+      background: linear-gradient(145deg, rgba(56, 232, 255, 0.18), rgba(168, 85, 247, 0.18));
+      border: 1px solid rgba(56, 232, 255, 0.5);
+      box-shadow: 0 0 18px rgba(56, 232, 255, 0.16);
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -147,7 +192,7 @@
       position: absolute;
       right: 3px;
       top: 2px;
-      font-family: "IBM Plex Mono", monospace;
+      font-family: "JetBrains Mono", monospace;
       font-size: 7px;
       font-weight: 700;
       color: var(--brass);
@@ -160,7 +205,7 @@
 
     .title-wrap { flex: 1; min-width: 0; }
     .kicker {
-      font-family: "IBM Plex Mono", monospace;
+      font-family: "JetBrains Mono", monospace;
       font-size: 9px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -169,11 +214,14 @@
 
     h1 {
       margin: 1px 0 2px;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 21px;
-      font-weight: 700;
-      line-height: 1.05;
-      color: var(--cream);
+      font-family: "Orbitron", sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      background: linear-gradient(90deg, var(--cream), var(--brass), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .bubble {
@@ -184,49 +232,16 @@
       text-overflow: ellipsis;
     }
 
-    /* Bulle BD du cochon-guide */
     .comic-bubble {
       position: relative;
       display: flex;
       align-items: center;
       gap: 9px;
-      padding: 9px 12px;
-      border-radius: 13px;
-      background: linear-gradient(155deg, rgba(28, 24, 20, 0.96), rgba(16, 14, 12, 0.96));
-      border: 1px solid rgba(212, 168, 87, 0.42);
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 232, 255, 0.1), rgba(15, 21, 38, 0.96));
+      border: 1px solid rgba(56, 232, 255, 0.34);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      animation: comicFloat 3.6s ease-in-out infinite;
-    }
-
-    .comic-bubble::before {
-      content: "";
-      position: absolute;
-      top: -6px;
-      left: 24px;
-      width: 11px;
-      height: 11px;
-      background: #1c1814;
-      border-left: 1px solid rgba(212, 168, 87, 0.42);
-      border-top: 1px solid rgba(212, 168, 87, 0.42);
-      transform: rotate(45deg);
-    }
-
-    @keyframes comicFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
-    }
-
-    .comic-tag {
-      flex: 0 0 auto;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 3px 7px;
-      border-radius: 999px;
-      color: #14100a;
-      background: var(--brass);
     }
 
     .comic-text {
@@ -237,12 +252,12 @@
     }
 
     .btn-reset-all {
-      border: 1px solid rgba(217, 93, 110, 0.45);
-      background: rgba(217, 93, 110, 0.12);
-      color: #f3a4af;
+      border: 1px solid rgba(255, 91, 121, 0.45);
+      background: rgba(255, 91, 121, 0.12);
+      color: #ff9eb0;
       border-radius: 9px;
       padding: 6px 9px;
-      font-family: "IBM Plex Mono", monospace;
+      font-family: "JetBrains Mono", monospace;
       font-size: 9px;
       font-weight: 700;
       text-transform: uppercase;
@@ -255,39 +270,229 @@
       justify-content: space-between;
       gap: 8px;
       padding: 7px 11px;
-      border-radius: 10px;
-      background: rgba(12, 10, 9, 0.78);
-      border: 1px solid rgba(212, 168, 87, 0.3);
-      font-family: "IBM Plex Mono", monospace;
+      border-radius: 11px;
+      background: rgba(7, 10, 19, 0.86);
+      border: 1px solid rgba(56, 232, 255, 0.26);
+      font-family: "JetBrains Mono", monospace;
     }
 
     .combo-label {
-      color: var(--muted);
+      color: var(--brass);
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       font-size: 9px;
+      font-weight: 700;
     }
 
     .combo-slots { display: flex; gap: 5px; }
     .combo-slot {
       width: 24px;
       height: 24px;
-      border-radius: 6px;
+      border-radius: 7px;
       display: grid;
       place-items: center;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px dashed rgba(212, 168, 87, 0.36);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(56, 232, 255, 0.35);
       color: var(--muted);
       transition: transform 0.32s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
     .combo-slot.filled {
-      background: linear-gradient(145deg, rgba(212, 168, 87, 0.25), rgba(94, 194, 150, 0.2));
+      background: linear-gradient(145deg, rgba(56, 232, 255, 0.24), rgba(46, 230, 166, 0.22));
       border: 1px solid var(--brass);
-      color: var(--brass);
+      color: var(--cream);
+      box-shadow: 0 0 12px rgba(56, 232, 255, 0.28);
       animation: slotPop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .combo-slot.landing {
+      animation: slotLand 0.55s cubic-bezier(0.18, 1.45, 0.32, 1);
+      box-shadow: 0 0 22px rgba(246, 201, 101, 0.85), inset 0 0 10px rgba(56, 232, 255, 0.65);
+    }
+
+    @keyframes slotLand {
+      0% { transform: scale(1.75); }
+      55% { transform: scale(0.86); }
+      100% { transform: scale(1); }
+    }
+
+    .digit-zoom-flyer {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      font-family: "Orbitron", sans-serif;
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 0 24px rgba(246, 201, 101, 0.95), 0 0 42px rgba(56, 232, 255, 0.75);
+      transform: translate(-50%, -50%) scale(0.35);
+      opacity: 0;
+      transition:
+        left 0.68s cubic-bezier(0.22, 1.15, 0.36, 1),
+        top 0.68s cubic-bezier(0.22, 1.15, 0.36, 1),
+        transform 0.68s cubic-bezier(0.22, 1.15, 0.36, 1),
+        font-size 0.68s cubic-bezier(0.22, 1.15, 0.36, 1),
+        opacity 0.22s ease;
+    }
+
+    .stage-interlude {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(56, 232, 255, 0.2), rgba(168, 85, 247, 0.14) 48%, rgba(5, 7, 14, 0.96) 82%);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      transition: opacity 0.32s ease;
+    }
+
+    .stage-interlude.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .interlude-card {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 20px;
+      padding: 22px 18px;
+      background: linear-gradient(165deg, rgba(16, 23, 43, 0.96), rgba(8, 11, 21, 0.98));
+      border: 1px solid rgba(56, 232, 255, 0.45);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85), 0 0 36px rgba(56, 232, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .interlude-digit-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+    }
+
+    .interlude-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 2px dashed rgba(56, 232, 255, 0.65);
+      animation: ringSpin 2.6s linear infinite;
+    }
+
+    @keyframes ringSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .interlude-digit {
+      font-family: "Orbitron", sans-serif;
+      font-size: 62px;
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 0 28px rgba(246, 201, 101, 0.9), 0 0 48px rgba(56, 232, 255, 0.65);
+      transform: scale(0.35);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.2, 1.45, 0.32, 1), opacity 0.3s ease;
+    }
+
+    .stage-interlude.zoomed .interlude-digit {
+      transform: scale(1.12);
+      opacity: 1;
+    }
+
+    .interlude-vault-bar {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(5, 8, 16, 0.88);
+      border: 1px solid rgba(246, 201, 101, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .interlude-vault-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    .interlude-slots {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .interlude-slot {
+      height: 46px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: "Orbitron", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(56, 232, 255, 0.35);
+      transition: transform 0.38s cubic-bezier(0.2, 1.45, 0.32, 1), border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .interlude-slot.filled {
+      color: var(--cream);
+      background: linear-gradient(145deg, rgba(56, 232, 255, 0.22), rgba(46, 230, 166, 0.2));
+      border: 1px solid var(--brass);
+    }
+
+    .interlude-slot.locked {
+      color: var(--gold);
+      background: linear-gradient(145deg, rgba(246, 201, 101, 0.28), rgba(56, 232, 255, 0.22));
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 20px rgba(246, 201, 101, 0.65);
+      transform: scale(1.16);
+    }
+
+    .stage-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .stage-pill {
+      border: 1px solid rgba(56, 232, 255, 0.22);
+      background: rgba(13, 19, 36, 0.72);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 7px 4px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .stage-pill.active {
+      border-color: var(--brass);
+      background: linear-gradient(135deg, rgba(56, 232, 255, 0.24), rgba(168, 85, 247, 0.22));
+      color: var(--cream);
+      box-shadow: 0 0 14px rgba(56, 232, 255, 0.22);
+    }
+
+    .stage-pill.done {
+      border-color: rgba(46, 230, 166, 0.6);
+      color: var(--ok);
     }
 
     @keyframes slotPop {
@@ -308,25 +513,17 @@
     .scan-bar { height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
     .scan-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--copper), var(--brass), var(--ok)); transition: width 0.28s ease; }
     .chip {
-      font-family: "IBM Plex Mono", monospace;
+      font-family: "JetBrains Mono", monospace;
       font-size: 9.5px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(212, 168, 87, 0.12);
-      border: 1px solid rgba(212, 168, 87, 0.32);
+      background: rgba(56, 232, 255, 0.12);
+      border: 1px solid rgba(56, 232, 255, 0.32);
       color: var(--brass);
     }
 
-    .board-shell {
-      background: #120f0d;
-      border: 1px solid rgba(212, 168, 87, 0.42);
-      border-radius: 12px;
-      padding: 8px;
-      box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.72);
-    }
-
-    .pairs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; perspective: 700px; }
+    .pairs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
     .card-tile {
       position: relative;
       aspect-ratio: 1 / 1.08;
@@ -334,43 +531,54 @@
       padding: 0;
       background: transparent;
       cursor: pointer;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
       transform-style: preserve-3d;
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .card-tile.flipped, .card-tile.matched { transform: rotateY(180deg); }
+    .card-tile.flipped .card-inner,
+    .card-tile.matched .card-inner { transform: rotateY(180deg); }
     .card-face {
       position: absolute;
       inset: 0;
       border-radius: 9px;
       backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      border: 1px solid rgba(212, 168, 87, 0.35);
+      border: 1px solid rgba(56, 232, 255, 0.35);
     }
     .card-back {
-      background: linear-gradient(155deg, #251e19, #14110f);
+      background: linear-gradient(155deg, #1b2440, #0d1221);
       color: var(--brass);
-      font-family: "Cormorant Garamond", serif;
-      font-size: 18px;
+      font-family: "Orbitron", sans-serif;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.12em;
     }
     .card-front {
       transform: rotateY(180deg);
-      background: linear-gradient(160deg, #2a221c, #171310);
+      background: linear-gradient(160deg, #212b4a, #101628);
       color: var(--cream);
-      border-color: rgba(212, 168, 87, 0.6);
+      border-color: rgba(246, 201, 101, 0.6);
       padding: 6px;
     }
     .card-tile.matched .card-front {
-      background: linear-gradient(160deg, rgba(94, 194, 150, 0.24), rgba(24, 52, 40, 0.9));
+      background: linear-gradient(160deg, rgba(46, 230, 166, 0.24), rgba(15, 42, 34, 0.92));
       border-color: var(--ok);
     }
-    .card-art { width: 36px; height: 36px; }
-    .card-code { font-family: "IBM Plex Mono", monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--brass); }
+    .card-tile.mismatch .card-front {
+      border-color: var(--err);
+      box-shadow: 0 0 12px rgba(255, 91, 121, 0.45);
+    }
+    .card-art { width: 34px; height: 34px; }
+    .card-code { font-family: "JetBrains Mono", monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--gold); }
 
     .riddle-box, .charade-card {
       display: flex;
@@ -378,40 +586,28 @@
       gap: 7px;
       padding: 12px;
       border-radius: 12px;
-      background: linear-gradient(155deg, rgba(31, 26, 22, 0.96), rgba(17, 14, 12, 0.96));
-      border: 1px solid rgba(212, 168, 87, 0.45);
+      background: linear-gradient(155deg, rgba(20, 28, 50, 0.96), rgba(10, 14, 26, 0.96));
+      border: 1px solid rgba(56, 232, 255, 0.42);
     }
     .riddle-box { display: none; }
     .riddle-box.open { display: flex; }
-    .riddle-kicker { font-family: "IBM Plex Mono", monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--brass); }
     .riddle-text, .verse { margin: 0; font-size: 13px; line-height: 1.55; color: var(--cream); }
-    .verse strong { color: var(--brass); }
-    .riddle-hint { margin: 0; font-family: "IBM Plex Mono", monospace; font-size: 10px; color: var(--muted); }
+    .verse strong { color: var(--gold); }
 
-    .words-head, .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 9.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--brass);
-    }
     .words-list { display: flex; flex-wrap: wrap; gap: 5px; }
     .w-tag {
-      font-family: "IBM Plex Mono", monospace;
+      font-family: "JetBrains Mono", monospace;
       font-size: 10px;
       font-weight: 700;
       padding: 3px 7px;
       border-radius: 6px;
-      background: rgba(212, 168, 87, 0.12);
-      border: 1px solid rgba(212, 168, 87, 0.32);
+      background: rgba(56, 232, 255, 0.12);
+      border: 1px solid rgba(56, 232, 255, 0.32);
       color: var(--cream);
       cursor: pointer;
     }
     .w-tag.found {
-      background: rgba(94, 194, 150, 0.18);
+      background: rgba(46, 230, 166, 0.18);
       border-color: var(--ok);
       color: var(--ok);
       text-decoration: line-through;
@@ -421,40 +617,30 @@
     .m-cell {
       aspect-ratio: 1 / 1;
       border-radius: 6px;
-      background: #231d19;
+      background: #172038;
       color: var(--cream);
-      border: 1px solid rgba(212, 168, 87, 0.28);
+      border: 1px solid rgba(56, 232, 255, 0.28);
       display: grid;
       place-items: center;
-      font-family: "IBM Plex Mono", monospace;
+      font-family: "JetBrains Mono", monospace;
       font-size: clamp(12px, 3.8vw, 15px);
       font-weight: 700;
       cursor: pointer;
     }
-    .m-cell.sel { background: linear-gradient(145deg, var(--brass), #a77c32); color: #14100a; }
-    .m-cell.found { background: linear-gradient(145deg, var(--ok), #2d7a5b); color: #091811; border-color: #bfead6; }
+    .m-cell.sel { background: linear-gradient(145deg, var(--gold), #c8962a); color: #14100a; }
+    .m-cell.found { background: linear-gradient(145deg, var(--ok), #1d8a63); color: #061811; border-color: #bfead6; }
     .m-cell.hint-hit { outline: 2px solid var(--brass); outline-offset: -2px; }
 
-    .mini-act {
-      background: transparent;
-      border: 1px solid rgba(212, 168, 87, 0.38);
-      color: var(--brass);
-      border-radius: 6px;
-      padding: 2px 7px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 9px;
-      cursor: pointer;
-    }
     .draw-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; touch-action: none; user-select: none; }
     .d-cell {
       height: 34px;
       border-radius: 6px;
-      background: #2a221d;
+      background: #1d2742;
       color: var(--cream);
-      border: 1px solid rgba(212, 168, 87, 0.55);
+      border: 1px solid rgba(56, 232, 255, 0.5);
       display: grid;
       place-items: center;
-      font-family: "IBM Plex Mono", monospace;
+      font-family: "JetBrains Mono", monospace;
       font-size: 13px;
       font-weight: 700;
       position: relative;
@@ -467,28 +653,34 @@
       inset: 0;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, #2a221d, #15110f);
-      color: var(--brass);
+      background: linear-gradient(135deg, #1d2742, #0d1222);
+      color: var(--gold);
       font-size: 13px;
     }
 
-    .cw-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; user-select: none; }
+    .cw-grid {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 2px;
+      width: 100%;
+      user-select: none;
+    }
     .g-cell {
       aspect-ratio: 1 / 1;
       border-radius: 4px;
-      background: #231d19;
+      background: #172038;
       color: var(--cream);
-      border: 1px solid rgba(212, 168, 87, 0.25);
+      border: 1px solid rgba(56, 232, 255, 0.25);
       display: grid;
       place-items: center;
-      font-family: "IBM Plex Mono", monospace;
+      font-family: "JetBrains Mono", monospace;
       font-size: clamp(10.5px, 3.2vw, 13px);
       font-weight: 700;
       cursor: pointer;
       position: relative;
     }
-    .g-cell.wall { background: #090706; border-color: rgba(255, 255, 255, 0.04); color: transparent; cursor: default; }
-    .g-cell.chk { background: linear-gradient(145deg, var(--ok), #2d7a5b); color: #091811; border-color: #bfead6; }
+    .g-cell.wall { background: #070a12; border-color: rgba(255, 255, 255, 0.04); color: transparent; cursor: default; }
+    .g-cell.chk { background: linear-gradient(145deg, var(--ok), #1d8a63); color: #061811; border-color: #bfead6; }
 
     .hint-row {
       display: flex;
@@ -500,12 +692,12 @@
     }
     .hint-txt { font-size: 11.5px; color: var(--muted); }
     .btn-hint {
-      border: 1px solid rgba(212, 168, 87, 0.45);
-      background: rgba(212, 168, 87, 0.14);
+      border: 1px solid rgba(56, 232, 255, 0.45);
+      background: rgba(56, 232, 255, 0.14);
       color: var(--brass);
       border-radius: 8px;
       padding: 6px 10px;
-      font-family: "IBM Plex Mono", monospace;
+      font-family: "JetBrains Mono", monospace;
       font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
@@ -518,42 +710,47 @@
       min-width: 0;
       padding: 11px 10px;
       border-radius: 10px;
-      background: rgba(10, 8, 7, 0.9);
-      border: 1px solid rgba(212, 168, 87, 0.55);
-      color: var(--brass);
-      font-family: "IBM Plex Mono", monospace;
+      background: rgba(6, 9, 18, 0.92);
+      border: 1px solid rgba(56, 232, 255, 0.45);
+      color: var(--gold);
+      font-family: "JetBrains Mono", monospace;
       font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-align: center;
       text-transform: uppercase;
+      outline: none;
+    }
+    .inp:focus {
+      border-color: var(--brass);
+      box-shadow: 0 0 14px rgba(56, 232, 255, 0.28);
     }
     .btn {
       border: 0;
       border-radius: 10px;
       padding: 0 16px;
       min-height: 42px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11.5px;
+      font-family: "Orbitron", sans-serif;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       cursor: pointer;
     }
-    .btn.go { background: linear-gradient(135deg, var(--brass), #a77c32); color: #14100a; }
+    .btn.go { background: linear-gradient(135deg, var(--brass), #7c8cff); color: #060912; box-shadow: 0 0 18px rgba(56, 232, 255, 0.25); }
     .btn.sub {
       width: 100%;
       min-height: 38px;
-      background: rgba(212, 168, 87, 0.12);
+      background: rgba(56, 232, 255, 0.08);
       color: var(--brass);
-      border: 1px solid rgba(212, 168, 87, 0.35);
+      border: 1px solid rgba(56, 232, 255, 0.3);
+      font-family: "JetBrains Mono", monospace;
     }
 
     .status { min-height: 18px; font-size: 12px; text-align: center; color: var(--brass); }
     .status.err { color: var(--err); }
     .status.ok { color: var(--ok); font-weight: 700; }
 
-    /* Salle des Coffres finale + saisie combinaison + bon cadeau */
     .vault-modal {
       position: fixed;
       inset: 0;
@@ -562,7 +759,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(6, 5, 4, 0.9);
+      background: rgba(5, 7, 14, 0.92);
       backdrop-filter: blur(14px);
       overflow-y: auto;
     }
@@ -572,8 +769,8 @@
       max-width: 410px;
       border-radius: 18px;
       padding: 18px;
-      background: linear-gradient(165deg, #1b1714, #0d0b09);
-      border: 1px solid rgba(212, 168, 87, 0.62);
+      background: linear-gradient(165deg, #12182b, #080b14);
+      border: 1px solid rgba(56, 232, 255, 0.55);
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.92);
       display: flex;
       flex-direction: column;
@@ -582,11 +779,12 @@
     }
     .vault-reel {
       width: 100%;
-      height: 146px;
+      height: 192px;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(212, 168, 87, 0.42);
-      background: #070605;
+      border: 1px solid rgba(246, 201, 101, 0.55);
+      background: #060508;
+      box-shadow: inset 0 0 36px rgba(56, 232, 255, 0.16), 0 12px 30px rgba(0, 0, 0, 0.65);
     }
     #vault-canvas { width: 100%; height: 100%; display: block; }
 
@@ -595,20 +793,19 @@
       width: 100%;
       height: 50px;
       border-radius: 11px;
-      background: #0b0908;
-      border: 1.5px solid rgba(212, 168, 87, 0.55);
-      color: var(--brass);
-      font-family: "IBM Plex Mono", monospace;
+      background: #060912;
+      border: 1.5px solid rgba(56, 232, 255, 0.55);
+      color: var(--gold);
+      font-family: "Orbitron", sans-serif;
       font-size: 20px;
       font-weight: 700;
       text-align: center;
       outline: none;
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .vault-digit-inp:focus {
       transform: translateY(-2px);
-      border-color: var(--cream);
-      box-shadow: 0 0 14px rgba(212, 168, 87, 0.35);
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(56, 232, 255, 0.35);
     }
 
     .vault-card.shake { animation: vaultShake 0.38s ease; }
@@ -623,14 +820,14 @@
     .voucher-card {
       display: none;
       flex-direction: column;
-      gap: 8px;
-      padding: 16px 14px;
+      gap: 9px;
+      padding: 18px 16px;
       border-radius: 15px;
       background:
-        radial-gradient(circle at 85% 15%, rgba(212, 168, 87, 0.22), transparent 55%),
-        linear-gradient(155deg, #241d16, #14100c);
-      border: 1.5px solid rgba(212, 168, 87, 0.85);
-      box-shadow: 0 14px 36px rgba(212, 168, 87, 0.18);
+        radial-gradient(circle at 85% 15%, rgba(246, 201, 101, 0.22), transparent 55%),
+        linear-gradient(155deg, #18213a, #0b101d);
+      border: 1.5px solid rgba(246, 201, 101, 0.9);
+      box-shadow: 0 14px 36px rgba(56, 232, 255, 0.16);
       text-align: left;
     }
     .voucher-card.open { display: flex; animation: voucherReveal 0.65s cubic-bezier(0.22, 1.25, 0.36, 1) both; }
@@ -638,24 +835,96 @@
       0% { opacity: 0; transform: translateY(18px) scale(0.92); filter: blur(4px); }
       100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
-    .voucher-kicker { font-family: "IBM Plex Mono", monospace; font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); }
-    .voucher-title { margin: 0; font-family: "Cormorant Garamond", serif; font-size: 24px; line-height: 1.1; color: var(--cream); }
-    .voucher-meta { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
-    .voucher-stamp {
-      align-self: flex-start;
-      margin-top: 2px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #14100a;
-      background: linear-gradient(90deg, var(--brass), var(--ok));
+    .voucher-card.fullscreen-voucher {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      margin: 0;
+      border-radius: 0;
+      border: 0;
+      padding:
+        calc(28px + env(safe-area-inset-top))
+        22px
+        calc(28px + env(safe-area-inset-bottom));
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(246, 201, 101, 0.24), transparent 58%),
+        radial-gradient(circle at 50% 80%, rgba(56, 232, 255, 0.16), transparent 60%),
+        linear-gradient(160deg, #162038, #070a14 85%);
+      box-shadow: none;
     }
+    .voucher-card.fullscreen-voucher .voucher-title {
+      font-size: clamp(34px, 9vw, 48px);
+      line-height: 1.05;
+    }
+    .voucher-card.fullscreen-voucher .voucher-meta {
+      max-width: 440px;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .voucher-card.fullscreen-voucher .voucher-sig {
+      font-size: 22px;
+    }
+    .voucher-actions.fullscreen-actions {
+      position: fixed;
+      left: 18px;
+      right: 18px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 72;
+      max-width: 460px;
+      margin: 0 auto;
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px;
+    }
+    .voucher-flyer {
+      position: fixed;
+      z-index: 75;
+      pointer-events: none;
+      width: 140px;
+      height: 86px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: linear-gradient(145deg, rgba(246, 201, 101, 0.96), rgba(56, 232, 255, 0.9));
+      color: #060912;
+      border: 2px solid #fff6d6;
+      box-shadow: 0 0 42px rgba(246, 201, 101, 0.95), 0 0 80px rgba(56, 232, 255, 0.65);
+      transform: translate(-50%, -50%) scale(0.28) rotate(-8deg);
+      opacity: 0;
+      transition:
+        left 0.95s cubic-bezier(0.18, 1.15, 0.28, 1),
+        top 0.95s cubic-bezier(0.18, 1.15, 0.28, 1),
+        width 0.95s cubic-bezier(0.18, 1.15, 0.28, 1),
+        height 0.95s cubic-bezier(0.18, 1.15, 0.28, 1),
+        border-radius 0.95s cubic-bezier(0.18, 1.15, 0.28, 1),
+        transform 0.95s cubic-bezier(0.18, 1.15, 0.28, 1),
+        opacity 0.25s ease;
+    }
+    .voucher-flyer-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .voucher-flyer-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .voucher-kicker { font-family: "JetBrains Mono", monospace; font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); }
+    .voucher-title { margin: 0; font-family: "Cormorant Garamond", serif; font-size: 25px; line-height: 1.08; color: var(--cream); }
+    .voucher-meta { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+    .voucher-sig { margin: 2px 0 0; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 16px; color: var(--gold); }
 
-    /* Intro cinématique post-scan QR */
     .qr-intro {
       position: fixed;
       inset: 0;
@@ -664,7 +933,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at 50% 42%, #1d1713, #070605 76%);
+      background: radial-gradient(circle at 50% 42%, #131b33, #05070e 76%);
       transition: opacity 0.65s ease, transform 0.65s ease;
     }
     .qr-intro.hidden { opacity: 0; transform: scale(1.04); pointer-events: none; }
@@ -680,31 +949,39 @@
       gap: 14px;
       padding: 24px 18px;
       border-radius: 20px;
-      background: linear-gradient(165deg, rgba(20, 17, 15, 0.84), rgba(10, 8, 7, 0.92));
-      border: 1px solid rgba(212, 168, 87, 0.34);
+      background: linear-gradient(165deg, rgba(13, 19, 36, 0.88), rgba(6, 9, 18, 0.94));
+      border: 1px solid rgba(56, 232, 255, 0.36);
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
     }
     .qr-title {
       margin: 0;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 32px;
-      line-height: 1.02;
+      font-family: "Orbitron", sans-serif;
+      font-size: 26px;
+      line-height: 1.1;
       color: var(--cream);
-      text-shadow: 0 10px 28px rgba(0, 0, 0, 0.8);
     }
     .qr-sub { margin: 0; font-size: 13px; color: var(--muted); }
     .btn-enter {
       border: 0;
       border-radius: 999px;
       padding: 13px 22px;
-      background: linear-gradient(135deg, var(--brass), #a77c32);
-      color: #14100a;
-      font-family: "IBM Plex Mono", monospace;
+      background: linear-gradient(135deg, var(--brass), var(--gold));
+      color: #060912;
+      font-family: "Orbitron", sans-serif;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
+    }
+
+    @media print {
+      body { background: #fff !important; color: #14100a !important; }
+      .phone-frame, #fx, .cinema-bars, .film-grain, .qr-intro, .stage-interlude, #vault-unlock-form, #vault-close, #voucher-actions, .vault-reel, #vault-instruction, #vault-status { display: none !important; }
+      .vault-modal { position: static !important; background: #fff !important; padding: 0 !important; display: block !important; }
+      .vault-card { border: none !important; box-shadow: none !important; background: #fff !important; max-width: 100% !important; }
+      .voucher-card { display: flex !important; border: 2px solid #14100a !important; background: #fff !important; color: #14100a !important; }
+      .voucher-title, .voucher-meta, .voucher-kicker, .voucher-sig { color: #14100a !important; }
     }
   </style>
 </head>
@@ -713,14 +990,33 @@
   <div class="cinema-bars" aria-hidden="true"></div>
   <div class="film-grain" aria-hidden="true"></div>
 
-  <!-- INTRO CINÉMATOGRAPHIQUE POST-SCAN QR -->
   <div class="qr-intro" id="qr-intro" role="dialog" aria-modal="true" aria-label="Introduction">
     <canvas id="intro-canvas" aria-hidden="true"></canvas>
     <div class="qr-intro-inner">
-      <div class="kicker">Signal QR Confirmé · Lab 2714</div>
-      <h2 class="qr-title">Table Réservée</h2>
-      <p class="qr-sub">La soirée commence dans l'arrière-salle.</p>
+      <div class="kicker">Signal QR Confirmé · Cochons 007</div>
+      <h2 class="qr-title">Mission Active</h2>
+      <p class="qr-sub">Quatre verrous gardent le coffre secret bloqué, à vous de le débloquer.</p>
       <button class="btn-enter" id="enter-btn" type="button">Entrer</button>
+    </div>
+  </div>
+
+  <!-- ANIMATION DE TRANSITION ENTRE ÉPREUVES -->
+  <div class="stage-interlude" id="stage-interlude" role="status" aria-live="polite" aria-label="Placement dans la combinaison">
+    <div class="interlude-card">
+      <div class="kicker" id="interlude-kicker">Verrou Levé</div>
+      <div class="interlude-digit-wrap">
+        <div class="interlude-ring" aria-hidden="true"></div>
+        <div class="interlude-digit" id="interlude-digit">2</div>
+      </div>
+      <div class="interlude-vault-bar">
+        <div class="interlude-vault-label">Combinaison du Coffre</div>
+        <div class="interlude-slots" id="interlude-slots">
+          <div class="interlude-slot" data-islot="0">·</div>
+          <div class="interlude-slot" data-islot="1">·</div>
+          <div class="interlude-slot" data-islot="2">·</div>
+          <div class="interlude-slot" data-islot="3">·</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -729,33 +1025,31 @@
       <div class="pig-box" id="pig">
         <span class="snort" id="snort">OINK!</span>
         <svg class="pig-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M16 22 L11 10 L25 17 Z" fill="#d4a857" stroke="#f4ece1" stroke-width="1.6" />
-          <path d="M48 22 L53 10 L39 17 Z" fill="#d4a857" stroke="#f4ece1" stroke-width="1.6" />
-          <circle cx="32" cy="34" r="20" fill="#c67856" stroke="#d4a857" stroke-width="1.8" />
+          <path d="M16 22 L11 10 L25 17 Z" fill="#f6c965" stroke="#f4f8ff" stroke-width="1.6" />
+          <path d="M48 22 L53 10 L39 17 Z" fill="#f6c965" stroke="#f4f8ff" stroke-width="1.6" />
+          <circle cx="32" cy="34" r="20" fill="#a855f7" stroke="#38e8ff" stroke-width="1.8" />
           <g class="pig-eye">
-            <circle cx="24" cy="29" r="3.2" fill="#0c0a09" />
-            <circle cx="40" cy="29" r="3.2" fill="#0c0a09" />
+            <circle cx="24" cy="29" r="3.2" fill="#05070e" />
+            <circle cx="40" cy="29" r="3.2" fill="#05070e" />
           </g>
-          <ellipse cx="32" cy="39" rx="10" ry="7" fill="#d4a857" stroke="#0c0a09" stroke-width="1.5" />
-          <circle cx="28.5" cy="39" r="2.1" fill="#2b1b12" />
-          <circle cx="35.5" cy="39" r="2.1" fill="#2b1b12" />
+          <ellipse cx="32" cy="39" rx="10" ry="7" fill="#f6c965" stroke="#05070e" stroke-width="1.5" />
+          <circle cx="28.5" cy="39" r="2.1" fill="#1b122b" />
+          <circle cx="35.5" cy="39" r="2.1" fill="#1b122b" />
         </svg>
       </div>
       <div class="title-wrap">
-        <div class="kicker">Lab 2714</div>
-        <h1>Bistro Nocturne</h1>
-        <div class="bubble" id="global-bubble">Résous chaque épreuve pour réunir la combinaison.</div>
+        <h1>Cochons 007</h1>
+        <div class="bubble" id="global-bubble">4 indices pour ouvrir le coffre.</div>
       </div>
       <button class="btn-reset-all" id="reset-combo-btn" type="button" title="Réinitialiser">Reset</button>
     </header>
 
-    <div class="comic-bubble" id="comic-bubble" role="status" aria-live="polite">
-      <span class="comic-tag">Guide</span>
-      <p class="comic-text" id="comic-text">Trouve les 6 paires pour révéler l'énigme des chambres.</p>
+    <div class="comic-bubble" id="comic-bubble" role="status" aria-live="polite" style="padding:7px 10px;">
+      <p class="comic-text" id="comic-text">Trouve les 6 paires pour révéler l'énigme.</p>
     </div>
 
     <div class="combo-bar" aria-label="Combinaison">
-      <span class="combo-label">Combinaison</span>
+      <span class="combo-label">Code</span>
       <div class="combo-slots" id="combo-slots">
         <div class="combo-slot" data-slot="0">·</div>
         <div class="combo-slot" data-slot="1">·</div>
@@ -764,20 +1058,27 @@
       </div>
     </div>
 
+    <nav class="stage-nav" aria-label="Étapes">
+      <button class="stage-pill active" type="button" data-tab="pairs">01</button>
+      <button class="stage-pill" type="button" data-tab="wordsearch">02</button>
+      <button class="stage-pill" type="button" data-tab="crossword">03</button>
+      <button class="stage-pill" type="button" data-tab="chest">04</button>
+    </nav>
+
     <!-- MODULE 01 : JEU DES PAIRES -->
     <section class="module-panel active" id="panel-pairs" aria-label="Jeu des Paires">
       <div class="hud-strip">
         <div class="scan-bar"><div class="scan-fill" id="pairs-scan"></div></div>
         <span class="chip" id="pairs-txt">0/6</span>
-        <span class="chip" id="pairs-moves">0 coups</span>
+        <span class="chip" id="pairs-moves">0</span>
       </div>
-      <div class="board-shell"><div class="pairs-grid" id="pairs-grid"></div></div>
+      <div class="tableau-frame">
+        <div class="board-shell"><div class="pairs-grid" id="pairs-grid"></div></div>
+      </div>
       <section class="riddle-box" id="pairs-riddle-box" aria-live="polite">
-        <div class="riddle-kicker">Énigme · Famille</div>
         <p class="riddle-text">
-          Chez <strong>Charlie</strong> et <strong>Marine</strong>, le même bruit de fond vient des chambres ; <strong>Émilie</strong>, en grande sœur, a toujours gardé un cran d'avance : quel chiffre Charlie et Marine ont-ils en commun ?
+          Suite logique : <strong>14</strong>, <strong>11</strong>, <strong>8</strong>, <strong>5</strong>, <strong>?</strong> — quel est le chiffre suivant ?
         </p>
-        <p class="riddle-hint">Indice : un chiffre ou son mot en lettres.</p>
       </section>
       <div class="dock">
         <input class="inp" id="pairs-ans" placeholder="CHIFFRE" autocomplete="off" maxlength="4" />
@@ -794,9 +1095,10 @@
         <span class="chip" id="ws-words-txt">0/0</span>
         <span class="chip" id="ws-rem-txt">49</span>
       </div>
-      <div class="words-head"><span>Mots à barrer</span><span id="ws-leftover-txt">49 cases</span></div>
       <div class="words-list" id="ws-words-list"></div>
-      <div class="board-shell"><div class="ms-grid" id="ws-grid"></div></div>
+      <div class="tableau-frame">
+        <div class="board-shell"><div class="ms-grid" id="ws-grid"></div></div>
+      </div>
       <div class="dock">
         <input class="inp" id="ws-ans" placeholder="MOT FINAL" autocomplete="off" maxlength="4" />
         <button class="btn go" id="ws-submit" type="button">OK</button>
@@ -812,21 +1114,24 @@
         <span class="chip" id="cw-pool-txt">0/14</span>
         <span class="chip" id="cw-chk-txt">0 ✓</span>
       </div>
-      <div class="section-head"><span>Tirage</span><button class="mini-act" id="cw-clear-chk" type="button">Reset ✓</button></div>
       <div class="draw-grid" id="cw-draw"></div>
-      <div class="board-shell"><div class="cw-grid" id="cw-grid"></div></div>
+      <div class="tableau-frame">
+        <div class="board-shell"><div class="cw-grid" id="cw-grid"></div></div>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <button class="btn sub" id="cw-clear-chk" type="button">Reset ✓</button>
+        <button class="btn sub" id="cw-auto" type="button">Auto-scan lettres tirées</button>
+      </div>
       <div class="dock">
         <input class="inp" id="cw-ans" placeholder="MOT RESTANT" autocomplete="off" maxlength="6" />
         <button class="btn go" id="cw-submit" type="button">OK</button>
       </div>
-      <button class="btn sub" id="cw-auto" type="button">Auto-scan lettres tirées</button>
       <div class="status" id="cw-status"></div>
     </section>
 
     <!-- MODULE 04 : CHARADE FINALE -->
     <section class="module-panel" id="panel-chest" aria-label="Charade du Coffret">
-      <section class="charade-card">
-        <div class="riddle-kicker">Énigme finale · Charade</div>
+      <section class="charade-card tableau-frame">
         <p class="verse">
           Mon premier est la sculpture de cheval en bois qui a piégé la ville de…<br />
           Mon deuxième est le contraire de <strong>« moins »</strong>.<br />
@@ -834,7 +1139,7 @@
           Mon tout est une opération : <strong>fais le compte</strong>.
         </p>
         <div class="hint-row">
-          <span class="hint-txt" id="chest-hint-txt">Un chiffre ou son mot en lettres.</span>
+          <span class="hint-txt" id="chest-hint-txt">Chiffre ou mot.</span>
           <button class="btn-hint" id="chest-hint-btn" type="button">Indice</button>
         </div>
       </section>
@@ -847,38 +1152,40 @@
   </main>
 
   <!-- SALLE DES COFFRES FINALE : COMBINAISON & BON CADEAU -->
-  <div class="vault-modal" id="vault-modal" role="dialog" aria-modal="true" aria-label="Salle des Coffres">
+  <div class="vault-modal" id="vault-modal" role="dialog" aria-modal="true" aria-label="Coffre Final">
     <div class="vault-card" id="vault-card">
-      <div class="kicker">Salle des Coffres</div>
-      <h1 style="font-size:22px;">Coffre Final</h1>
+      <h1 style="font-size:20px;margin:0;">Coffre 2714</h1>
       <div class="vault-reel" aria-hidden="true">
         <canvas id="vault-canvas"></canvas>
       </div>
       <p id="vault-instruction" style="margin:0;font-size:12.5px;color:var(--muted);">
-        Entre la combinaison à 4 chiffres trouvée au fil des épreuves pour ouvrir le coffre.
+        Entre la combinaison à 4 chiffres pour ouvrir le coffre.
       </p>
 
-      <form id="vault-unlock-form" style="display:flex;flex-direction:column;gap:9px;">
+      <form id="vault-unlock-form" style="display:flex;flex-direction:column;gap:8px;">
         <div class="vault-keypad">
           <input class="vault-digit-inp" id="vd-0" inputmode="numeric" maxlength="1" aria-label="Chiffre 1" />
           <input class="vault-digit-inp" id="vd-1" inputmode="numeric" maxlength="1" aria-label="Chiffre 2" />
           <input class="vault-digit-inp" id="vd-2" inputmode="numeric" maxlength="1" aria-label="Chiffre 3" />
           <input class="vault-digit-inp" id="vd-3" inputmode="numeric" maxlength="1" aria-label="Chiffre 4" />
         </div>
-        <button class="btn go" id="vault-unlock-btn" type="submit" style="width:100%;">Déverrouiller le coffre</button>
+        <button class="btn go" id="vault-unlock-btn" type="submit" style="width:100%;">Ouvrir</button>
       </form>
       <div class="status" id="vault-status"></div>
 
       <section class="voucher-card" id="voucher-card" aria-live="polite">
-        <div class="voucher-kicker">Bon Cadeau · Offert par les enfants</div>
-        <h2 class="voucher-title">Restaurant « À Copains Comme Cochons »</h2>
-        <p class="voucher-meta">
-          Le coffre est ouvert. Ce bon vous invite à partager un repas au restaurant <strong>À Copains Comme Cochons</strong>.
-        </p>
-        <span class="voucher-stamp">Coffre Ouvert · 2714</span>
+        <div class="voucher-kicker">Bon restaurant · Offert de la part de vos enfants</div>
+        <h2 class="voucher-title">À Copains Comme Cochons</h2>
+        <p class="voucher-meta">Invitation à un repas au restaurant, offerte par Charlie, Marine et Émilie.</p>
+        <p class="voucher-sig">Code d'ouverture : 2714</p>
       </section>
 
-      <button class="btn sub" id="vault-close" type="button" style="width:100%;">Fermer la salle</button>
+      <div class="grid grid-cols-2 gap-2 voucher-actions" id="voucher-actions" style="display:none;">
+        <button class="btn sub" id="voucher-copy" type="button">Copier</button>
+        <button class="btn sub" id="voucher-print" type="button">Imprimer</button>
+      </div>
+
+      <button class="btn sub" id="vault-close" type="button" style="width:100%;">Fermer</button>
     </div>
   </div>
 
@@ -892,7 +1199,13 @@
       let introRaf = null;
       let vaultRaf = null;
 
-      // Particules globales
+      const COMIC_LINES = {
+        pairs: "Jeu 1 — Retourne les 6 paires, puis résous l'énigme des chambres.",
+        wordsearch: "Jeu 2 — Barre les mots dans la grille 7×7, puis saisis le mot restant.",
+        crossword: "Jeu 3 — Gratte le tirage, coche la grille 9×9, puis trouve le mot restant.",
+        chest: "Jeu 4 — Dernière charade pour ouvrir le coffre final."
+      };
+
       const fxCanvas = document.getElementById("fx");
       const fxCtx = fxCanvas.getContext("2d");
       const sparks = [];
@@ -900,7 +1213,7 @@
       addEventListener("resize", resizeFx);
       resizeFx();
 
-      function spawnSparks(x, y, color = "#d4a857", n = 22) {
+      function spawnSparks(x, y, color = "#38e8ff", n = 22) {
         for (let i = 0; i < n; i++) {
           const a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
           const sp = 1.6 + Math.random() * 4.2;
@@ -927,18 +1240,12 @@
       function pigMood(mode, word) {
         const box = document.getElementById("pig");
         const snort = document.getElementById("snort");
+        if (!box || !snort) return;
         box.classList.remove("happy", "alert");
         snort.textContent = word;
         void box.offsetWidth;
         box.classList.add(mode);
       }
-
-      const COMIC_LINES = {
-        pairs: "Jeu 1 — Retourne les 6 paires de la table. Une fois trouvées, résous l'énigme des chambres !",
-        wordsearch: "Jeu 2 — Glisse sur les mots cachés dans la grille 7×7, puis saisis le mot formé par les 4 lettres restantes.",
-        crossword: "Jeu 3 — Gratte le tirage, coche les lettres correspondantes sur la grille 9×9, puis trouve le mot restant.",
-        chest: "Jeu 4 — Dernière charade ! Donne ta réponse pour ouvrir la Salle des Coffres et son coffre final."
-      };
 
       function setComicLine(text) {
         const el = document.getElementById("comic-text");
@@ -953,29 +1260,146 @@
         return [null, null, null, null];
       }
 
-      function saveComboDigit(index, digit) {
+      function saveComboDigit(index, digit, sourceEl = null, nextTab = null) {
         const combo = loadCombo();
+        const prev = combo[index];
         combo[index] = digit;
         try { localStorage.setItem(COMBO_KEY, JSON.stringify(combo)); } catch {}
-        renderCombo(combo);
+        renderCombo(combo, { skipAutoVault: Boolean(nextTab) });
+        if (prev !== digit || nextTab) {
+          playStageInterlude(index, digit, combo, nextTab, sourceEl);
+        }
+      }
+
+      let interludeTimer = null;
+      function playStageInterlude(index, digit, combo, nextTab = null, sourceEl = null) {
+        const overlay = document.getElementById("stage-interlude");
+        const digitEl = document.getElementById("interlude-digit");
+        const kickerEl = document.getElementById("interlude-kicker");
+        const slots = overlay?.querySelectorAll(".interlude-slot") || [];
+        if (!overlay || !digitEl) {
+          if (nextTab) switchTab(nextTab);
+          return;
+        }
+
+        clearTimeout(interludeTimer);
+        digitEl.textContent = digit;
+        if (kickerEl) kickerEl.textContent = `Épreuve 0${index + 1} · Chiffre ${digit}`;
+        slots.forEach((slot, i) => {
+          const val = combo[i];
+          slot.textContent = i === index ? "·" : (val ?? "·");
+          slot.classList.toggle("filled", i !== index && val !== null);
+          slot.classList.remove("locked");
+        });
+
+        overlay.classList.remove("zoomed");
+        overlay.classList.add("open");
+        document.body.classList.add("cinema-active");
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => overlay.classList.add("zoomed"));
+        });
+
+        setTimeout(() => {
+          const targetSlot = overlay.querySelector(`.interlude-slot[data-islot="${index}"]`);
+          if (targetSlot) {
+            targetSlot.textContent = digit;
+            targetSlot.classList.add("filled", "locked");
+            const r = targetSlot.getBoundingClientRect();
+            spawnSparks(r.left + r.width / 2, r.top + r.height / 2, "#f6c965", 34);
+          }
+          animateDigitToComboSlot(index, digit, sourceEl);
+        }, 720);
+
+        interludeTimer = setTimeout(() => {
+          overlay.classList.remove("zoomed", "open");
+          document.body.classList.remove("cinema-active");
+          if (nextTab) {
+            switchTab(nextTab);
+          } else if (combo.every(v => v !== null) && !vaultOpenedOnce) {
+            vaultOpenedOnce = true;
+            openVaultRoom();
+          }
+        }, 1680);
+      }
+
+      function animateDigitToComboSlot(index, digit, sourceEl = null) {
+        const targetSlot = document.querySelector(`.combo-slot[data-slot="${index}"]`);
+        if (!targetSlot) return;
+
+        const targetRect = targetSlot.getBoundingClientRect();
+        const destX = targetRect.left + targetRect.width / 2;
+        const destY = targetRect.top + targetRect.height / 2;
+
+        let startX = innerWidth / 2;
+        let startY = innerHeight * 0.55;
+        if (sourceEl && typeof sourceEl.getBoundingClientRect === "function") {
+          const r = sourceEl.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0) {
+            startX = r.left + r.width / 2;
+            startY = r.top + r.height / 2;
+          }
+        }
+
+        const flyer = document.createElement("div");
+        flyer.className = "digit-zoom-flyer";
+        flyer.textContent = digit;
+        flyer.style.left = `${startX}px`;
+        flyer.style.top = `${startY}px`;
+        flyer.style.fontSize = "74px";
+        document.body.appendChild(flyer);
+
+        requestAnimationFrame(() => {
+          flyer.style.opacity = "1";
+          flyer.style.transform = "translate(-50%, -50%) scale(1.22)";
+          setTimeout(() => {
+            flyer.style.left = `${destX}px`;
+            flyer.style.top = `${destY}px`;
+            flyer.style.fontSize = "16px";
+            flyer.style.transform = "translate(-50%, -50%) scale(1)";
+          }, 190);
+        });
+
+        setTimeout(() => {
+          flyer.style.opacity = "0";
+          targetSlot.classList.remove("landing");
+          void targetSlot.offsetWidth;
+          targetSlot.classList.add("landing");
+          spawnSparks(destX, destY, "#f6c965", 24);
+          setTimeout(() => {
+            targetSlot.classList.remove("landing");
+            flyer.remove();
+          }, 560);
+        }, 860);
       }
 
       function switchTab(target) {
         document.querySelectorAll(".module-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${target}`));
+        document.querySelectorAll(".stage-pill").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === target));
         if (COMIC_LINES[target]) setComicLine(COMIC_LINES[target]);
       }
 
-      function renderCombo(combo = loadCombo()) {
+      document.querySelectorAll(".stage-pill").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      function renderCombo(combo = loadCombo(), opts = {}) {
         document.querySelectorAll(".combo-slot").forEach((el, i) => {
           const val = combo[i];
           el.textContent = val ?? "·";
           el.classList.toggle("filled", val !== null);
         });
 
+        const tabOrder = ["pairs", "wordsearch", "crossword", "chest"];
+        document.querySelectorAll(".stage-pill").forEach((btn, i) => {
+          btn.classList.toggle("done", combo[i] !== null);
+          if (!btn.dataset.tab) btn.dataset.tab = tabOrder[i];
+        });
+
         const isComplete = combo.every(v => v !== null);
         if (isComplete) {
-          document.getElementById("global-bubble").textContent = `4 indices réunis (${combo.join("·")}) — Salle des Coffres prête !`;
-          if (!vaultOpenedOnce) {
+          document.getElementById("global-bubble").textContent = `4 indices réunis (${combo.join("·")}) — Coffre prêt !`;
+          if (!vaultOpenedOnce && !opts.skipAutoVault) {
             vaultOpenedOnce = true;
             setTimeout(() => openVaultRoom(), 750);
           }
@@ -984,7 +1408,6 @@
         }
       }
 
-      // Intro cinématique Canvas
       const introCanvas = document.getElementById("intro-canvas");
       const introCtx = introCanvas.getContext("2d");
       const introStart = performance.now();
@@ -1001,21 +1424,21 @@
         introCtx.save();
         introCtx.scale(dpr, dpr);
         const t = (now - introStart) / 1000;
-        introCtx.fillStyle = "#070605";
+        introCtx.fillStyle = "#05070e";
         introCtx.fillRect(0, 0, w, h);
 
         const beamX = w * (0.5 + Math.sin(t * 0.55) * 0.14);
         const grad = introCtx.createRadialGradient(beamX, h * 0.34, 10, beamX, h * 0.42, Math.max(w, h) * 0.65);
-        grad.addColorStop(0, "rgba(212, 168, 87, 0.24)");
-        grad.addColorStop(0.55, "rgba(198, 120, 86, 0.08)");
-        grad.addColorStop(1, "rgba(7, 6, 5, 0)");
+        grad.addColorStop(0, "rgba(56, 232, 255, 0.24)");
+        grad.addColorStop(0.55, "rgba(168, 85, 247, 0.1)");
+        grad.addColorStop(1, "rgba(5, 7, 14, 0)");
         introCtx.fillStyle = grad;
         introCtx.fillRect(0, 0, w, h);
 
         for (let i = 0; i < 24; i++) {
           const px = ((i * 97 + t * 18) % (w + 40)) - 20;
           const py = h - ((i * 53 + t * (14 + (i % 5) * 3)) % (h + 40));
-          introCtx.fillStyle = `rgba(212, 168, 87, ${0.15 + (i % 4) * 0.08})`;
+          introCtx.fillStyle = `rgba(246, 201, 101, ${0.15 + (i % 4) * 0.08})`;
           introCtx.beginPath();
           introCtx.arc(px, py, 1.4 + (i % 2), 0, Math.PI * 2);
           introCtx.fill();
@@ -1034,20 +1457,140 @@
       }
       document.getElementById("enter-btn").addEventListener("click", dismissIntro);
 
-      // Cinématique Salle des Coffres
       const vaultCanvas = document.getElementById("vault-canvas");
       const vaultCtx = vaultCanvas.getContext("2d");
       let vaultStart = performance.now();
+      let vaultAnimState = { phase: "idle", startTime: 0, particles: [] };
+
+      function seedVaultParticles(w, h, count = 48, burst = false) {
+        for (let i = 0; i < count; i++) {
+          const angle = burst ? (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4 : Math.random() * Math.PI * 2;
+          const speed = burst ? 1.4 + Math.random() * 4.4 : 0.25 + Math.random() * 0.9;
+          vaultAnimState.particles.push({
+            x: burst ? w * 0.5 : Math.random() * w,
+            y: burst ? h * 0.62 : Math.random() * h,
+            vx: Math.cos(angle) * speed,
+            vy: burst ? -Math.abs(Math.sin(angle) * speed) - 0.8 : -0.25 - Math.random() * 0.55,
+            r: 1.2 + Math.random() * 2.8,
+            alpha: 0.4 + Math.random() * 0.6,
+            decay: burst ? 0.008 + Math.random() * 0.01 : 0.003 + Math.random() * 0.004,
+            hue: Math.random() > 0.35 ? "#f6d37a" : "#38e8ff"
+          });
+        }
+      }
+
+      function triggerVaultOpeningSequence() {
+        const w = vaultCanvas.clientWidth || 360;
+        const h = vaultCanvas.clientHeight || 192;
+        vaultAnimState.phase = "unlocking";
+        vaultAnimState.startTime = performance.now();
+        vaultAnimState.particles = [];
+        seedVaultParticles(w, h, 48, false);
+
+        setTimeout(() => {
+          if (!vaultUnlocked) return;
+          vaultAnimState.phase = "scanning";
+          vaultAnimState.startTime = performance.now();
+          seedVaultParticles(w, h, 36, false);
+        }, 1250);
+
+        setTimeout(() => {
+          if (!vaultUnlocked) return;
+          vaultAnimState.phase = "opening";
+          vaultAnimState.startTime = performance.now();
+          seedVaultParticles(w, h, 95, true);
+        }, 2550);
+
+        setTimeout(() => {
+          if (!vaultUnlocked) return;
+          vaultAnimState.phase = "revealed";
+          launchVoucherFullscreenFlight();
+        }, 4650);
+      }
+
+      function exitVoucherFullscreen() {
+        const voucherCard = document.getElementById("voucher-card");
+        const voucherActions = document.getElementById("voucher-actions");
+        const closeBtn = document.getElementById("vault-close");
+        voucherCard?.classList.remove("fullscreen-voucher");
+        voucherActions?.classList.remove("fullscreen-actions");
+        if (closeBtn) {
+          closeBtn.style.position = "";
+          closeBtn.style.zIndex = "";
+          closeBtn.style.display = "";
+        }
+        document.querySelectorAll(".voucher-flyer").forEach(el => el.remove());
+      }
+
+      function launchVoucherFullscreenFlight() {
+        const voucherCard = document.getElementById("voucher-card");
+        const voucherActions = document.getElementById("voucher-actions");
+        const closeBtn = document.getElementById("vault-close");
+        const reelRect = vaultCanvas.getBoundingClientRect();
+
+        const startX = reelRect.width ? reelRect.left + reelRect.width / 2 : innerWidth / 2;
+        const startY = reelRect.height ? reelRect.top + reelRect.height * 0.58 : innerHeight * 0.45;
+
+        const flyer = document.createElement("div");
+        flyer.className = "voucher-flyer";
+        flyer.innerHTML = `<span class="voucher-flyer-sub">Bon Restaurant</span><span class="voucher-flyer-title">À Copains Comme Cochons</span>`;
+        flyer.style.left = `${startX}px`;
+        flyer.style.top = `${startY}px`;
+        document.body.appendChild(flyer);
+
+        spawnSparks(startX, startY, "#f6c965", 75);
+
+        requestAnimationFrame(() => {
+          flyer.style.opacity = "1";
+          flyer.style.transform = "translate(-50%, -50%) scale(1.05) rotate(-4deg)";
+          setTimeout(() => {
+            flyer.style.left = "50%";
+            flyer.style.top = "50%";
+            flyer.style.width = `${innerWidth}px`;
+            flyer.style.height = `${innerHeight}px`;
+            flyer.style.borderRadius = "0px";
+            flyer.style.transform = "translate(-50%, -50%) scale(1) rotate(0deg)";
+          }, 260);
+        });
+
+        setTimeout(() => {
+          voucherCard?.classList.add("open", "fullscreen-voucher");
+          if (voucherActions) {
+            voucherActions.style.display = "grid";
+            voucherActions.classList.add("fullscreen-actions");
+            if (closeBtn && !voucherActions.querySelector("#voucher-close-fs")) {
+              const fsClose = document.createElement("button");
+              fsClose.type = "button";
+              fsClose.id = "voucher-close-fs";
+              fsClose.className = "btn sub";
+              fsClose.textContent = "Fermer";
+              fsClose.addEventListener("click", () => {
+                exitVoucherFullscreen();
+                document.getElementById("vault-close")?.click();
+              });
+              voucherActions.appendChild(fsClose);
+            }
+          }
+          if (closeBtn) closeBtn.style.display = "none";
+          spawnSparks(innerWidth / 2, innerHeight / 2, "#38e8ff", 65);
+          flyer.style.opacity = "0";
+          setTimeout(() => flyer.remove(), 320);
+        }, 1220);
+      }
 
       function startVaultCinematics() {
         cancelAnimationFrame(vaultRaf);
         vaultStart = performance.now();
+        const initW = vaultCanvas.clientWidth || 360;
+        const initH = vaultCanvas.clientHeight || 192;
+        if (!vaultAnimState.particles.length) seedVaultParticles(initW, initH, 42, false);
+
         const loop = (now) => {
           const modal = document.getElementById("vault-modal");
           if (!modal.classList.contains("open")) return;
           const dpr = Math.min(2, devicePixelRatio || 1);
           const w = vaultCanvas.clientWidth || 360;
-          const h = vaultCanvas.clientHeight || 146;
+          const h = vaultCanvas.clientHeight || 192;
           if (vaultCanvas.width !== w * dpr || vaultCanvas.height !== h * dpr) {
             vaultCanvas.width = w * dpr;
             vaultCanvas.height = h * dpr;
@@ -1055,33 +1598,153 @@
           vaultCtx.save();
           vaultCtx.scale(dpr, dpr);
           const t = (now - vaultStart) / 1000;
+          const elapsed = (now - vaultAnimState.startTime) / 1000;
 
-          vaultCtx.fillStyle = "#080706";
+          const sky = vaultCtx.createLinearGradient(0, 0, 0, h);
+          sky.addColorStop(0, "#05070e");
+          sky.addColorStop(0.55, "#11182e");
+          sky.addColorStop(1, "#070912");
+          vaultCtx.fillStyle = sky;
           vaultCtx.fillRect(0, 0, w, h);
 
-          const glow = vaultCtx.createRadialGradient(w / 2, h / 2, 8, w / 2, h / 2, w * 0.55);
-          glow.addColorStop(0, vaultUnlocked ? "rgba(94, 194, 150, 0.34)" : "rgba(212, 168, 87, 0.25)");
-          glow.addColorStop(1, "rgba(8, 7, 6, 0)");
+          const glowRadius = vaultUnlocked ? w * (0.64 + Math.sin(t * 2.2) * 0.08) : w * 0.42;
+          const glow = vaultCtx.createRadialGradient(w * 0.5, h * 0.55, 6, w * 0.5, h * 0.55, glowRadius);
+          glow.addColorStop(0, vaultUnlocked ? "rgba(255, 224, 130, 0.46)" : "rgba(56, 232, 255, 0.2)");
+          glow.addColorStop(0.55, vaultUnlocked ? "rgba(46, 230, 166, 0.18)" : "rgba(168, 85, 247, 0.08)");
+          glow.addColorStop(1, "rgba(5, 7, 14, 0)");
           vaultCtx.fillStyle = glow;
           vaultCtx.fillRect(0, 0, w, h);
 
-          const openProgress = vaultUnlocked ? Math.min(1, t / 1.45) : 0.14;
-          const eased = 1 - Math.pow(1 - openProgress, 3);
-          const doorW = (w / 2) * (1 - eased * 0.78);
+          let lidLift = 0, lidTilt = 0, beamStrength = 0.08, scanProgress = 0;
+          if (vaultAnimState.phase === "unlocking") {
+            lidTilt = Math.sin(elapsed * 32) * 0.05;
+            beamStrength = 0.24;
+          } else if (vaultAnimState.phase === "scanning") {
+            scanProgress = Math.min(1, elapsed / 1.3);
+            lidTilt = Math.sin(elapsed * 18) * 0.025;
+            beamStrength = 0.35 + scanProgress * 0.25;
+          } else if (vaultAnimState.phase === "opening") {
+            const p = Math.min(1, elapsed / 2.1);
+            const ease = 1 - Math.pow(1 - p, 3);
+            lidLift = -26 * ease;
+            lidTilt = -0.62 * ease;
+            beamStrength = 0.35 + 0.72 * ease;
+          } else if (vaultAnimState.phase === "revealed") {
+            lidLift = -26 + Math.sin(t * 2.2) * 2.8;
+            lidTilt = -0.62;
+            beamStrength = 0.88 + Math.sin(t * 3.1) * 0.14;
+          }
 
-          vaultCtx.fillStyle = "#241d17";
-          vaultCtx.fillRect(0, 0, doorW, h);
-          vaultCtx.fillRect(w - doorW, 0, doorW, h);
+          if (vaultAnimState.phase === "scanning" || vaultAnimState.phase === "opening" || vaultAnimState.phase === "revealed") {
+            vaultCtx.save();
+            vaultCtx.translate(w * 0.5, h * 0.56);
+            vaultCtx.rotate(t * 1.4);
+            vaultCtx.strokeStyle = vaultAnimState.phase === "scanning" ? "rgba(56, 232, 255, 0.7)" : "rgba(246, 201, 101, 0.55)";
+            vaultCtx.setLineDash([8, 6]);
+            vaultCtx.lineWidth = 1.6;
+            vaultCtx.beginPath();
+            vaultCtx.arc(0, 0, 56, 0, Math.PI * 2);
+            vaultCtx.stroke();
+            vaultCtx.restore();
+          }
 
-          vaultCtx.strokeStyle = "rgba(212, 168, 87, 0.75)";
+          vaultCtx.save();
+          vaultCtx.translate(w * 0.5, h * 0.62);
+          for (let i = 0; i < 9; i++) {
+            const spread = (i - 4) * 0.17 + Math.sin(t * 0.9 + i) * 0.03;
+            vaultCtx.save();
+            vaultCtx.rotate(spread);
+            const rayGrad = vaultCtx.createLinearGradient(0, 0, 0, -h * 0.95);
+            rayGrad.addColorStop(0, `rgba(255, 224, 138, ${0.34 * beamStrength})`);
+            rayGrad.addColorStop(0.6, `rgba(56, 232, 255, ${0.12 * beamStrength})`);
+            rayGrad.addColorStop(1, "rgba(255, 224, 138, 0)");
+            vaultCtx.fillStyle = rayGrad;
+            vaultCtx.beginPath();
+            vaultCtx.moveTo(-8, 0); vaultCtx.lineTo(8, 0); vaultCtx.lineTo(34, -h * 0.95); vaultCtx.lineTo(-34, -h * 0.95);
+            vaultCtx.closePath();
+            vaultCtx.fill();
+            vaultCtx.restore();
+          }
+          vaultCtx.restore();
+
+          const prizeProgress = vaultAnimState.phase === "opening"
+            ? Math.min(1, elapsed / 2.1)
+            : (vaultAnimState.phase === "revealed" ? 1 : 0);
+          if (prizeProgress > 0.05) {
+            const floatY = h * 0.65 - prizeProgress * 58 + Math.sin(t * 2.8) * 3.5;
+            vaultCtx.save();
+            vaultCtx.translate(w * 0.5, floatY);
+            vaultCtx.globalAlpha = Math.min(1, prizeProgress * 1.4);
+            vaultCtx.fillStyle = "#141d34";
+            vaultCtx.strokeStyle = "#f6d37a";
+            vaultCtx.lineWidth = 2;
+            vaultCtx.beginPath();
+            vaultCtx.arc(0, 0, 22, 0, Math.PI * 2);
+            vaultCtx.fill();
+            vaultCtx.stroke();
+            vaultCtx.fillStyle = "#f6d37a";
+            vaultCtx.font = "700 9px 'JetBrains Mono', monospace";
+            vaultCtx.textAlign = "center";
+            vaultCtx.fillText("LOT", 0, -2);
+            vaultCtx.fillStyle = "#2ee6a6";
+            vaultCtx.fillText("RESTO", 0, 9);
+            vaultCtx.restore();
+          }
+
+          const chestW = 116, chestH = 44;
+          const chestX = w * 0.5 - chestW * 0.5, chestY = h * 0.72;
+          vaultCtx.fillStyle = "#141b2f";
+          vaultCtx.strokeStyle = "#38e8ff";
           vaultCtx.lineWidth = 2;
-          vaultCtx.strokeRect(2, 2, Math.max(0, doorW - 4), h - 4);
-          vaultCtx.strokeRect(w - doorW + 2, 2, Math.max(0, doorW - 4), h - 4);
+          vaultCtx.beginPath();
+          vaultCtx.roundRect(chestX, chestY, chestW, chestH, 8);
+          vaultCtx.fill();
+          vaultCtx.stroke();
 
-          vaultCtx.fillStyle = vaultUnlocked ? "#5ec296" : "#d4a857";
-          vaultCtx.font = "700 11px 'IBM Plex Mono', monospace";
+          vaultCtx.fillStyle = "#f6c965";
+          vaultCtx.fillRect(chestX + 18, chestY, 7, chestH);
+          vaultCtx.fillRect(chestX + chestW - 25, chestY, 7, chestH);
+
+          vaultCtx.save();
+          vaultCtx.translate(w * 0.5, chestY + lidLift);
+          vaultCtx.rotate(lidTilt);
+          vaultCtx.fillStyle = "#1e2947";
+          vaultCtx.strokeStyle = "#f6d37a";
+          vaultCtx.lineWidth = 2;
+          vaultCtx.beginPath();
+          vaultCtx.roundRect(-chestW * 0.5 - 2, -22, chestW + 4, 24, [12, 12, 4, 4]);
+          vaultCtx.fill();
+          vaultCtx.stroke();
+          vaultCtx.restore();
+
+          vaultCtx.fillStyle = vaultUnlocked ? "#2ee6a6" : "#f6c965";
+          vaultCtx.beginPath();
+          vaultCtx.roundRect(w * 0.5 - 9, chestY - 5, 18, 16, 4);
+          vaultCtx.fill();
+
+          if (Math.random() < 0.35) seedVaultParticles(w, h, 1, false);
+          for (let i = vaultAnimState.particles.length - 1; i >= 0; i--) {
+            const p = vaultAnimState.particles[i];
+            p.x += p.vx; p.y += p.vy; p.alpha -= p.decay;
+            if (p.alpha <= 0) { vaultAnimState.particles.splice(i, 1); continue; }
+            vaultCtx.globalAlpha = Math.max(0, p.alpha);
+            vaultCtx.fillStyle = p.hue;
+            vaultCtx.beginPath();
+            vaultCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            vaultCtx.fill();
+          }
+          vaultCtx.globalAlpha = 1;
+
+          const phaseLabel =
+            vaultAnimState.phase === "revealed" ? "BON RESTAURANT DÉVOILÉ · 2714" :
+            vaultAnimState.phase === "opening" ? "LEVÉE DU COUVERCLE..." :
+            vaultAnimState.phase === "scanning" ? `SCAN SERRURE ${Math.round(scanProgress * 100)}%` :
+            (vaultUnlocked ? "DÉVERROUILLAGE 2714..." : "SAISIE DE COMBINAISON");
+
+          vaultCtx.fillStyle = vaultUnlocked ? "#2ee6a6" : "#38e8ff";
+          vaultCtx.font = "700 10px 'JetBrains Mono', monospace";
           vaultCtx.textAlign = "center";
-          vaultCtx.fillText(vaultUnlocked ? "COFFRE OUVERT · 2714" : "SAISIE DE COMBINAISON", w / 2, h / 2 + 4);
+          vaultCtx.fillText(phaseLabel, w * 0.5, h - 9);
 
           vaultCtx.restore();
           vaultRaf = requestAnimationFrame(loop);
@@ -1103,22 +1766,50 @@
         document.body.classList.add("cinema-active");
         syncVaultInputsFromCombo();
         startVaultCinematics();
-        spawnSparks(innerWidth / 2, innerHeight / 2, "#d4a857", 65);
+        spawnSparks(innerWidth / 2, innerHeight / 2, "#38e8ff", 65);
       }
 
       document.getElementById("vault-close").addEventListener("click", () => {
+        cancelAnimationFrame(vaultRaf);
+        exitVoucherFullscreen();
         document.getElementById("vault-modal").classList.remove("open");
         document.body.classList.remove("cinema-active");
       });
 
+      const voucherCopyBtn = document.getElementById("voucher-copy");
+      if (voucherCopyBtn) {
+        voucherCopyBtn.addEventListener("click", () => {
+          const text = "Bon restaurant — Offert de la part de vos enfants (Charlie, Marine & Émilie) · À Copains Comme Cochons · Code 2714";
+          const statusEl = document.getElementById("vault-status");
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            if (statusEl) { statusEl.textContent = "Bon copié."; statusEl.className = "status ok"; }
+          } catch {
+            if (statusEl) { statusEl.textContent = "Copie impossible."; statusEl.className = "status err"; }
+          }
+        });
+      }
+
+      const voucherPrintBtn = document.getElementById("voucher-print");
+      if (voucherPrintBtn) voucherPrintBtn.addEventListener("click", () => window.print());
+
       for (let i = 0; i < 4; i++) {
         const inp = document.getElementById(`vd-${i}`);
+        if (!inp) continue;
         inp.addEventListener("input", () => {
           inp.value = inp.value.replace(/[^0-9]/g, "").slice(0, 1);
-          if (inp.value && i < 3) document.getElementById(`vd-${i + 1}`).focus();
+          if (inp.value && i < 3) document.getElementById(`vd-${i + 1}`)?.focus();
         });
         inp.addEventListener("keydown", (e) => {
-          if (e.key === "Backspace" && !inp.value && i > 0) document.getElementById(`vd-${i - 1}`).focus();
+          if (e.key === "Backspace" && !inp.value && i > 0) document.getElementById(`vd-${i - 1}`)?.focus();
         });
       }
 
@@ -1131,13 +1822,12 @@
         if (entered === VAULT_CODE) {
           vaultUnlocked = true;
           startVaultCinematics();
-          document.getElementById("voucher-card").classList.add("open");
-          document.getElementById("vault-instruction").textContent = "Combinaison acceptée — le coffre s'est ouvert.";
-          statusEl.textContent = "Bon cadeau déverrouillé.";
+          triggerVaultOpeningSequence();
+          document.getElementById("vault-instruction").textContent = "Combinaison acceptée — bon restaurant offert par vos enfants.";
+          statusEl.textContent = "Ouverture en cours…";
           statusEl.className = "status ok";
           pigMood("happy", "BRAVO!");
-          setComicLine("Coffre ouvert ! Profitez de votre bon cadeau « À Copains Comme Cochons ».");
-          spawnSparks(innerWidth / 2, innerHeight / 2, "#d4a857", 90);
+          spawnSparks(innerWidth / 2, innerHeight / 2, "#f6c965", 110);
         } else {
           cardEl.classList.remove("shake");
           void cardEl.offsetWidth;
@@ -1150,21 +1840,31 @@
 
       document.getElementById("reset-combo-btn").addEventListener("click", () => {
         try { localStorage.removeItem(COMBO_KEY); } catch {}
+        cancelAnimationFrame(vaultRaf);
+        clearTimeout(interludeTimer);
+        exitVoucherFullscreen();
+        document.getElementById("voucher-actions")?.querySelector("#voucher-close-fs")?.remove();
+        document.getElementById("stage-interlude")?.classList.remove("zoomed", "open");
         vaultUnlocked = false;
+        vaultOpenedOnce = false;
+        vaultAnimState = { phase: "idle", startTime: 0, particles: [] };
         document.getElementById("voucher-card").classList.remove("open");
+        document.getElementById("voucher-actions").style.display = "none";
         document.getElementById("vault-status").textContent = "";
-        [0, 1, 2, 3].forEach(i => { document.getElementById(`vd-${i}`).value = ""; });
+        document.getElementById("vault-instruction").textContent = "Entre la combinaison à 4 chiffres pour ouvrir le coffre.";
+        [0, 1, 2, 3].forEach(i => {
+          const inp = document.getElementById(`vd-${i}`);
+          if (inp) inp.value = "";
+        });
         document.getElementById("vault-modal").classList.remove("open");
         document.body.classList.remove("cinema-active");
         renderCombo([null, null, null, null]);
         switchTab("pairs");
         pigMood("alert", "RESET");
-        document.getElementById("global-bubble").textContent = "Progression réinitialisée à l'étape 01.";
+        document.getElementById("global-bubble").textContent = "Progression réinitialisée.";
       });
 
-      // =====================================================================
-      // MODULE 01 : JEU DES PAIRES (Slot 0 -> "2" => Module 02)
-      // =====================================================================
+      // MODULE 01 : JEU DES PAIRES
       (() => {
         const PAIRS = [
           { id: "PIG_XMAS", code: "NOËL" },
@@ -1174,15 +1874,15 @@
           { id: "LOG",      code: "BÛCHE" },
           { id: "CANDLE",   code: "TABLE" }
         ];
-        let deck = [], flipped = [], matched = new Set(), moves = 0, lock = false, riddleUnlocked = false;
+        let deck = [], flipped = [], matched = new Set(), mismatch = new Set(), moves = 0, lock = false, riddleUnlocked = false;
 
         function art(id) {
-          if (id === "PIG_XMAS") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><path d="M13 18 L24 7 L35 18 Z" fill="#d4a857" fill-opacity="0.3" stroke="#d4a857" stroke-width="1.8"/><circle cx="24" cy="29" r="12" stroke="#f4ece1" stroke-width="1.8"/><circle cx="20" cy="27" r="1.6" fill="#d4a857"/><circle cx="28" cy="27" r="1.6" fill="#d4a857"/></svg>`;
-          if (id === "MENU") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="13" stroke="#d4a857" stroke-width="1.8"/><path d="M13 15 V33 M35 15 V33" stroke="#f4ece1" stroke-width="1.8"/></svg>`;
-          if (id === "TREE") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><path d="M24 8 L13 23 H35 Z M24 18 L10 35 H38 Z" stroke="#5ec296" stroke-width="1.8"/></svg>`;
-          if (id === "ROAST") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><ellipse cx="22" cy="26" rx="11" ry="8" stroke="#d4a857" stroke-width="1.8"/><path d="M32 22 L40 16" stroke="#f4ece1" stroke-width="2"/></svg>`;
-          if (id === "LOG") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><rect x="10" y="20" width="28" height="13" rx="6.5" stroke="#d4a857" stroke-width="1.8"/></svg>`;
-          return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><rect x="20" y="19" width="8" height="17" rx="2" stroke="#d4a857" stroke-width="1.8"/><line x1="13" y1="38" x2="35" y2="38" stroke="#f4ece1" stroke-width="2"/></svg>`;
+          if (id === "PIG_XMAS") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><path d="M13 18 L24 7 L35 18 Z" fill="#f6c965" fill-opacity="0.3" stroke="#f6c965" stroke-width="1.8"/><circle cx="24" cy="29" r="12" stroke="#f4f8ff" stroke-width="1.8"/><circle cx="20" cy="27" r="1.6" fill="#38e8ff"/><circle cx="28" cy="27" r="1.6" fill="#38e8ff"/></svg>`;
+          if (id === "MENU") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="13" stroke="#38e8ff" stroke-width="1.8"/><path d="M13 15 V33 M35 15 V33" stroke="#f4f8ff" stroke-width="1.8"/></svg>`;
+          if (id === "TREE") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><path d="M24 8 L13 23 H35 Z M24 18 L10 35 H38 Z" stroke="#2ee6a6" stroke-width="1.8"/></svg>`;
+          if (id === "ROAST") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><ellipse cx="22" cy="26" rx="11" ry="8" stroke="#f6c965" stroke-width="1.8"/><path d="M32 22 L40 16" stroke="#f4f8ff" stroke-width="2"/></svg>`;
+          if (id === "LOG") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><rect x="10" y="20" width="28" height="13" rx="6.5" stroke="#a855f7" stroke-width="1.8"/></svg>`;
+          return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><rect x="20" y="19" width="8" height="17" rx="2" stroke="#38e8ff" stroke-width="1.8"/><line x1="13" y1="38" x2="35" y2="38" stroke="#f4f8ff" stroke-width="2"/></svg>`;
         }
 
         function setStatus(msg, cls = "") {
@@ -1191,13 +1891,19 @@
         }
 
         function render() {
-          document.getElementById("pairs-txt").textContent = `${matched.size / 2}/${PAIRS.length}`;
+          const pairsFound = matched.size / 2;
+          document.getElementById("pairs-txt").textContent = `${pairsFound}/${PAIRS.length}`;
           document.getElementById("pairs-moves").textContent = `${moves} coups`;
-          document.getElementById("pairs-scan").style.width = `${(matched.size / 2 / PAIRS.length) * 100}%`;
+          document.getElementById("pairs-scan").style.width = `${(pairsFound / PAIRS.length) * 100}%`;
           const grid = document.getElementById("pairs-grid");
           grid.innerHTML = deck.map(card => {
-            const cls = ["card-tile", flipped.includes(card.uid) ? "flipped" : "", matched.has(card.uid) ? "matched" : ""].filter(Boolean).join(" ");
-            return `<button type="button" class="${cls}" data-uid="${card.uid}"><div class="card-face card-back">2714</div><div class="card-face card-front">${art(card.pairId)}<span class="card-code">${card.code}</span></div></button>`;
+            const cls = [
+              "card-tile",
+              flipped.includes(card.uid) ? "flipped" : "",
+              matched.has(card.uid) ? "matched" : "",
+              mismatch.has(card.uid) ? "mismatch" : ""
+            ].filter(Boolean).join(" ");
+            return `<button type="button" class="${cls}" data-uid="${card.uid}" aria-label="Carte ${card.code}"><div class="card-inner"><div class="card-face card-back">2714</div><div class="card-face card-front">${art(card.pairId)}<span class="card-code">${card.code}</span></div></div></button>`;
           }).join("");
 
           grid.querySelectorAll(".card-tile").forEach(btn => {
@@ -1205,15 +1911,16 @@
               if (lock) return;
               const uid = btn.dataset.uid;
               if (matched.has(uid) || flipped.includes(uid)) return;
-              flipped.push(uid); render();
+              flipped.push(uid);
+              render();
               if (flipped.length < 2) return;
               moves += 1;
               const [a, b] = flipped.map(id => deck.find(c => c.uid === id));
-              if (a.pairId === b.pairId) {
+              if (a && b && a.pairId === b.pairId) {
                 matched.add(a.uid); matched.add(b.uid); flipped = [];
                 pigMood("happy", "OINK!");
-                spawnSparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, "#5ec296", 16);
-                setStatus(`Paire ${a.code} trouvée.`);
+                spawnSparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, "#2ee6a6", 16);
+                setStatus(`Paire ${a.code} trouvée (${matched.size / 2}/${PAIRS.length}).`);
                 render();
                 if (matched.size === deck.length) {
                   riddleUnlocked = true;
@@ -1221,8 +1928,12 @@
                   setStatus("Toutes les paires sont trouvées — résous l'énigme.", "ok");
                 }
               } else {
-                lock = true; pigMood("alert", "NOPE!"); setStatus("Pas la même paire.", "err");
-                setTimeout(() => { flipped = []; lock = false; render(); }, 650);
+                lock = true;
+                mismatch = new Set([a.uid, b.uid]);
+                pigMood("alert", "NOPE!");
+                setStatus("Pas la même paire.", "err");
+                render();
+                setTimeout(() => { flipped = []; mismatch.clear(); lock = false; render(); }, 700);
               }
             });
           });
@@ -1230,33 +1941,40 @@
 
         function shuffle() {
           deck = [];
-          PAIRS.forEach(p => { deck.push({ uid: `${p.id}-a`, ...p }, { uid: `${p.id}-b`, ...p }); });
-          for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
-          flipped = []; matched.clear(); moves = 0; lock = false; riddleUnlocked = false;
+          PAIRS.forEach(p => {
+            deck.push({ uid: `${p.id}-a`, pairId: p.id, code: p.code }, { uid: `${p.id}-b`, pairId: p.id, code: p.code });
+          });
+          for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+          }
+          flipped = []; matched.clear(); mismatch.clear(); moves = 0; lock = false; riddleUnlocked = false;
           document.getElementById("pairs-riddle-box").classList.remove("open");
-          setStatus(""); render();
+          setStatus("");
+          render();
         }
 
         document.getElementById("pairs-restart").addEventListener("click", shuffle);
-        document.getElementById("pairs-submit").addEventListener("click", (e) => {
+        const submitPairs = (e) => {
           if (!riddleUnlocked) { pigMood("alert", "PAIRES!"); return setStatus("Trouve d'abord les 6 paires.", "err"); }
           const raw = (document.getElementById("pairs-ans").value || "").trim().toUpperCase();
           if (raw === "2" || raw === "DEUX") {
-            saveComboDigit(0, "2");
+            saveComboDigit(0, "2", document.getElementById("pairs-submit"), "wordsearch");
             pigMood("happy", "GG!");
-            spawnSparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, "#d4a857", 36);
-            setStatus("Chiffre 2 validé → Passage aux Mots Mêlés.", "ok");
-            setTimeout(() => switchTab("wordsearch"), 650);
+            spawnSparks(e?.clientX || innerWidth / 2, e?.clientY || innerHeight / 2, "#f6c965", 36);
+            setStatus("Chiffre 2 validé → Placement dans le coffre…", "ok");
           } else {
             pigMood("alert", "ERR!"); setStatus("Réponse incorrecte.", "err");
           }
+        };
+        document.getElementById("pairs-submit").addEventListener("click", submitPairs);
+        document.getElementById("pairs-ans").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); submitPairs(e); }
         });
         shuffle();
       })();
 
-      // =====================================================================
-      // MODULE 02 : MOTS MÊLÉS 7x7 (Slot 1 -> "7" => Module 03)
-      // =====================================================================
+      // MODULE 02 : MOTS MÊLÉS 7x7
       (() => {
         const SIZE = 7;
         const LEFTOVER_SPECS = [{ r: 0, c: 5 }, { r: 2, c: 3 }, { r: 5, c: 0 }, { r: 6, c: 5 }];
@@ -1316,7 +2034,7 @@
             foundWords.add(match.word);
             match.cells.forEach(([r, c]) => foundCells.add(`${r},${c}`));
             pigMood("happy", "OINK!");
-            spawnSparks(e?.clientX || innerWidth / 2, e?.clientY || innerHeight / 2, "#5ec296", 16);
+            spawnSparks(e?.clientX || innerWidth / 2, e?.clientY || innerHeight / 2, "#2ee6a6", 16);
             setStatus(`Mot ${match.word} barré.`);
           } else if (line.length > 1) {
             pigMood("alert", "NOPE!"); setStatus(`${seq} n'est pas dans la liste.`, "err");
@@ -1327,7 +2045,6 @@
           const rem = 49 - foundCells.size;
           document.getElementById("ws-words-txt").textContent = `${foundWords.size}/${WORDS.length}`;
           document.getElementById("ws-rem-txt").textContent = `${rem}`;
-          document.getElementById("ws-leftover-txt").textContent = `${rem} cases`;
           document.getElementById("ws-scan").style.width = `${(foundWords.size / WORDS.length) * 100}%`;
 
           const wl = document.getElementById("ws-words-list");
@@ -1381,23 +2098,24 @@
         }
 
         document.getElementById("ws-reset").addEventListener("click", () => { foundWords.clear(); foundCells.clear(); hintCells.clear(); setStatus(""); render(); });
-        document.getElementById("ws-submit").addEventListener("click", (e) => {
+        const submitWs = (e) => {
           const v = (document.getElementById("ws-ans").value || "").trim().toUpperCase();
           const sept = LEFTOVER_SPECS.map(s => GRID[s.r][s.c]).join("");
           if (v === "SEPT" && sept === "SEPT") {
-            saveComboDigit(1, "7");
+            saveComboDigit(1, "7", document.getElementById("ws-submit"), "crossword");
             pigMood("happy", "GG!");
-            spawnSparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, "#d4a857", 40);
-            setStatus("SEPT validé → Chiffre 7 enregistré.", "ok");
-            setTimeout(() => switchTab("crossword"), 650);
+            spawnSparks(e?.clientX || innerWidth / 2, e?.clientY || innerHeight / 2, "#f6c965", 40);
+            setStatus("SEPT validé → Placement dans le coffre…", "ok");
           } else { pigMood("alert", "ERR!"); setStatus("Mot final incorrect.", "err"); }
+        };
+        document.getElementById("ws-submit").addEventListener("click", submitWs);
+        document.getElementById("ws-ans").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); submitWs(e); }
         });
         render();
       })();
 
-      // =====================================================================
-      // MODULE 03 : MOTS CROISÉS 9x9 (Slot 2 -> "1" => Module 04)
-      // =====================================================================
+      // MODULE 03 : MOTS CROISÉS 9x9
       (() => {
         const MYSTERY = ["T","A","B","L","E","S","O","R","C","P","G","I","X","V"];
         const GRID = [
@@ -1439,7 +2157,7 @@
           const scratchAt = (i, e) => {
             if (scratched.has(i)) return;
             scratched.add(i); pigMood("happy", "SNORT!");
-            spawnSparks(e?.clientX || innerWidth / 2, e?.clientY || innerHeight / 2, "#d4a857", 12);
+            spawnSparks(e?.clientX || innerWidth / 2, e?.clientY || innerHeight / 2, "#38e8ff", 12);
             render();
           };
           drawEl.querySelectorAll(".d-cell").forEach(el => el.addEventListener("click", e => scratchAt(Number(el.dataset.i), e)));
@@ -1449,7 +2167,7 @@
             if (hit) scratchAt(Number(hit.dataset.i), e);
           };
 
-          gridEl.querySelectorAll(".g-cell:not(.wall)").forEach(el => el.addEventListener("click", e => {
+          gridEl.querySelectorAll(".g-cell:not(.wall)").forEach(el => el.addEventListener("click", () => {
             const k = el.dataset.k, ch = el.dataset.ch;
             if (!pool.has(ch) && !checked.has(k)) { pigMood("alert", "NOPE!"); return setStatus(`${ch} absent du tirage.`, "err"); }
             checked.has(k) ? checked.delete(k) : checked.add(k);
@@ -1464,45 +2182,58 @@
           for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) { const ch = GRID[r][c]; if (ch !== "#" && pool.has(ch)) checked.add(`${r},${c}`); }
           pigMood("happy", "LOCK!"); setStatus(""); render();
         });
-        document.getElementById("cw-submit").addEventListener("click", (e) => {
-          const v = (document.getElementById("cw-ans").value || "").trim().toUpperCase();
+        const submitCw = (e) => {
+          const v = (document.getElementById("cw-ans")?.value || "").trim().toUpperCase();
           if (v === "UN") {
-            saveComboDigit(2, "1");
+            saveComboDigit(2, "1", document.getElementById("cw-submit"), "chest");
             pigMood("happy", "GG!");
-            spawnSparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, "#d4a857", 40);
-            setStatus("Chiffre 1 validé → Dernière charade.", "ok");
-            setTimeout(() => switchTab("chest"), 650);
+            spawnSparks(e?.clientX || innerWidth / 2, e?.clientY || innerHeight / 2, "#f6c965", 40);
+            setStatus("Chiffre 1 validé → Placement dans le coffre…", "ok");
           } else { pigMood("alert", "ERR!"); setStatus("Mot restant incorrect.", "err"); }
+        };
+        document.getElementById("cw-submit")?.addEventListener("click", submitCw);
+        document.getElementById("cw-ans")?.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); submitCw(e); }
         });
         render();
       })();
 
-      // =====================================================================
-      // MODULE 04 : CHARADE FINALE (Slot 3 -> "4" => Salle des Coffres)
-      // =====================================================================
+      // MODULE 04 : CHARADE FINALE
       (() => {
-        document.getElementById("chest-hint-btn").addEventListener("click", () => {
-          document.getElementById("chest-hint-txt").textContent = "Troie (3) + plus (1) + Ain → fais le compte : 4.";
-          setComicLine("Indice : Troie + plus + Ain… fais l'addition !");
-        });
-        document.getElementById("chest-form").addEventListener("submit", (e) => {
-          e.preventDefault();
-          const raw = (document.getElementById("chest-ans").value || "").trim().toUpperCase();
-          const status = document.getElementById("chest-status");
-          if (raw === "4" || raw === "QUATRE") {
-            saveComboDigit(3, "4");
-            pigMood("happy", "GG!");
-            spawnSparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, "#d4a857", 60);
-            setComicLine("Bien joué ! La Salle des Coffres s'ouvre — entre la combinaison sur le coffre !");
-            status.textContent = "Charade résolue → Ouverture de la Salle des Coffres !";
-            status.className = "status ok";
-          } else {
-            pigMood("alert", "ERR!");
-            setComicLine("Pas tout à fait… relis bien les trois morceaux de la charade.");
-            status.textContent = "Réponse incorrecte pour la charade.";
-            status.className = "status err";
-          }
-        });
+        const hintBtn = document.getElementById("chest-hint-btn");
+        const hintTxt = document.getElementById("chest-hint-txt");
+        const chestForm = document.getElementById("chest-form");
+        const chestAns = document.getElementById("chest-ans");
+        const chestStatus = document.getElementById("chest-status");
+
+        if (hintBtn) {
+          hintBtn.addEventListener("click", () => {
+            if (hintTxt) hintTxt.textContent = "Troie (3) + plus (1) + Ain → fais le compte : 4.";
+            setComicLine("Indice : Troie + plus + Ain… fais l'addition !");
+          });
+        }
+
+        if (chestForm) {
+          chestForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const raw = (chestAns?.value || "").trim().toUpperCase();
+            if (raw === "4" || raw === "QUATRE") {
+              saveComboDigit(3, "4", document.getElementById("chest-submit"), null);
+              pigMood("happy", "GG!");
+              spawnSparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, "#f6c965", 60);
+              if (chestStatus) {
+                chestStatus.textContent = "Charade résolue → Ouverture du coffre !";
+                chestStatus.className = "status ok";
+              }
+            } else {
+              pigMood("alert", "ERR!");
+              if (chestStatus) {
+                chestStatus.textContent = "Réponse incorrecte pour la charade.";
+                chestStatus.className = "status err";
+              }
+            }
+          });
+        }
       })();
 
       renderCombo();
