@@ -1,1565 +1,1512 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Le Code Bar — Saumur | Vin Chaud Épicé &amp; Carte</title>
-  <meta name="description" content="Le Code Bar à Saumur : Vin Chaud Épicé 20CL à 4€ et carte illustrée des boissons au comptoir.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Space+Grotesk:wght@300;400;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Lab 2714 — Bistro Nocturne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* =====================================================================
-       [BLOC COMMUN — CSS] VARIABLES, FOND, HEADER, BOUTONS, MODALES & FOOTER
-       ===================================================================== */
     :root {
-      --bg-black: #060608;
-      --bg-charcoal: #101014;
-      --bg-card: rgba(18, 18, 22, 0.88);
-      --bg-glass: rgba(12, 12, 16, 0.9);
-      --grey-mouse: #2a2c30;
-      --grey-light: #b0b5be;
-      --gold: #d4a359;
-      --gold-bright: #fae0a8;
-      --gold-glow: rgba(212, 163, 89, 0.55);
-      --font-main: 'Space Grotesk', sans-serif;
-      --font-tech: 'Syncopate', sans-serif;
-      --font-magic: 'Great Vibes', cursive;
-      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      --bg: #0c0a09;
+      --panel: rgba(20, 17, 15, 0.96);
+      --surface: #1b1714;
+      --cream: #f4ece1;
+      --muted: #b6aa9c;
+      --brass: #d4a857;
+      --copper: #c67856;
+      --ok: #5ec296;
+      --err: #d95d6e;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
-      width: 100%; min-height: 100vh;
-      background-color: var(--bg-black); color: #ffffff;
-      font-family: var(--font-main); overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(212, 163, 89, 0.25) 0%, transparent 55%),
-        radial-gradient(circle at 15% 40%, rgba(140, 28, 38, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 85% 60%, rgba(212, 163, 89, 0.14) 0%, transparent 45%),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-      background-attachment: fixed;
-    }
-
-    #app { display: flex; flex-direction: column; min-height: 100vh; }
-    body.age-restricted { overflow: hidden; }
-
-    header {
-      background: var(--bg-glass); backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(212, 163, 89, 0.25);
-      position: sticky; top: 0; z-index: 100; padding: 14px 24px;
-    }
-    .header-container {
-      max-width: 1200px; margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
-    }
-    .brand-group { display: flex; align-items: center; gap: 14px; cursor: pointer; text-decoration: none; }
-    .logo-img { height: 46px; width: auto; border-radius: 8px; transition: var(--transition); }
-    .brand-group:hover .logo-img { transform: scale(1.04); }
-    .brand-title { font-family: var(--font-tech); font-size: 14px; color: #fff; letter-spacing: 2px; display: block; }
-    .brand-sub { font-size: 11px; color: var(--gold-bright); letter-spacing: 1px; text-transform: uppercase; }
-
-    .menu-toggle {
-      display: none; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,163,89,0.35);
-      color: #fff; font-size: 20px; padding: 6px 12px; border-radius: 8px; cursor: pointer;
-    }
-    .nav-menu { display: flex; gap: 6px; list-style: none; align-items: center; }
-    .nav-link {
-      color: var(--grey-light); font-weight: 500; font-size: 12px; letter-spacing: 1px;
-      text-transform: uppercase; padding: 9px 15px; border-radius: 10px;
-      transition: var(--transition); border: 1px solid transparent; cursor: pointer; text-decoration: none;
-    }
-    .nav-link:hover, .nav-link.active {
-      color: #ffffff; background: rgba(212, 163, 89, 0.16);
-      border-color: rgba(212, 163, 89, 0.45); box-shadow: 0 0 18px rgba(212, 163, 89, 0.2);
-    }
-
-    @media (max-width: 900px) {
-      .menu-toggle { display: block; }
-      .nav-menu {
-        display: none; position: absolute; top: 100%; left: 0; width: 100%;
-        background: var(--bg-charcoal); flex-direction: column; padding: 18px;
-        border-bottom: 1px solid rgba(212, 163, 89, 0.3); gap: 8px;
-      }
-      .nav-menu.mobile-open { display: flex; }
-      .nav-link { width: 100%; text-align: center; }
-    }
-
-    main {
-      flex: 1; padding: 30px 20px 50px 20px; max-width: 1180px; margin: 0 auto; width: 100%;
-      display: flex; flex-direction: column; justify-content: center;
-    }
-    .module-slot { display: none; width: 100%; }
-    .module-slot.active { display: block; animation: fadeIn 0.5s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-
-    .cyber-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 22px; background: linear-gradient(90deg, var(--gold), var(--gold-bright));
-      color: #08080a; border: none; border-radius: 10px;
-      font-family: var(--font-tech); font-size: 10px; font-weight: 700;
-      cursor: pointer; text-decoration: none; transition: var(--transition);
-    }
-    .cyber-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px var(--gold-glow); }
-
-    .cyber-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(212, 163, 89, 0.14); color: var(--gold-bright);
-      border: 1px solid rgba(212, 163, 89, 0.45); font-family: var(--font-tech);
-      font-size: 10px; padding: 6px 14px; border-radius: 30px; margin-bottom: 14px;
-    }
-
-    #toast-container { position: fixed; bottom: 25px; right: 25px; z-index: 5000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
-    .toast { pointer-events: auto; min-width: 280px; padding: 14px 20px; border-radius: 10px; background: rgba(18, 18, 20, 0.96); border-left: 4px solid var(--gold); color: #fff; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,0.65); }
-    .toast.success { border-left-color: #55ff99; }
-    .toast.error { border-left-color: #ff5555; }
-
-    .modal-overlay {
-      position: fixed; inset: 0; background-color: rgba(6, 6, 8, 0.94); backdrop-filter: blur(20px);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 9999; opacity: 0; visibility: hidden; transition: var(--transition); padding: 20px;
-    }
-    .modal-overlay.active { opacity: 1; visibility: visible; }
-    #modal-dialog { z-index: 10000; }
-    .modal-container {
-      background: linear-gradient(145deg, rgba(22, 22, 26, 0.98), rgba(10, 10, 12, 0.99));
-      border: 1px solid rgba(212, 163, 89, 0.38); border-radius: 18px;
-      max-width: 600px; width: 100%; padding: 32px; position: relative;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.95), 0 0 35px rgba(212, 163, 89, 0.15);
-      max-height: 92vh; overflow-y: auto;
-    }
-
-    .pin-display-box { width: 100%; max-width: 240px; margin: 15px auto 20px auto; background: #040405; border: 1px solid rgba(212, 163, 89, 0.4); border-radius: 12px; padding: 12px; }
-    .pin-dots { display: flex; justify-content: center; gap: 14px; min-height: 20px; align-items: center; }
-    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--gold); transition: var(--transition); }
-    .pin-dot.filled { background: var(--gold-bright); box-shadow: 0 0 12px var(--gold-bright); }
-    .numpad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 260px; margin: 0 auto; }
-    .numpad-btn { aspect-ratio: 1; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(212, 163, 89, 0.25); border-radius: 12px; color: #fff; font-family: var(--font-tech); font-size: 18px; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .numpad-btn:hover { background: rgba(212, 163, 89, 0.2); border-color: var(--gold-bright); }
-
-    .admin-grid { display: grid; grid-template-columns: 220px 1fr; gap: 18px; margin-top: 15px; }
-    @media (max-width: 768px) { .admin-grid { grid-template-columns: 1fr; } }
-    .admin-sidebar { display: flex; flex-direction: column; gap: 6px; }
-    .admin-module-btn { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 163, 89, 0.15); color: var(--grey-light); text-align: left; padding: 11px 14px; border-radius: 8px; font-size: 13px; cursor: pointer; }
-    .admin-module-btn.active { background: rgba(212, 163, 89, 0.18); border-color: var(--gold); color: #fff; }
-    .admin-textarea { width: 100%; height: 290px; background-color: #040405; color: #64d2ff; font-family: 'Consolas', monospace; font-size: 12px; padding: 14px; border: 1px solid rgba(212, 163, 89, 0.25); border-radius: 8px; resize: vertical; outline: none; }
-    .admin-btn-group { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 10px; }
-    .admin-save-btn { background: var(--gold); color: #08080a; padding: 10px 18px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
-    .admin-secondary-btn { background: rgba(212, 163, 89, 0.15); color: var(--gold-bright); border: 1px solid rgba(212, 163, 89, 0.45); padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; }
-    .admin-reset-btn { background: transparent; color: #ff5555; border: 1px solid rgba(255, 85, 85, 0.35); padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; }
-
-    /* Éditeur visuel de la Carte dans l'Admin */
-    .carte-editor-panel { display: none; flex-direction: column; gap: 14px; max-height: 450px; overflow-y: auto; padding-right: 4px; }
-    .carte-editor-panel.active { display: flex; }
-    .editor-cat-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(212, 163, 89, 0.28);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .editor-cat-header { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
-    .editor-input, .editor-select {
-      background: #060608; border: 1px solid rgba(212, 163, 89, 0.28);
-      color: #fff; border-radius: 7px; padding: 8px 9px; font-family: var(--font-main); font-size: 12px; width: 100%;
-    }
-    .editor-input:focus, .editor-select:focus { outline: none; border-color: var(--gold-bright); }
-    .editor-item-row {
-      display: grid;
-      grid-template-columns: 1.05fr 1.25fr 1.35fr 0.65fr 0.65fr 0.75fr auto;
-      gap: 6px;
-      align-items: center;
-      margin-bottom: 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed rgba(255,255,255,0.08);
-    }
-    @media (max-width: 820px) {
-      .editor-item-row { grid-template-columns: 1fr 1fr; }
-    }
-    .editor-del-btn {
-      background: rgba(255, 85, 85, 0.14); border: 1px solid rgba(255, 85, 85, 0.4);
-      color: #ff8888; border-radius: 7px; padding: 7px 10px; cursor: pointer; font-size: 11px;
-    }
-
-    footer { border-top: 1px solid rgba(212, 163, 89, 0.2); padding: 14px 20px; color: var(--grey-light); font-size: 11px; background: var(--bg-charcoal); }
-    .footer-content { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .footer-legal { font-size: 10px; opacity: 0.85; }
-    .designer-link { color: var(--gold); font-weight: 600; cursor: pointer; }
-    .designer-link:hover { text-decoration: underline; color: var(--gold-bright); }
-    @media (max-width: 768px) { .footer-content { flex-direction: column; text-align: center; } }
-
-    /* =====================================================================
-       [BLOC ACCUEIL — CSS] PUB VIN CHAUD ÉPICÉ
-       ===================================================================== */
-    .fairy-stage {
-      position: relative; overflow: hidden;
-      padding: 46px 24px 34px 24px; border-radius: 26px;
-      background:
-        radial-gradient(ellipse at 50% 18%, rgba(250, 224, 168, 0.2) 0%, transparent 55%),
-        linear-gradient(170deg, #1a1214 0%, #09090c 100%);
-      border: 1.5px solid rgba(212, 163, 89, 0.48);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.9), inset 0 0 65px rgba(212, 163, 89, 0.14);
-      text-align: center;
-    }
-
-    .fairy-aura {
-      position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
-      width: 650px; height: 320px;
-      background: radial-gradient(circle, rgba(250, 224, 168, 0.24) 0%, transparent 70%);
-      pointer-events: none; z-index: 1;
-      animation: auraPulse 4s ease-in-out infinite;
-    }
-    @keyframes auraPulse {
-      0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.65; }
-      50% { transform: translateX(-50%) scale(1.22); opacity: 1; }
-    }
-
-    .magic-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
-    .star-flake {
-      position: absolute; top: -35px; color: var(--gold-bright);
-      text-shadow: 0 0 12px #fae0a8, 0 0 22px #d4a359;
-      animation: fairyFall linear infinite;
-    }
-    .star-flake:nth-child(1)  { left: 4%;  font-size: 20px; animation-duration: 6.5s; animation-delay: 0s; }
-    .star-flake:nth-child(2)  { left: 14%; font-size: 26px; animation-duration: 8.5s; animation-delay: 1.2s; }
-    .star-flake:nth-child(3)  { left: 25%; font-size: 16px; animation-duration: 5.8s; animation-delay: 0.4s; }
-    .star-flake:nth-child(4)  { left: 37%; font-size: 24px; animation-duration: 7.5s; animation-delay: 2.0s; }
-    .star-flake:nth-child(5)  { left: 50%; font-size: 18px; animation-duration: 6.2s; animation-delay: 0.9s; }
-    .star-flake:nth-child(6)  { left: 63%; font-size: 28px; animation-duration: 9.0s; animation-delay: 0.2s; }
-    .star-flake:nth-child(7)  { left: 75%; font-size: 19px; animation-duration: 7.0s; animation-delay: 2.4s; }
-    .star-flake:nth-child(8)  { left: 86%; font-size: 24px; animation-duration: 8.0s; animation-delay: 1.5s; }
-    .star-flake:nth-child(9)  { left: 94%; font-size: 17px; animation-duration: 6.0s; animation-delay: 3.0s; }
-    .star-flake:nth-child(10) { left: 44%; font-size: 22px; animation-duration: 7.8s; animation-delay: 3.4s; }
-
-    @keyframes fairyFall {
-      0%   { transform: translateY(-35px) translateX(0px) rotate(0deg); opacity: 0; }
-      15%  { opacity: 1; }
-      50%  { transform: translateY(340px) translateX(18px) rotate(180deg); opacity: 0.95; }
-      85%  { opacity: 0.9; }
-      100% { transform: translateY(720px) translateX(-12px) rotate(360deg); opacity: 0; }
-    }
-
-    .fairy-header { position: relative; z-index: 2; margin-bottom: 18px; }
-    .fairy-gold-title {
-      font-family: var(--font-tech);
-      font-size: clamp(20px, 3.6vw, 34px);
-      letter-spacing: 3px;
-      background: linear-gradient(180deg, #fff8e2 0%, #d4a359 55%, #9e712e 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 16px rgba(212, 163, 89, 0.45));
-      display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
-    }
-    .fairy-script-sub {
-      font-family: var(--font-magic);
-      font-size: clamp(40px, 6vw, 60px);
-      color: #ffffff;
-      text-shadow: 0 0 24px rgba(250, 224, 168, 0.8), 0 4px 12px rgba(0,0,0,0.85);
-      margin-top: -6px;
-      line-height: 1.1;
-      animation: scriptGlow 3s ease-in-out infinite;
-    }
-    @keyframes scriptGlow {
-      0%, 100% { text-shadow: 0 0 18px rgba(250, 224, 168, 0.6), 0 4px 12px rgba(0,0,0,0.85); }
-      50%      { text-shadow: 0 0 34px rgba(250, 224, 168, 1), 0 0 50px rgba(212, 163, 89, 0.7); }
-    }
-
-    .vin-chaud-showcase {
-      position: relative; z-index: 2;
-      max-width: 920px; margin: 26px auto 24px auto;
-      display: grid; grid-template-columns: minmax(260px, 390px) 1fr; gap: 28px; align-items: center;
-      background: radial-gradient(circle at 30% 35%, rgba(165, 32, 42, 0.34), rgba(14, 14, 18, 0.96));
-      border: 1.5px solid rgba(212, 163, 89, 0.55);
-      border-radius: 22px; padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 32px rgba(212, 163, 89, 0.12);
-      text-align: left;
-    }
-    @media (max-width: 820px) {
-      .vin-chaud-showcase { grid-template-columns: 1fr; text-align: center; max-width: 440px; }
-    }
-
-    .vin-chaud-poster-wrap {
-      position: relative; border-radius: 16px; overflow: hidden;
-      border: 1.5px solid rgba(250, 224, 168, 0.65);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75), 0 0 28px rgba(212, 163, 89, 0.25);
-      animation: magicHover 4.5s ease-in-out infinite;
-    }
-    .vin-chaud-poster-img { display: block; width: 100%; height: auto; object-fit: cover; }
-
-    @keyframes magicHover {
-      0%, 100% { transform: translateY(0px); }
-      50%      { transform: translateY(-8px); }
-    }
-
-    .vin-chaud-details { display: flex; flex-direction: column; gap: 14px; }
-    .vin-chaud-price-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    @media (max-width: 820px) { .vin-chaud-price-row { justify-content: center; } }
-
-    .vin-chaud-tag {
-      background: linear-gradient(180deg, #ffffff 0%, #f4efe6 100%);
-      color: #1a1a1a; border-radius: 12px; padding: 10px 18px;
-      border: 1px solid rgba(212, 163, 89, 0.7);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-    }
-    .vin-chaud-tag-sub { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: #4a453d; text-transform: uppercase; }
-    .vin-chaud-tag-price { font-size: 30px; font-weight: 700; color: #b58338; line-height: 1.1; }
-
-    .vin-chaud-notes { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
-    .vin-chaud-notes li { color: var(--grey-light); }
-
-    .reserve-banner {
-      position: relative; z-index: 2;
-      margin: 12px auto 20px auto; max-width: 760px;
-      padding: 14px 24px; border-radius: 14px;
-      background: linear-gradient(90deg, rgba(212, 163, 89, 0.16), rgba(250, 224, 168, 0.28), rgba(212, 163, 89, 0.16));
-      border: 1.5px solid rgba(250, 224, 168, 0.65);
-      animation: glowBanner 2.2s infinite ease-in-out;
-    }
-    @keyframes glowBanner {
-      0%, 100% { box-shadow: 0 0 18px rgba(212, 163, 89, 0.25); transform: scale(1); }
-      50%      { box-shadow: 0 0 38px rgba(250, 224, 168, 0.55); transform: scale(1.015); }
-    }
-    .reserve-banner-text { font-family: var(--font-tech); font-size: clamp(12px, 2.2vw, 16px); color: #fff; letter-spacing: 2px; }
-
-    .wip-bar {
-      margin-top: 26px; padding: 14px 20px; border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 163, 89, 0.22);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; text-align: left; position: relative; z-index: 2;
-    }
-    .status-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: var(--gold-bright);
-      box-shadow: 0 0 12px var(--gold-bright); display: inline-block; margin-right: 8px;
-      animation: blinkDot 1.6s infinite;
-    }
-    @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-    /* =====================================================================
-       [BLOC CARTE — CSS] CARTE ILLUSTRÉE DU COMPTOIR
-       ===================================================================== */
-    .carte-stage {
-      position: relative;
-      overflow: hidden;
-      padding: 42px 24px 34px 24px;
-      border-radius: 26px;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(212, 163, 89, 0.22) 0%, transparent 55%),
-        radial-gradient(circle at 85% 90%, rgba(140, 28, 38, 0.2) 0%, transparent 45%),
-        linear-gradient(175deg, #161316 0%, #09090c 100%);
-      border: 1.5px solid rgba(212, 163, 89, 0.48);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.9), inset 0 0 55px rgba(212, 163, 89, 0.12);
-    }
-
-    /* Motifs décoratifs en arrière-plan de la carte */
-    .carte-bg-ornament {
-      position: absolute;
-      pointer-events: none;
-      opacity: 0.08;
-      z-index: 1;
-    }
-    .carte-bg-ornament.left { top: 20px; left: -20px; width: 220px; height: 220px; transform: rotate(-12deg); }
-    .carte-bg-ornament.right { bottom: 30px; right: -20px; width: 240px; height: 240px; transform: rotate(15deg); }
-
-    .carte-hero {
-      text-align: center;
-      margin-bottom: 24px;
-      position: relative;
-      z-index: 2;
-    }
-    .carte-hero-title {
-      font-family: var(--font-tech);
-      font-size: clamp(22px, 3.5vw, 34px);
-      letter-spacing: 3px;
-      background: linear-gradient(180deg, #fff8e2 0%, #d4a359 58%, #9e712e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 16px rgba(212, 163, 89, 0.45));
-    }
-    .carte-hero-script {
-      font-family: var(--font-magic);
-      font-size: clamp(34px, 5vw, 52px);
-      color: #ffffff;
-      text-shadow: 0 0 22px rgba(250, 224, 168, 0.7), 0 4px 10px rgba(0,0,0,0.85);
-      margin-top: -4px;
-      line-height: 1.15;
-    }
-
-    /* Encart Vedette illustré avec la photo vin-chaud.jpg en haut de la carte */
-    .carte-spotlight-card {
-      position: relative;
-      z-index: 2;
-      max-width: 900px;
-      margin: 0 auto 26px auto;
-      display: grid;
-      grid-template-columns: 150px 1fr auto;
-      gap: 20px;
-      align-items: center;
-      padding: 18px 22px;
-      border-radius: 20px;
-      background: radial-gradient(circle at 20% 40%, rgba(165, 32, 42, 0.42), rgba(16, 15, 20, 0.96));
-      border: 1.5px solid rgba(250, 224, 168, 0.62);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72), inset 0 0 28px rgba(212, 163, 89, 0.14);
-    }
-    @media (max-width: 720px) {
-      .carte-spotlight-card {
-        grid-template-columns: 1fr;
-        text-align: center;
-        justify-items: center;
-      }
-    }
-    .carte-spotlight-thumb {
-      width: 145px;
-      height: 145px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1.5px solid rgba(250, 224, 168, 0.65);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
-      flex-shrink: 0;
-    }
-    .carte-spotlight-thumb img {
+      margin: 0;
+      padding: 0;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(212, 168, 87, 0.14), transparent 44%),
+        radial-gradient(circle at 86% 22%, rgba(198, 120, 86, 0.14), transparent 48%),
+        var(--bg);
+      color: var(--cream);
+      font-family: "DM Sans", system-ui, sans-serif;
+      overflow-x: hidden;
     }
 
-    .carte-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin: 10px 0 28px 0;
+    #fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Film letterbox & grain overlays */
+    .cinema-bars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .cinema-bars::before,
+    .cinema-bars::after {
+      content: "";
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 0;
+      background: #040303;
+      transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 32px rgba(0, 0, 0, 0.9);
+    }
+
+    .cinema-bars::before { top: 0; }
+    .cinema-bars::after { bottom: 0; }
+
+    body.cinema-active .cinema-bars::before,
+    body.cinema-active .cinema-bars::after {
+      height: clamp(24px, 6.5vh, 62px);
+    }
+
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 39;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(244, 236, 225, 0.6) 0.6px, transparent 0.6px);
+      background-size: 3px 3px;
+    }
+
+    .phone-frame {
       position: relative;
-      z-index: 2;
-    }
-    .carte-filter-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(212, 163, 89, 0.28);
-      color: var(--grey-light);
-      padding: 9px 16px;
-      border-radius: 30px;
-      font-family: var(--font-main);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.6px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .carte-filter-btn:hover,
-    .carte-filter-btn.active {
-      background: linear-gradient(90deg, rgba(212, 163, 89, 0.28), rgba(250, 224, 168, 0.2));
-      border-color: var(--gold-bright);
-      color: #ffffff;
-      box-shadow: 0 0 18px rgba(212, 163, 89, 0.25);
-    }
-
-    .carte-sections-wrap {
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--panel);
+      border-left: 1px solid rgba(212, 168, 87, 0.22);
+      border-right: 1px solid rgba(212, 168, 87, 0.22);
+      padding:
+        calc(12px + env(safe-area-inset-top))
+        12px
+        calc(18px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 28px;
-      position: relative;
-      z-index: 2;
+      gap: 10px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.88);
     }
 
-    .carte-category-block {
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 168, 87, 0.26);
+    }
+
+    .pig-box {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      background: linear-gradient(155deg, rgba(212, 168, 87, 0.2), rgba(198, 120, 86, 0.16));
+      border: 1px solid rgba(212, 168, 87, 0.5);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .pig-svg {
+      width: 44px;
+      height: 44px;
+      transition: transform 0.25s ease;
+    }
+
+    .pig-box.happy .pig-svg { animation: pigBounce 0.45s ease; }
+    .pig-box.alert .pig-svg { transform: scale(0.95) rotate(-5deg); filter: drop-shadow(0 0 8px var(--err)); }
+
+    @keyframes pigBounce {
+      0%, 100% { transform: translateY(0) scale(1.06); }
+      50% { transform: translateY(-4px) scale(1.14); }
+    }
+
+    .pig-eye { animation: blink 4.2s infinite; transform-origin: center; }
+    @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+
+    .snort {
+      position: absolute;
+      right: 3px;
+      top: 2px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 7px;
+      font-weight: 700;
+      color: var(--brass);
+      opacity: 0;
+      transform: translateY(3px);
+      transition: all 0.25s ease;
+    }
+
+    .pig-box.happy .snort, .pig-box.alert .snort { opacity: 1; transform: translateY(0); }
+
+    .title-wrap { flex: 1; min-width: 0; }
+    .kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    h1 {
+      margin: 1px 0 2px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--cream);
+    }
+
+    .bubble {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Bulle BD du cochon-guide */
+    .comic-bubble {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: linear-gradient(155deg, rgba(28, 24, 20, 0.96), rgba(16, 14, 12, 0.96));
+      border: 1px solid rgba(212, 168, 87, 0.42);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      animation: comicFloat 3.6s ease-in-out infinite;
+    }
+
+    .comic-bubble::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 24px;
+      width: 11px;
+      height: 11px;
+      background: #1c1814;
+      border-left: 1px solid rgba(212, 168, 87, 0.42);
+      border-top: 1px solid rgba(212, 168, 87, 0.42);
+      transform: rotate(45deg);
+    }
+
+    @keyframes comicFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .comic-tag {
+      flex: 0 0 auto;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 999px;
+      color: #14100a;
+      background: var(--brass);
+    }
+
+    .comic-text {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--cream);
+    }
+
+    .btn-reset-all {
+      border: 1px solid rgba(217, 93, 110, 0.45);
+      background: rgba(217, 93, 110, 0.12);
+      color: #f3a4af;
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .combo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(12, 10, 9, 0.78);
+      border: 1px solid rgba(212, 168, 87, 0.3);
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    .combo-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 9px;
+    }
+
+    .combo-slots { display: flex; gap: 5px; }
+    .combo-slot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(212, 168, 87, 0.36);
+      color: var(--muted);
+      transition: transform 0.32s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .combo-slot.filled {
+      background: linear-gradient(145deg, rgba(212, 168, 87, 0.25), rgba(94, 194, 150, 0.2));
+      border: 1px solid var(--brass);
+      color: var(--brass);
+      animation: slotPop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    @keyframes slotPop {
+      0% { transform: scale(0.65); }
+      65% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    .module-panel { display: none; flex-direction: column; gap: 10px; }
+    .module-panel.active { display: flex; animation: stageWarpIn 0.42s cubic-bezier(0.18, 1.15, 0.32, 1) both; }
+
+    @keyframes stageWarpIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .hud-strip { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center; }
+    .scan-bar { height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .scan-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--copper), var(--brass), var(--ok)); transition: width 0.28s ease; }
+    .chip {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(212, 168, 87, 0.12);
+      border: 1px solid rgba(212, 168, 87, 0.32);
+      color: var(--brass);
+    }
+
+    .board-shell {
+      background: #120f0d;
+      border: 1px solid rgba(212, 168, 87, 0.42);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.72);
+    }
+
+    .pairs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; perspective: 700px; }
+    .card-tile {
+      position: relative;
+      aspect-ratio: 1 / 1.08;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-tile.flipped, .card-tile.matched { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 9px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid rgba(212, 168, 87, 0.35);
+    }
+    .card-back {
+      background: linear-gradient(155deg, #251e19, #14110f);
+      color: var(--brass);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .card-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #2a221c, #171310);
+      color: var(--cream);
+      border-color: rgba(212, 168, 87, 0.6);
+      padding: 6px;
+    }
+    .card-tile.matched .card-front {
+      background: linear-gradient(160deg, rgba(94, 194, 150, 0.24), rgba(24, 52, 40, 0.9));
+      border-color: var(--ok);
+    }
+    .card-art { width: 36px; height: 36px; }
+    .card-code { font-family: "IBM Plex Mono", monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--brass); }
+
+    .riddle-box, .charade-card {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, rgba(31, 26, 22, 0.96), rgba(17, 14, 12, 0.96));
+      border: 1px solid rgba(212, 168, 87, 0.45);
+    }
+    .riddle-box { display: none; }
+    .riddle-box.open { display: flex; }
+    .riddle-kicker { font-family: "IBM Plex Mono", monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--brass); }
+    .riddle-text, .verse { margin: 0; font-size: 13px; line-height: 1.55; color: var(--cream); }
+    .verse strong { color: var(--brass); }
+    .riddle-hint { margin: 0; font-family: "IBM Plex Mono", monospace; font-size: 10px; color: var(--muted); }
+
+    .words-head, .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .words-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .w-tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(212, 168, 87, 0.12);
+      border: 1px solid rgba(212, 168, 87, 0.32);
+      color: var(--cream);
+      cursor: pointer;
+    }
+    .w-tag.found {
+      background: rgba(94, 194, 150, 0.18);
+      border-color: var(--ok);
+      color: var(--ok);
+      text-decoration: line-through;
+    }
+
+    .ms-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; touch-action: none; user-select: none; }
+    .m-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      background: #231d19;
+      color: var(--cream);
+      border: 1px solid rgba(212, 168, 87, 0.28);
+      display: grid;
+      place-items: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: clamp(12px, 3.8vw, 15px);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .m-cell.sel { background: linear-gradient(145deg, var(--brass), #a77c32); color: #14100a; }
+    .m-cell.found { background: linear-gradient(145deg, var(--ok), #2d7a5b); color: #091811; border-color: #bfead6; }
+    .m-cell.hint-hit { outline: 2px solid var(--brass); outline-offset: -2px; }
+
+    .mini-act {
+      background: transparent;
+      border: 1px solid rgba(212, 168, 87, 0.38);
+      color: var(--brass);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      cursor: pointer;
+    }
+    .draw-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; touch-action: none; user-select: none; }
+    .d-cell {
+      height: 34px;
+      border-radius: 6px;
+      background: #2a221d;
+      color: var(--cream);
+      border: 1px solid rgba(212, 168, 87, 0.55);
+      display: grid;
+      place-items: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
       position: relative;
       overflow: hidden;
-      background: rgba(14, 14, 18, 0.88);
-      border: 1px solid rgba(212, 163, 89, 0.32);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
     }
-
-    .carte-category-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid rgba(212, 163, 89, 0.25);
-    }
-    .carte-category-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .carte-category-title {
-      font-family: var(--font-tech);
-      font-size: clamp(13px, 2vw, 16px);
-      color: var(--gold-bright);
-      letter-spacing: 1.5px;
-    }
-    .carte-category-count {
-      font-size: 11px;
-      color: var(--grey-light);
-      background: rgba(212, 163, 89, 0.12);
-      border: 1px solid rgba(212, 163, 89, 0.3);
-      padding: 4px 10px;
-      border-radius: 20px;
-    }
-
-    .carte-items-grid {
+    .d-cell.foil::after {
+      content: "✦";
+      position: absolute;
+      inset: 0;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
-      gap: 15px;
+      place-items: center;
+      background: linear-gradient(135deg, #2a221d, #15110f);
+      color: var(--brass);
+      font-size: 13px;
     }
 
-    .carte-item-card {
+    .cw-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; user-select: none; }
+    .g-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      background: #231d19;
+      color: var(--cream);
+      border: 1px solid rgba(212, 168, 87, 0.25);
+      display: grid;
+      place-items: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: clamp(10.5px, 3.2vw, 13px);
+      font-weight: 700;
+      cursor: pointer;
       position: relative;
+    }
+    .g-cell.wall { background: #090706; border-color: rgba(255, 255, 255, 0.04); color: transparent; cursor: default; }
+    .g-cell.chk { background: linear-gradient(145deg, var(--ok), #2d7a5b); color: #091811; border-color: #bfead6; }
+
+    .hint-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 15px 16px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(26, 24, 28, 0.94), rgba(14, 14, 18, 0.97));
-      border: 1px solid rgba(212, 163, 89, 0.24);
-      transition: var(--transition);
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .carte-item-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(250, 224, 168, 0.68);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), 0 0 22px rgba(212, 163, 89, 0.18);
-    }
-    .carte-item-card:hover .carte-illus-box {
-      transform: scale(1.06) rotate(-2deg);
-      border-color: var(--gold-bright);
-    }
-    .carte-item-card.featured {
-      background: radial-gradient(circle at 15% 20%, rgba(165, 32, 42, 0.38), rgba(18, 16, 20, 0.96));
-      border: 1.5px solid rgba(250, 224, 168, 0.62);
-      box-shadow: 0 10px 28px rgba(212, 163, 89, 0.16);
+    .hint-txt { font-size: 11.5px; color: var(--muted); }
+    .btn-hint {
+      border: 1px solid rgba(212, 168, 87, 0.45);
+      background: rgba(212, 168, 87, 0.14);
+      color: var(--brass);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
     }
 
-    /* Médaillon illustré de chaque boisson */
-    .carte-illus-box {
-      width: 58px;
-      height: 58px;
+    .dock { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+    .inp {
+      width: 100%;
+      min-width: 0;
+      padding: 11px 10px;
+      border-radius: 10px;
+      background: rgba(10, 8, 7, 0.9);
+      border: 1px solid rgba(212, 168, 87, 0.55);
+      color: var(--brass);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 0 16px;
+      min-height: 42px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn.go { background: linear-gradient(135deg, var(--brass), #a77c32); color: #14100a; }
+    .btn.sub {
+      width: 100%;
+      min-height: 38px;
+      background: rgba(212, 168, 87, 0.12);
+      color: var(--brass);
+      border: 1px solid rgba(212, 168, 87, 0.35);
+    }
+
+    .status { min-height: 18px; font-size: 12px; text-align: center; color: var(--brass); }
+    .status.err { color: var(--err); }
+    .status.ok { color: var(--ok); font-weight: 700; }
+
+    /* Salle des Coffres finale + saisie combinaison + bon cadeau */
+    .vault-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(6, 5, 4, 0.9);
+      backdrop-filter: blur(14px);
+      overflow-y: auto;
+    }
+    .vault-modal.open { display: flex; animation: stageWarpIn 0.45s cubic-bezier(0.18, 1.15, 0.32, 1) both; }
+    .vault-card {
+      width: 100%;
+      max-width: 410px;
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(165deg, #1b1714, #0d0b09);
+      border: 1px solid rgba(212, 168, 87, 0.62);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.92);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+    .vault-reel {
+      width: 100%;
+      height: 146px;
       border-radius: 14px;
-      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid rgba(212, 168, 87, 0.42);
+      background: #070605;
+    }
+    #vault-canvas { width: 100%; height: 100%; display: block; }
+
+    .vault-keypad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .vault-digit-inp {
+      width: 100%;
+      height: 50px;
+      border-radius: 11px;
+      background: #0b0908;
+      border: 1.5px solid rgba(212, 168, 87, 0.55);
+      color: var(--brass);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .vault-digit-inp:focus {
+      transform: translateY(-2px);
+      border-color: var(--cream);
+      box-shadow: 0 0 14px rgba(212, 168, 87, 0.35);
+    }
+
+    .vault-card.shake { animation: vaultShake 0.38s ease; }
+    @keyframes vaultShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .voucher-card {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 14px;
+      border-radius: 15px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(212, 168, 87, 0.22), transparent 55%),
+        linear-gradient(155deg, #241d16, #14100c);
+      border: 1.5px solid rgba(212, 168, 87, 0.85);
+      box-shadow: 0 14px 36px rgba(212, 168, 87, 0.18);
+      text-align: left;
+    }
+    .voucher-card.open { display: flex; animation: voucherReveal 0.65s cubic-bezier(0.22, 1.25, 0.36, 1) both; }
+    @keyframes voucherReveal {
+      0% { opacity: 0; transform: translateY(18px) scale(0.92); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    .voucher-kicker { font-family: "IBM Plex Mono", monospace; font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); }
+    .voucher-title { margin: 0; font-family: "Cormorant Garamond", serif; font-size: 24px; line-height: 1.1; color: var(--cream); }
+    .voucher-meta { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+    .voucher-stamp {
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #14100a;
+      background: linear-gradient(90deg, var(--brass), var(--ok));
+    }
+
+    /* Intro cinématique post-scan QR */
+    .qr-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(212, 163, 89, 0.42);
-      box-shadow: inset 0 0 16px rgba(255, 255, 255, 0.05), 0 6px 14px rgba(0, 0, 0, 0.45);
-      transition: var(--transition);
-      overflow: hidden;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 42%, #1d1713, #070605 76%);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
-    .carte-illus-box svg {
-      width: 36px;
-      height: 36px;
-      display: block;
-    }
-    .carte-illus-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .illus-warm   { background: radial-gradient(circle at 30% 25%, rgba(185, 42, 52, 0.55), rgba(38, 16, 18, 0.95)); }
-    .illus-coffee { background: radial-gradient(circle at 30% 25%, rgba(166, 112, 62, 0.5), rgba(26, 19, 14, 0.95)); }
-    .illus-beer   { background: radial-gradient(circle at 30% 25%, rgba(224, 168, 54, 0.48), rgba(34, 25, 12, 0.95)); }
-    .illus-fresh  { background: radial-gradient(circle at 30% 25%, rgba(56, 168, 156, 0.42), rgba(14, 28, 30, 0.95)); }
-    .illus-wine   { background: radial-gradient(circle at 30% 25%, rgba(154, 48, 86, 0.52), rgba(28, 14, 22, 0.95)); }
-
-    .carte-item-info { flex: 1; min-width: 0; }
-    .carte-item-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 4px; }
-    .carte-item-name { font-size: 15px; font-weight: 700; color: #ffffff; }
-    .carte-item-badge {
-      font-family: var(--font-tech);
-      font-size: 8px;
-      padding: 3px 8px;
-      border-radius: 20px;
-      background: rgba(250, 224, 168, 0.18);
-      color: var(--gold-bright);
-      border: 1px solid rgba(250, 224, 168, 0.5);
-    }
-    .carte-item-desc { font-size: 12px; color: var(--grey-light); line-height: 1.42; }
-
-    .carte-price-pill {
-      flex-shrink: 0;
-      text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #f4efe6 100%);
-      color: #1a1a1a;
-      border-radius: 12px;
-      padding: 8px 12px;
-      min-width: 74px;
-      border: 1px solid rgba(212, 163, 89, 0.75);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-    }
-    .carte-price-format {
-      display: block;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #4a453d;
-      text-transform: uppercase;
-    }
-    .carte-price-value {
-      display: block;
-      font-size: 18px;
-      font-weight: 700;
-      color: #b58338;
-      line-height: 1.15;
-    }
-
-    .carte-footer-note {
-      margin-top: 26px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(212, 163, 89, 0.22);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 12px;
-      color: var(--grey-light);
+    .qr-intro.hidden { opacity: 0; transform: scale(1.04); pointer-events: none; }
+    #intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .qr-intro-inner {
       position: relative;
-      z-index: 2;
+      z-index: 1;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 24px 18px;
+      border-radius: 20px;
+      background: linear-gradient(165deg, rgba(20, 17, 15, 0.84), rgba(10, 8, 7, 0.92));
+      border: 1px solid rgba(212, 168, 87, 0.34);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
     }
-
-    /* =====================================================================
-       [BLOC BOUTIQUE / FDJ / SERVICES / CONTACT — CSS]
-       ===================================================================== */
-    .construction-container {
-      text-align: center; padding: 50px 20px; display: flex; flex-direction: column; align-items: center;
-      background: var(--bg-card); border: 1px solid rgba(212, 163, 89, 0.25); border-radius: 22px;
+    .qr-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 32px;
+      line-height: 1.02;
+      color: var(--cream);
+      text-shadow: 0 10px 28px rgba(0, 0, 0, 0.8);
     }
-    .cyber-loader { width: 80px; height: 80px; position: relative; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; }
-    .cyber-loader-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--gold); animation: spin 1.8s linear infinite; }
-    .cyber-loader-ring:nth-child(2) { inset: 8px; border-top-color: transparent; border-bottom-color: var(--gold-bright); animation: spin 1.2s linear infinite reverse; }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
-
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 24px; }
-    .info-card { background: var(--bg-card); border: 1px solid rgba(212, 163, 89, 0.25); border-radius: 16px; padding: 24px; }
-    .info-card h3 { font-size: 17px; color: var(--gold-bright); margin: 10px 0 8px 0; }
-    .info-card p { font-size: 13px; color: var(--grey-light); line-height: 1.55; }
-
-    /* =====================================================================
-       [BLOC POP-UP ÂGE — CSS] STYLES DÉDIÉS AU POP-UP +18
-       ===================================================================== */
-    .pedago-shield { width: 68px; height: 68px; margin: 0 auto 14px auto; background: rgba(255, 85, 85, 0.12); border: 2px solid #ff5555; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; }
-    .pedago-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; text-align: left; }
-    @media (max-width: 600px) { .pedago-cards { grid-template-columns: 1fr; } }
-    .pedago-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 163, 89, 0.22); border-radius: 10px; padding: 12px; }
-    .pedago-card-title { font-size: 12px; font-weight: 700; color: var(--gold-bright); margin: 4px 0; }
-    .pedago-card-text { font-size: 11px; color: var(--grey-light); line-height: 1.4; }
+    .qr-sub { margin: 0; font-size: 13px; color: var(--muted); }
+    .btn-enter {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 22px;
+      background: linear-gradient(135deg, var(--brass), #a77c32);
+      color: #14100a;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
   </style>
 </head>
-<body class="age-restricted">
+<body class="cinema-active">
+  <canvas id="fx"></canvas>
+  <div class="cinema-bars" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
 
-  <div id="app">
-    <!-- ===================================================================
-         [BLOC COMMUN — HTML] HEADER, EMPLACEMENTS DES PAGES & FOOTER
-         =================================================================== -->
-    <header id="main-header">
-      <div class="header-container">
-        <a class="brand-group" onclick="showModule('accueil', document.querySelector('.nav-link'))">
-          <img src="logoFB.png" alt="Le Code Bar Saumur" class="logo-img" onerror="this.style.display='none'">
-          <div>
-            <span class="brand-title">LE CODE BAR</span>
-            <span class="brand-sub">Saumur • Bar • Tabac • FDJ</span>
-          </div>
-        </a>
+  <!-- INTRO CINÉMATOGRAPHIQUE POST-SCAN QR -->
+  <div class="qr-intro" id="qr-intro" role="dialog" aria-modal="true" aria-label="Introduction">
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
+    <div class="qr-intro-inner">
+      <div class="kicker">Signal QR Confirmé · Lab 2714</div>
+      <h2 class="qr-title">Table Réservée</h2>
+      <p class="qr-sub">La soirée commence dans l'arrière-salle.</p>
+      <button class="btn-enter" id="enter-btn" type="button">Entrer</button>
+    </div>
+  </div>
 
-        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-        <nav>
-          <ul class="nav-menu" id="nav-menu">
-            <li><a class="nav-link active" onclick="showModule('accueil', this)">🍷 Vin Chaud</a></li>
-            <li><a class="nav-link" onclick="showModule('carte', this)">Carte</a></li>
-            <li><a class="nav-link" onclick="showModule('boutique', this)">Boutique</a></li>
-            <li><a class="nav-link" onclick="showModule('fdj', this)">Espace FDJ</a></li>
-            <li><a class="nav-link" onclick="showModule('services', this)">Services</a></li>
-            <li><a class="nav-link" onclick="showModule('contact', this)">Contact</a></li>
-          </ul>
-        </nav>
+  <main class="phone-frame">
+    <header class="top">
+      <div class="pig-box" id="pig">
+        <span class="snort" id="snort">OINK!</span>
+        <svg class="pig-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M16 22 L11 10 L25 17 Z" fill="#d4a857" stroke="#f4ece1" stroke-width="1.6" />
+          <path d="M48 22 L53 10 L39 17 Z" fill="#d4a857" stroke="#f4ece1" stroke-width="1.6" />
+          <circle cx="32" cy="34" r="20" fill="#c67856" stroke="#d4a857" stroke-width="1.8" />
+          <g class="pig-eye">
+            <circle cx="24" cy="29" r="3.2" fill="#0c0a09" />
+            <circle cx="40" cy="29" r="3.2" fill="#0c0a09" />
+          </g>
+          <ellipse cx="32" cy="39" rx="10" ry="7" fill="#d4a857" stroke="#0c0a09" stroke-width="1.5" />
+          <circle cx="28.5" cy="39" r="2.1" fill="#2b1b12" />
+          <circle cx="35.5" cy="39" r="2.1" fill="#2b1b12" />
+        </svg>
       </div>
+      <div class="title-wrap">
+        <div class="kicker">Lab 2714</div>
+        <h1>Bistro Nocturne</h1>
+        <div class="bubble" id="global-bubble">Résous chaque épreuve pour réunir la combinaison.</div>
+      </div>
+      <button class="btn-reset-all" id="reset-combo-btn" type="button" title="Réinitialiser">Reset</button>
     </header>
 
-    <main>
-      <div id="module-accueil" class="module-slot active"></div>
-      <div id="module-carte" class="module-slot"></div>
-      <div id="module-boutique" class="module-slot"></div>
-      <div id="module-fdj" class="module-slot"></div>
-      <div id="module-services" class="module-slot"></div>
-      <div id="module-contact" class="module-slot"></div>
-    </main>
+    <div class="comic-bubble" id="comic-bubble" role="status" aria-live="polite">
+      <span class="comic-tag">Guide</span>
+      <p class="comic-text" id="comic-text">Trouve les 6 paires pour révéler l'énigme des chambres.</p>
+    </div>
 
-    <footer>
-      <div class="footer-content">
-        <div>© Le Code Bar — Saumur (Bar, Tabac, Presse locale, FDJ)</div>
-        <div class="footer-legal">
-          Alcool : à consommer avec modération. | Jeux FDJ : Interdit aux mineurs (-18) — Jouer comporte des risques (09 74 75 13 13).
-        </div>
-        <div>Conception : <span class="designer-link" onclick="openPinModal()">LilYlan Concept</span></div>
+    <div class="combo-bar" aria-label="Combinaison">
+      <span class="combo-label">Combinaison</span>
+      <div class="combo-slots" id="combo-slots">
+        <div class="combo-slot" data-slot="0">·</div>
+        <div class="combo-slot" data-slot="1">·</div>
+        <div class="combo-slot" data-slot="2">·</div>
+        <div class="combo-slot" data-slot="3">·</div>
       </div>
-    </footer>
-  </div>
+    </div>
 
-  <!-- ===================================================================
-       [BLOC ACCUEIL — HTML] PAGE D'ACCUEIL VIN CHAUD ÉPICÉ
-       =================================================================== -->
-  <template id="tpl-accueil">
-    <section class="fairy-stage">
-      <div class="fairy-aura"></div>
-
-      <div class="magic-particles">
-        <div class="star-flake">❄</div>
-        <div class="star-flake">✨</div>
-        <div class="star-flake">✦</div>
-        <div class="star-flake">❄</div>
-        <div class="star-flake">✨</div>
-        <div class="star-flake">❄</div>
-        <div class="star-flake">✦</div>
-        <div class="star-flake">❄</div>
-        <div class="star-flake">✨</div>
-        <div class="star-flake">✦</div>
+    <!-- MODULE 01 : JEU DES PAIRES -->
+    <section class="module-panel active" id="panel-pairs" aria-label="Jeu des Paires">
+      <div class="hud-strip">
+        <div class="scan-bar"><div class="scan-fill" id="pairs-scan"></div></div>
+        <span class="chip" id="pairs-txt">0/6</span>
+        <span class="chip" id="pairs-moves">0 coups</span>
       </div>
-
-      <div class="fairy-header">
-        <div class="fairy-gold-title">
-          <span>🍷</span> VIN CHAUD ÉPICÉ <span>✨</span>
-        </div>
-        <div class="fairy-script-sub">La chaleur des fêtes dans votre verre</div>
-        <p style="color: var(--grey-light); max-width: 580px; margin: 12px auto 0 auto; font-size: 14px; line-height: 1.5;">
-          Partagez un instant gourmand au <strong style="color:#fff;">Code Bar à Saumur</strong> autour d'un verre fumant d'orange, cannelle et badiane.
+      <div class="board-shell"><div class="pairs-grid" id="pairs-grid"></div></div>
+      <section class="riddle-box" id="pairs-riddle-box" aria-live="polite">
+        <div class="riddle-kicker">Énigme · Famille</div>
+        <p class="riddle-text">
+          Chez <strong>Charlie</strong> et <strong>Marine</strong>, le même bruit de fond vient des chambres ; <strong>Émilie</strong>, en grande sœur, a toujours gardé un cran d'avance : quel chiffre Charlie et Marine ont-ils en commun ?
         </p>
+        <p class="riddle-hint">Indice : un chiffre ou son mot en lettres.</p>
+      </section>
+      <div class="dock">
+        <input class="inp" id="pairs-ans" placeholder="CHIFFRE" autocomplete="off" maxlength="4" />
+        <button class="btn go" id="pairs-submit" type="button">OK</button>
       </div>
-
-      <div class="vin-chaud-showcase">
-        <div class="vin-chaud-poster-wrap">
-          <img
-            src="vin-chaud.jpg"
-            alt="Le Code Bar — La chaleur des fêtes dans votre verre — Vin Chaud Épicé 20CL 4€"
-            class="vin-chaud-poster-img"
-          >
-        </div>
-
-        <div class="vin-chaud-details">
-          <div>
-            <div class="cyber-badge">SPÉCIAL HIVER &amp; FÊTES • AU COMPTOIR</div>
-            <h2 style="font-size: 26px; color: #fff; margin-bottom: 8px;">Vin Chaud Épicé</h2>
-            <p style="color: var(--grey-light); font-size: 14px; line-height: 1.55;">
-              Partagez un instant gourmand entre amis, après une balade ou avant les fêtes à Saumur.
-            </p>
-          </div>
-
-          <div class="vin-chaud-price-row">
-            <div class="vin-chaud-tag">
-              <div class="vin-chaud-tag-sub">FORMAT 20CL</div>
-              <div class="vin-chaud-tag-price">4 €</div>
-            </div>
-          </div>
-
-          <ul class="vin-chaud-notes">
-            <li>🍊 Tranche d'orange &amp; étoile de badiane</li>
-            <li>🪵 Bâtons de cannelle &amp; notes hivernales</li>
-            <li>🥂 À consommer avec modération</li>
-          </ul>
-
-          <div style="margin-top: 6px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <button class="cyber-btn" onclick="showModule('carte', document.querySelectorAll('.nav-link')[1])">🍹 Voir toute la Carte</button>
-            <button class="cyber-btn" style="background: transparent; color: var(--gold-bright); border: 1px solid rgba(212,163,89,0.5);" onclick="showModule('contact', document.querySelectorAll('.nav-link')[5])">📍 Venir à Saumur</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="reserve-banner">
-        <div class="reserve-banner-text">✨ VIN CHAUD ÉPICÉ • 20CL • 4€ • PARTAGEZ UN INSTANT GOURMAND ✨</div>
-      </div>
-
-      <div class="wip-bar">
-        <div style="font-size: 13px; color: var(--grey-light);">
-          <span class="status-dot"></span>
-          <strong style="color:#fff;">Le Code Bar</strong> — Bar, Tabac, FDJ &amp; services de proximité à Saumur.
-        </div>
-        <button class="cyber-btn" onclick="showModule('carte', document.querySelectorAll('.nav-link')[1])">🍹 Ouvrir la Carte</button>
-      </div>
+      <button class="btn sub" id="pairs-restart" type="button">Nouvelle donne</button>
+      <div class="status" id="pairs-status"></div>
     </section>
-  </template>
 
-  <!-- ===================================================================
-       [BLOC CARTE — HTML] STRUCTURE DE LA CARTE ILLUSTRÉE
-       =================================================================== -->
-  <template id="tpl-carte">
-    <section class="carte-stage">
-      <!-- Ornements graphiques dorés en filigrane -->
-      <svg class="carte-bg-ornament left" viewBox="0 0 120 120" fill="none" stroke="#fae0a8" stroke-width="2">
-        <path d="M35 20h50l-8 38c-2 11-10 18-17 18s-15-7-17-18L35 20z"/>
-        <path d="M60 76v28M42 104h36"/>
-        <circle cx="60" cy="36" r="10"/>
-      </svg>
-      <svg class="carte-bg-ornament right" viewBox="0 0 120 120" fill="none" stroke="#fae0a8" stroke-width="2">
-        <rect x="34" y="28" width="44" height="68" rx="10"/>
-        <path d="M78 42h14c6 0 10 4 10 10v16c0 6-4 10-10 10H78"/>
-        <path d="M44 18c2-6 8-6 10 0M58 14c2-6 8-6 10 0"/>
-      </svg>
+    <!-- MODULE 02 : MOTS MÊLÉS 7x7 -->
+    <section class="module-panel" id="panel-wordsearch" aria-label="Mots Mêlés">
+      <div class="hud-strip">
+        <div class="scan-bar"><div class="scan-fill" id="ws-scan"></div></div>
+        <span class="chip" id="ws-words-txt">0/0</span>
+        <span class="chip" id="ws-rem-txt">49</span>
+      </div>
+      <div class="words-head"><span>Mots à barrer</span><span id="ws-leftover-txt">49 cases</span></div>
+      <div class="words-list" id="ws-words-list"></div>
+      <div class="board-shell"><div class="ms-grid" id="ws-grid"></div></div>
+      <div class="dock">
+        <input class="inp" id="ws-ans" placeholder="MOT FINAL" autocomplete="off" maxlength="4" />
+        <button class="btn go" id="ws-submit" type="button">OK</button>
+      </div>
+      <button class="btn sub" id="ws-reset" type="button">Réinitialiser</button>
+      <div class="status" id="ws-status"></div>
+    </section>
 
-      <div class="carte-hero">
-        <div class="cyber-badge">AU COMPTOIR • SAUMUR</div>
-        <h2 class="carte-hero-title">LA CARTE ILLUSTRÉE</h2>
-        <div class="carte-hero-script">Boissons chaudes, fraîcheurs &amp; instants conviviaux</div>
-        <p style="color: var(--grey-light); max-width: 600px; margin: 10px auto 0 auto; font-size: 14px; line-height: 1.5;">
-          Découvrez nos suggestions illustrées servies au comptoir à Saumur.
+    <!-- MODULE 03 : MOTS CROISÉS 9x9 -->
+    <section class="module-panel" id="panel-crossword" aria-label="Mots Croisés">
+      <div class="hud-strip">
+        <div class="scan-bar"><div class="scan-fill" id="cw-scan"></div></div>
+        <span class="chip" id="cw-pool-txt">0/14</span>
+        <span class="chip" id="cw-chk-txt">0 ✓</span>
+      </div>
+      <div class="section-head"><span>Tirage</span><button class="mini-act" id="cw-clear-chk" type="button">Reset ✓</button></div>
+      <div class="draw-grid" id="cw-draw"></div>
+      <div class="board-shell"><div class="cw-grid" id="cw-grid"></div></div>
+      <div class="dock">
+        <input class="inp" id="cw-ans" placeholder="MOT RESTANT" autocomplete="off" maxlength="6" />
+        <button class="btn go" id="cw-submit" type="button">OK</button>
+      </div>
+      <button class="btn sub" id="cw-auto" type="button">Auto-scan lettres tirées</button>
+      <div class="status" id="cw-status"></div>
+    </section>
+
+    <!-- MODULE 04 : CHARADE FINALE -->
+    <section class="module-panel" id="panel-chest" aria-label="Charade du Coffret">
+      <section class="charade-card">
+        <div class="riddle-kicker">Énigme finale · Charade</div>
+        <p class="verse">
+          Mon premier est la sculpture de cheval en bois qui a piégé la ville de…<br />
+          Mon deuxième est le contraire de <strong>« moins »</strong>.<br />
+          Mon troisième ouvre la liste alphabétique des départements français.<br />
+          Mon tout est une opération : <strong>fais le compte</strong>.
         </p>
-      </div>
-
-      <!-- Encart Vedette avec la vraie photo vin-chaud.jpg -->
-      <div class="carte-spotlight-card">
-        <div class="carte-spotlight-thumb">
-          <img src="vin-chaud.jpg" alt="Vin Chaud Épicé 20CL 4€">
+        <div class="hint-row">
+          <span class="hint-txt" id="chest-hint-txt">Un chiffre ou son mot en lettres.</span>
+          <button class="btn-hint" id="chest-hint-btn" type="button">Indice</button>
         </div>
-        <div>
-          <div class="cyber-badge" style="margin-bottom: 8px;">✨ SUGGESTION DU MOMENT</div>
-          <h3 style="font-size: 20px; color: #fff; margin-bottom: 4px;">Vin Chaud Épicé — La chaleur des fêtes</h3>
-          <p style="color: var(--grey-light); font-size: 13px; line-height: 1.45;">
-            Préparé avec orange fraîche, bâtons de cannelle et étoile de badiane. Servi fumant au comptoir.
-          </p>
-        </div>
-        <div class="carte-price-pill" style="padding: 10px 16px;">
-          <span class="carte-price-format">20CL</span>
-          <span class="carte-price-value" style="font-size: 24px;">4,00 €</span>
-        </div>
-      </div>
-
-      <div id="carte-filter-bar" class="carte-filter-bar"></div>
-      <div id="carte-sections-wrap" class="carte-sections-wrap"></div>
-
-      <div class="carte-footer-note">
-        <div>🥂 L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Prix TTC service compris.</div>
-        <button class="cyber-btn" onclick="showModule('accueil', document.querySelector('.nav-link'))">🍷 Retour à l'accueil</button>
-      </div>
+      </section>
+      <form class="dock" id="chest-form">
+        <input class="inp" id="chest-ans" placeholder="RÉPONSE" autocomplete="off" maxlength="8" />
+        <button class="btn go" id="chest-submit" type="submit">OK</button>
+      </form>
+      <div class="status" id="chest-status"></div>
     </section>
-  </template>
+  </main>
 
-  <!-- ===================================================================
-       [BLOC BOUTIQUE / FDJ / SERVICES / CONTACT / AGE — HTML]
-       =================================================================== -->
-  <template id="tpl-boutique">
-    <div class="construction-container">
-      <div class="cyber-loader">
-        <div class="cyber-loader-ring"></div>
-        <div class="cyber-loader-ring"></div>
-        <span style="font-family: var(--font-tech); font-size: 11px; color: var(--gold-bright);">WIP</span>
+  <!-- SALLE DES COFFRES FINALE : COMBINAISON & BON CADEAU -->
+  <div class="vault-modal" id="vault-modal" role="dialog" aria-modal="true" aria-label="Salle des Coffres">
+    <div class="vault-card" id="vault-card">
+      <div class="kicker">Salle des Coffres</div>
+      <h1 style="font-size:22px;">Coffre Final</h1>
+      <div class="vault-reel" aria-hidden="true">
+        <canvas id="vault-canvas"></canvas>
       </div>
-      <div class="cyber-badge">ESPACE BOUTIQUE</div>
-      <h2 style="font-size: 24px; color: #fff; margin-bottom: 10px;">Boutique &amp; Tabac</h2>
-      <p style="color: var(--grey-light); max-width: 480px; font-size: 14px; line-height: 1.5; margin-bottom: 22px;">
-        Cette rubrique est en cours de préparation. Retrouvez notre Vin Chaud Épicé directement sur l'accueil ou passez nous voir au comptoir à Saumur.
+      <p id="vault-instruction" style="margin:0;font-size:12.5px;color:var(--muted);">
+        Entre la combinaison à 4 chiffres trouvée au fil des épreuves pour ouvrir le coffre.
       </p>
-      <button class="cyber-btn" onclick="showModule('accueil', document.querySelector('.nav-link'))">🍷 Retour à l'accueil</button>
-    </div>
-  </template>
 
-  <template id="tpl-fdj">
-    <div class="construction-container">
-      <div class="cyber-loader">
-        <div class="cyber-loader-ring"></div>
-        <div class="cyber-loader-ring"></div>
-        <span style="font-family: var(--font-tech); font-size: 11px; color: var(--gold-bright);">WIP</span>
-      </div>
-      <div class="cyber-badge">JEUX DE GRATTAGE &amp; TIRAGE</div>
-      <h2 style="font-size: 24px; color: #fff; margin-bottom: 10px;">Espace FDJ</h2>
-      <p style="color: var(--grey-light); max-width: 480px; font-size: 14px; line-height: 1.5; margin-bottom: 22px;">
-        Cette rubrique est en cours de préparation. Retrouvez notre Vin Chaud Épicé directement sur l'accueil ou passez nous voir au comptoir à Saumur.
-      </p>
-      <button class="cyber-btn" onclick="showModule('accueil', document.querySelector('.nav-link'))">🍷 Retour à l'accueil</button>
-    </div>
-  </template>
-
-  <template id="tpl-services">
-    <div class="construction-container">
-      <div class="cyber-loader">
-        <div class="cyber-loader-ring"></div>
-        <div class="cyber-loader-ring"></div>
-        <span style="font-family: var(--font-tech); font-size: 11px; color: var(--gold-bright);">WIP</span>
-      </div>
-      <div class="cyber-badge">PRATIQUE AU QUOTIDIEN</div>
-      <h2 style="font-size: 24px; color: #fff; margin-bottom: 10px;">Services de Proximité</h2>
-      <p style="color: var(--grey-light); max-width: 480px; font-size: 14px; line-height: 1.5; margin-bottom: 22px;">
-        Cette rubrique est en cours de préparation. Retrouvez notre Vin Chaud Épicé directement sur l'accueil ou passez nous voir au comptoir à Saumur.
-      </p>
-      <button class="cyber-btn" onclick="showModule('accueil', document.querySelector('.nav-link'))">🍷 Retour à l'accueil</button>
-    </div>
-  </template>
-
-  <template id="tpl-contact">
-    <div class="construction-container" style="text-align: left; align-items: stretch;">
-      <div style="text-align: center;">
-        <div class="cyber-badge">SAUMUR • MAINE-ET-LOIRE</div>
-        <h2 style="font-size: 24px; color: #fff; margin-bottom: 8px;">Le Code Bar — Contact &amp; Infos</h2>
-        <p style="color: var(--grey-light); font-size: 14px;">Retrouvez notre Vin Chaud Épicé (20CL • 4€) et nos services sur place à Saumur.</p>
-      </div>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>📍 Localisation</h3>
-          <p>Saumur (49400)<br>Accès facile et accueil convivial au comptoir.</p>
+      <form id="vault-unlock-form" style="display:flex;flex-direction:column;gap:9px;">
+        <div class="vault-keypad">
+          <input class="vault-digit-inp" id="vd-0" inputmode="numeric" maxlength="1" aria-label="Chiffre 1" />
+          <input class="vault-digit-inp" id="vd-1" inputmode="numeric" maxlength="1" aria-label="Chiffre 2" />
+          <input class="vault-digit-inp" id="vd-2" inputmode="numeric" maxlength="1" aria-label="Chiffre 3" />
+          <input class="vault-digit-inp" id="vd-3" inputmode="numeric" maxlength="1" aria-label="Chiffre 4" />
         </div>
-        <div class="info-card">
-          <h3>🍷 Vin Chaud Épicé</h3>
-          <p>Servi au comptoir en format 20CL à 4 € — La chaleur des fêtes dans votre verre.</p>
-        </div>
-        <div class="info-card">
-          <h3>⚠️ Jeu &amp; Alcool Responsables</h3>
-          <p>L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Jeux FDJ interdits aux mineurs (-18 ans) — 09 74 75 13 13.</p>
-        </div>
-      </div>
-    </div>
-  </template>
+        <button class="btn go" id="vault-unlock-btn" type="submit" style="width:100%;">Déverrouiller le coffre</button>
+      </form>
+      <div class="status" id="vault-status"></div>
 
-  <template id="tpl-age">
-    <div class="pedago-shield">🔞</div>
-    <div class="cyber-badge" style="border-color:#ff5555; color:#ff8888; background:rgba(255,85,85,0.12);">ACCÈS RÉSERVÉ AUX MAJEURS (+18)</div>
-    <h2 style="font-size: 22px; color: #fff; margin-bottom: 8px;">Vérification de majorité</h2>
-    <p style="color: var(--grey-light); font-size: 13px; line-height: 1.5;">
-      Ce site présente un espace bar/tabac ainsi que des offres liées aux jeux d'argent et de hasard (FDJ).
-    </p>
-    <div class="pedago-cards">
-      <div class="pedago-card">
-        <div class="pedago-card-title">18+ Uniquement</div>
-        <div class="pedago-card-text">Accès et jeux FDJ strictement interdits aux mineurs.</div>
-      </div>
-      <div class="pedago-card">
-        <div class="pedago-card-title">Modération</div>
-        <div class="pedago-card-text">L'abus d'alcool est dangereux pour la santé.</div>
-      </div>
-      <div class="pedago-card">
-        <div class="pedago-card-title">Aide &amp; Prévention</div>
-        <div class="pedago-card-text">Joueurs Info Service : 09 74 75 13 13.</div>
-      </div>
-    </div>
-    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
-      <button class="cyber-btn" onclick="confirmAge(true)">✓ J'ai 18 ans ou plus</button>
-      <button class="cyber-btn" style="background: transparent; color: #ff8888; border: 1px solid rgba(255,85,85,0.45);" onclick="confirmAge(false)">✕ J'ai moins de 18 ans</button>
-    </div>
-  </template>
+      <section class="voucher-card" id="voucher-card" aria-live="polite">
+        <div class="voucher-kicker">Bon Cadeau · Offert par les enfants</div>
+        <h2 class="voucher-title">Restaurant « À Copains Comme Cochons »</h2>
+        <p class="voucher-meta">
+          Le coffre est ouvert. Ce bon vous invite à partager un repas au restaurant <strong>À Copains Comme Cochons</strong>.
+        </p>
+        <span class="voucher-stamp">Coffre Ouvert · 2714</span>
+      </section>
 
-  <!-- =====================================================================
-       [BLOC MODALES — HTML] TOASTS, POP-UP ÂGE, PIN & CONSOLE ADMIN
-       ===================================================================== -->
-  <div id="toast-container"></div>
-
-  <div class="modal-overlay" id="modal-age">
-    <div class="modal-container" style="text-align: center;">
-      <div id="module-age"></div>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="modal-pin">
-    <div class="modal-container" style="max-width: 370px; text-align: center;">
-      <button onclick="closePinModal()" style="position: absolute; top: 18px; right: 20px; background: none; border: none; color: var(--grey-light); font-size: 20px; cursor: pointer;">✕</button>
-      <div class="cyber-badge">SÉCURITÉ CONCEPTEUR</div>
-      <h3 style="font-size: 18px; color: #fff; margin-bottom: 6px;">LilYlan Concept</h3>
-      <p style="color: var(--grey-light); font-size: 12px;">Saisissez votre code PIN à 4 chiffres.</p>
-      <div class="pin-display-box">
-        <div class="pin-dots" id="pin-dots-container">
-          <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-        </div>
-      </div>
-      <div class="numpad-grid">
-        <button class="numpad-btn" onclick="pressNumpad('1')">1</button>
-        <button class="numpad-btn" onclick="pressNumpad('2')">2</button>
-        <button class="numpad-btn" onclick="pressNumpad('3')">3</button>
-        <button class="numpad-btn" onclick="pressNumpad('4')">4</button>
-        <button class="numpad-btn" onclick="pressNumpad('5')">5</button>
-        <button class="numpad-btn" onclick="pressNumpad('6')">6</button>
-        <button class="numpad-btn" onclick="pressNumpad('7')">7</button>
-        <button class="numpad-btn" onclick="pressNumpad('8')">8</button>
-        <button class="numpad-btn" onclick="pressNumpad('9')">9</button>
-        <button class="numpad-btn" style="font-size:14px;color:var(--gold-bright);" onclick="clearNumpad()">⌫</button>
-        <button class="numpad-btn" onclick="pressNumpad('0')">0</button>
-        <button class="numpad-btn" style="font-size:14px;color:#55ff99;" onclick="checkAdminPin()">✓</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="modal-dialog">
-    <div class="modal-container" style="max-width: 440px; text-align: center;">
-      <div class="cyber-badge">CONFIRMATION</div>
-      <h3 id="dialog-title" style="font-size: 18px; color: #fff; margin-bottom: 12px;">Titre</h3>
-      <p id="dialog-message" style="color: var(--grey-light); font-size: 14px; margin-bottom: 24px; line-height: 1.5;"></p>
-      <div style="display: flex; gap: 12px; justify-content: center;">
-        <button class="cyber-btn" id="dialog-btn-confirm" style="flex: 1;">VALIDER</button>
-        <button class="cyber-btn" id="dialog-btn-cancel" style="flex: 1; background: transparent; color: var(--grey-light); border: 1px solid var(--grey-mouse);">ANNULER</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="modal-admin">
-    <div class="modal-container" style="max-width: 1040px;">
-      <button onclick="closeAdmin()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--grey-light); font-size: 18px; cursor: pointer;">✕</button>
-      <div class="cyber-badge">CONSOLE CONCEPTEUR — LILYLAN CONCEPT</div>
-      <h2 style="font-size: 20px; color: #fff; margin-bottom: 6px;">Gestionnaire de Contenu &amp; Carte</h2>
-      <div class="admin-grid">
-        <div class="admin-sidebar">
-          <button class="admin-module-btn active" onclick="selectAdminCarteEditor(this)">🍹 Éditeur Carte (Produits &amp; Prix)</button>
-          <button class="admin-module-btn" onclick="selectAdminModule('accueil', this)">🍷 HTML Accueil</button>
-          <button class="admin-module-btn" onclick="selectAdminModule('carte', this)">📄 HTML Carte</button>
-          <button class="admin-module-btn" onclick="selectAdminModule('boutique', this)">🛍️ HTML Boutique</button>
-          <button class="admin-module-btn" onclick="selectAdminModule('fdj', this)">🍀 HTML Espace FDJ</button>
-          <button class="admin-module-btn" onclick="selectAdminModule('services', this)">🛠️ HTML Services</button>
-          <button class="admin-module-btn" onclick="selectAdminModule('contact', this)">📍 HTML Contact</button>
-          <button class="admin-module-btn" onclick="selectAdminModule('age', this)">🔞 HTML Pop-up +18</button>
-          <button style="margin-top:12px; background: rgba(255, 85, 85, 0.12); border: 1px solid #ff5555; color: #ff5555; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer;" onclick="forceResetAgeSecurity()">🔒 Tester verrouillage âge</button>
-        </div>
-
-        <div>
-          <div id="admin-carte-visual" class="carte-editor-panel active">
-            <div style="font-size: 12px; color: var(--grey-light); line-height: 1.45;">
-              Choisis l'illustration, le nom, la description, le format et le prix de chaque boisson, puis clique sur <strong style="color:#fff;">⚡ Appliquer sur la Carte</strong>.
-            </div>
-            <div id="carte-editor-list" style="display:flex; flex-direction:column; gap:12px;"></div>
-            <div>
-              <button class="admin-secondary-btn" onclick="addCarteCategory()">+ Ajouter une catégorie</button>
-            </div>
-            <div class="admin-btn-group">
-              <button class="admin-reset-btn" onclick="confirmResetCarteData()">Réinitialiser les tarifs</button>
-              <button class="admin-secondary-btn" onclick="copyCarteConfigForGithub()">📋 Copier le code pour GitHub</button>
-              <button class="admin-save-btn" onclick="saveCarteVisualEditor()">⚡ Appliquer sur la Carte</button>
-            </div>
-          </div>
-
-          <div id="admin-html-editor" style="display:none;">
-            <textarea id="admin-code-input" class="admin-textarea" spellcheck="false"></textarea>
-            <div class="admin-btn-group">
-              <button class="admin-reset-btn" onclick="confirmResetModule()">Réinitialiser la page</button>
-              <button class="admin-save-btn" onclick="saveModule()">⚡ Publier les modifications</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <button class="btn sub" id="vault-close" type="button" style="width:100%;">Fermer la salle</button>
     </div>
   </div>
 
   <script>
-    /* =====================================================================
-       [ILLUSTRATIONS SVG DORÉES & VIGNETTES DE LA CARTE]
-       ===================================================================== */
-    const CARTE_ILLUSTRATIONS = {
-      "vin-chaud-photo": {
-        label: "🍷 Photo Vin Chaud",
-        cls: "illus-warm",
-        html: `<img src="vin-chaud.jpg" alt="Vin Chaud Épicé">`
-      },
-      "mug-epice": {
-        label: "🔥 Mug Épicé & Orange",
-        cls: "illus-warm",
-        html: `<svg viewBox="0 0 48 48" fill="none">
-          <path d="M11 19h20v15a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6V19z" fill="rgba(212,163,89,0.22)" stroke="#fae0a8" stroke-width="2"/>
-          <path d="M31 22h4a4 4 0 0 1 0 8h-4" stroke="#fae0a8" stroke-width="2"/>
-          <circle cx="27" cy="18" r="5" fill="#d4a359" stroke="#fff8e2" stroke-width="1.3"/>
-          <path d="M16 12c0-3 2-4 2-6M22 11c0-3 2-4 2-6" stroke="#fae0a8" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>`
-      },
-      "cafe": {
-        label: "☕ Tasse Café Fumant",
-        cls: "illus-coffee",
-        html: `<svg viewBox="0 0 48 48" fill="none">
-          <path d="M10 21h22v9a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9v-9z" fill="rgba(212,163,89,0.25)" stroke="#fae0a8" stroke-width="2"/>
-          <path d="M32 23h4a3.5 3.5 0 0 1 0 7h-4" stroke="#fae0a8" stroke-width="2"/>
-          <path d="M8 41h26" stroke="#d4a359" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M16 15c0-2.5 2-3.5 2-5.5M22 14c0-2.5 2-3.5 2-5.5" stroke="#fae0a8" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>`
-      },
-      "chocolat": {
-        label: "🍫 Chocolat & Mousse",
-        cls: "illus-coffee",
-        html: `<svg viewBox="0 0 48 48" fill="none">
-          <path d="M12 20h20l-2 17a4 4 0 0 1-4 3.5h-8a4 4 0 0 1-4-3.5L12 20z" fill="rgba(212,163,89,0.24)" stroke="#fae0a8" stroke-width="2"/>
-          <path d="M13 19c1-4 5-6 9-5 4-1 8 1 9 5" fill="#fff8e2" opacity="0.85"/>
-          <path d="M32 23h3.5a3 3 0 0 1 0 6H31.5" stroke="#fae0a8" stroke-width="2"/>
-        </svg>`
-      },
-      "the": {
-        label: "🫖 Thé & Feuille",
-        cls: "illus-coffee",
-        html: `<svg viewBox="0 0 48 48" fill="none">
-          <path d="M11 21h22v8a10 10 0 0 1-10 10h-2a10 10 0 0 1-10-10v-8z" fill="rgba(212,163,89,0.2)" stroke="#fae0a8" stroke-width="2"/>
-          <path d="M22 21v8" stroke="#d4a359" stroke-width="1.6"/>
-          <rect x="19" y="28" width="6" height="6" rx="1" fill="#d4a359"/>
-          <path d="M23 14c4-4 9-3 10 1-4 2-8 1-10-1z" fill="#fae0a8"/>
-        </svg>`
-      },
-      "biere": {
-        label: "🍺 Chope Pression",
-        cls: "illus-beer",
-        html: `<svg viewBox="0 0 48 48" fill="none">
-          <rect x="12" y="16" width="18" height="24" rx="4" fill="rgba(235,178,56,0.34)" stroke="#fae0a8" stroke-width="2"/>
-          <path d="M30 20h5a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-5" stroke="#fae0a8" stroke-width="2"/>
-          <path d="M11 16c0-3.5 3-6 6.5-5.5 2-2.5 6-2.5 8 0C29 10 31.5 12.5 31 16H11z" fill="#fff8e2"/>
-          <path d="M17 22v12M21 22v12M25 22v12" stroke="#fae0a8" stroke-width="1.4" stroke-linecap="round"/>
-        </svg>`
-      },
-      "bouteille": {
-        label: "🍾 Bouteille Fraîche",
-        cls: "illus-beer",
-        html: `<svg viewBox="0 0 48 48" fill="none">
-          <path d="M21 8h6v6l4 6v18a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V20l4-6V8z" fill="rgba(212,163,89,0.28)" stroke="#fae0a8" stroke-width="2"/>
-          <rect x="19" y="25" width="10" height="8" rx="1.5" fill="#d4a359"/>
-          <path d="M20 8h8" stroke="#fff8e2" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>`
-      },
-      "soft": {
-        label: "🥤 Verre Glacé & Paille",
-        cls: "illus-fresh",
-        html: `<svg viewBox="0 0 48 48" fill="none">
-          <path d="M14 17h20l-2.5 23a3 3 0 0 1-3 2.5h-9a3 3 0 0 1-3-2.5L14 17z" fill="rgba(86,196,184,0.26)" stroke="#fae0a8" stroke-width="2"/>
-          <path d="M26 17l5-9h4" stroke="#fae0a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="19" cy="16" r="4.5" fill="#d4a359" stroke="#fff8e2" stroke-width="1.2"/>
-          <rect x="19" y="24" width="5" height="5" rx="1" stroke="#fff8e2" stroke-width="1.4"/>
-          <rect x="24" y="30" width="5" height="5" rx="1" stroke="#fff8e2" stroke-width="1.4"/>
-        </svg>`
-      },
-      "vin": {
-        label: "🍷 Verre de Vin de Loire",
-        cls: "illus-wine",
-        html: `<svg viewBox="0 0 48 48" fill="none">
-          <path d="M15 10h18l-1.5 11c-1 6-4.5 9.5-7.5 9.5S17.5 27 16.5 21L15 10z" fill="rgba(176,42,76,0.45)" stroke="#fae0a8" stroke-width="2"/>
-          <path d="M16 18h16" stroke="#fae0a8" stroke-width="1.4"/>
-          <path d="M24 30.5V40M17 40h14" stroke="#fae0a8" stroke-width="2" stroke-linecap="round"/>
-        </svg>`
-      }
-    };
+    (() => {
+      const COMBO_KEY = "lab2714_combo";
+      const VAULT_CODE = "2714";
+      let vaultOpenedOnce = false;
+      let vaultUnlocked = false;
+      let introDismissed = false;
+      let introRaf = null;
+      let vaultRaf = null;
 
-    function renderCarteIllustration(illusKey) {
-      const entry = CARTE_ILLUSTRATIONS[illusKey] || CARTE_ILLUSTRATIONS["soft"];
-      return `<div class="carte-illus-box ${entry.cls}">${entry.html}</div>`;
-    }
+      // Particules globales
+      const fxCanvas = document.getElementById("fx");
+      const fxCtx = fxCanvas.getContext("2d");
+      const sparks = [];
+      function resizeFx() { fxCanvas.width = innerWidth; fxCanvas.height = innerHeight; }
+      addEventListener("resize", resizeFx);
+      resizeFx();
 
-    /* =====================================================================
-       [DONNÉES DE LA CARTE — MODIFIABLES ICI OU VIA L'ADMIN PIN 1234]
-       ===================================================================== */
-    const DEFAULT_CARTE_DATA = [
-      {
-        categorie: "🍷 Spécial Hiver & Fêtes",
-        items: [
-          {
-            illus: "vin-chaud-photo",
-            nom: "Vin Chaud Épicé",
-            detail: "Orange fraîche, bâtons de cannelle & étoile de badiane",
-            format: "20CL",
-            prix: "4,00 €",
-            badge: "À LA UNE",
-            featured: true
-          }
-        ]
-      },
-      {
-        categorie: "☕ Boissons Chaudes",
-        items: [
-          { illus: "cafe", nom: "Café Espresso / Allongé", detail: "Torréfaction traditionnelle au comptoir", format: "Tasse", prix: "1,60 €", badge: "", featured: false },
-          { illus: "cafe", nom: "Café Noisette / Décaféiné", detail: "Avec une pointe de lait chaud", format: "Tasse", prix: "1,80 €", badge: "", featured: false },
-          { illus: "chocolat", nom: "Grand Crème / Cappuccino", detail: "Mousse de lait onctueuse", format: "Bol", prix: "3,00 €", badge: "", featured: false },
-          { illus: "chocolat", nom: "Chocolat Chaud", detail: "Douceur réconfortante", format: "Tasse", prix: "3,20 €", badge: "", featured: false },
-          { illus: "the", nom: "Thé ou Infusion", detail: "Sélection parfumée", format: "Tasse", prix: "2,80 €", badge: "", featured: false }
-        ]
-      },
-      {
-        categorie: "🍺 Bières & Pressions",
-        items: [
-          { illus: "biere", nom: "Bière Blonde Pression", detail: "Servie bien fraîche au comptoir", format: "25CL", prix: "3,20 €", badge: "", featured: false },
-          { illus: "biere", nom: "Bière Blonde Pression", detail: "Grand format convivial", format: "50CL", prix: "6,00 €", badge: "", featured: false },
-          { illus: "biere", nom: "Monaco / Panaché", detail: "Pression, limonade ou grenadine", format: "25CL", prix: "3,40 €", badge: "", featured: false },
-          { illus: "bouteille", nom: "Bière Bouteille Spéciale", detail: "Sélection du moment au frais", format: "33CL", prix: "4,50 €", badge: "", featured: false }
-        ]
-      },
-      {
-        categorie: "🥤 Softs, Jus & Eaux",
-        items: [
-          { illus: "soft", nom: "Sodas & Colas", detail: "Coca-Cola, Orangina, Schweppes, Ice Tea", format: "33CL", prix: "3,00 €", badge: "", featured: false },
-          { illus: "soft", nom: "Jus de Fruits", detail: "Orange, pomme, ananas, abricot", format: "25CL", prix: "3,00 €", badge: "", featured: false },
-          { illus: "soft", nom: "Diabolo / Sirop à l'eau", detail: "Menthe, grenadine, fraise, pêche", format: "25CL", prix: "2,20 €", badge: "", featured: false },
-          { illus: "bouteille", nom: "Eau Minérale Plate ou Gazeuse", detail: "Servie fraîche", format: "50CL", prix: "2,50 €", badge: "", featured: false }
-        ]
-      },
-      {
-        categorie: "🥂 Vins & Apéritifs",
-        items: [
-          { illus: "vin", nom: "Verre de Vin de Loire", detail: "Rouge, blanc ou rosé de la région", format: "12,5CL", prix: "3,20 €", badge: "LOCAL", featured: false },
-          { illus: "vin", nom: "Kir Classique", detail: "Vin blanc & crème de cassis, mûre ou pêche", format: "12,5CL", prix: "3,50 €", badge: "", featured: false },
-          { illus: "soft", nom: "Pastis / Ricard", detail: "Servi avec carafe d'eau fraîche", format: "2CL", prix: "2,80 €", badge: "", featured: false }
-        ]
-      }
-    ];
-
-    const PAGES_HTML = {
-      accueil: document.getElementById('tpl-accueil').innerHTML,
-      carte: document.getElementById('tpl-carte').innerHTML,
-      boutique: document.getElementById('tpl-boutique').innerHTML,
-      fdj: document.getElementById('tpl-fdj').innerHTML,
-      services: document.getElementById('tpl-services').innerHTML,
-      contact: document.getElementById('tpl-contact').innerHTML,
-      age: document.getElementById('tpl-age').innerHTML
-    };
-
-    /* =====================================================================
-       [BLOC COMMUN — JS] VERSIONING, CARTE DYNAMIQUE, NAVIGATION & ADMIN
-       ===================================================================== */
-    const SITE_VERSION = "v4.1-carte-illustree";
-    if (localStorage.getItem('site_version') !== SITE_VERSION) {
-      Object.keys(PAGES_HTML).forEach(k => localStorage.removeItem(`mod_${k}`));
-      localStorage.setItem('site_version', SITE_VERSION);
-    }
-
-    let currentAdminKey = 'accueil';
-    let currentPinInput = "";
-    let activeCarteFilter = "ALL";
-    let draftCarteData = [];
-    const SECRET_PIN = "1234";
-
-    function getCarteData() {
-      try {
-        const saved = localStorage.getItem('codebar_carte_data');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      function spawnSparks(x, y, color = "#d4a857", n = 22) {
+        for (let i = 0; i < n; i++) {
+          const a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+          const sp = 1.6 + Math.random() * 4.2;
+          sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, color });
         }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_CARTE_DATA));
-    }
+      }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
+      (function animFx() {
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy; s.vy += 0.08; s.life -= 0.032;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          fxCtx.globalAlpha = s.life;
+          fxCtx.fillStyle = s.color;
+          fxCtx.beginPath();
+          fxCtx.arc(s.x, s.y, 2.5, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.globalAlpha = 1;
+        requestAnimationFrame(animFx);
+      })();
 
-    function renderCarteView(filterCat = activeCarteFilter) {
-      activeCarteFilter = filterCat;
-      const filterBar = document.getElementById('carte-filter-bar');
-      const sectionsWrap = document.getElementById('carte-sections-wrap');
-      if (!filterBar || !sectionsWrap) return;
+      function pigMood(mode, word) {
+        const box = document.getElementById("pig");
+        const snort = document.getElementById("snort");
+        box.classList.remove("happy", "alert");
+        snort.textContent = word;
+        void box.offsetWidth;
+        box.classList.add(mode);
+      }
 
-      const data = getCarteData();
-
-      let filtersHtml = `<button class="carte-filter-btn ${filterCat === 'ALL' ? 'active' : ''}" onclick="renderCarteView('ALL')">✨ Toute la Carte</button>`;
-      data.forEach((cat, idx) => {
-        const key = String(idx);
-        filtersHtml += `<button class="carte-filter-btn ${filterCat === key ? 'active' : ''}" onclick="renderCarteView('${key}')">${escapeHtml(cat.categorie)}</button>`;
-      });
-      filterBar.innerHTML = filtersHtml;
-
-      let sectionsHtml = '';
-      data.forEach((cat, idx) => {
-        if (filterCat !== 'ALL' && filterCat !== String(idx)) return;
-        const items = Array.isArray(cat.items) ? cat.items : [];
-        sectionsHtml += `
-          <div class="carte-category-block">
-            <div class="carte-category-header">
-              <div class="carte-category-title-wrap">
-                <h3 class="carte-category-title">${escapeHtml(cat.categorie)}</h3>
-              </div>
-              <span class="carte-category-count">${items.length} produit${items.length > 1 ? 's' : ''}</span>
-            </div>
-            <div class="carte-items-grid">
-              ${items.map(item => `
-                <div class="carte-item-card ${item.featured ? 'featured' : ''}">
-                  ${renderCarteIllustration(item.illus)}
-                  <div class="carte-item-info">
-                    <div class="carte-item-top">
-                      <span class="carte-item-name">${escapeHtml(item.nom)}</span>
-                      ${item.badge ? `<span class="carte-item-badge">${escapeHtml(item.badge)}</span>` : ''}
-                    </div>
-                    ${item.detail ? `<div class="carte-item-desc">${escapeHtml(item.detail)}</div>` : ''}
-                  </div>
-                  <div class="carte-price-pill">
-                    ${item.format ? `<span class="carte-price-format">${escapeHtml(item.format)}</span>` : ''}
-                    <span class="carte-price-value">${escapeHtml(item.prix)}</span>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      });
-
-      sectionsWrap.innerHTML = sectionsHtml;
-    }
-
-    function showToast(msg, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      toast.className = `toast ${type}`;
-      toast.textContent = msg;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 3500);
-    }
-
-    function showCustomDialog(title, message, onConfirm) {
-      document.getElementById('dialog-title').textContent = title;
-      document.getElementById('dialog-message').textContent = message;
-      const modal = document.getElementById('modal-dialog');
-      const btnOk = document.getElementById('dialog-btn-confirm');
-      const btnCancel = document.getElementById('dialog-btn-cancel');
-
-      const cleanup = () => {
-        modal.classList.remove('active');
-        btnOk.onclick = null;
-        btnCancel.onclick = null;
+      const COMIC_LINES = {
+        pairs: "Jeu 1 — Retourne les 6 paires de la table. Une fois trouvées, résous l'énigme des chambres !",
+        wordsearch: "Jeu 2 — Glisse sur les mots cachés dans la grille 7×7, puis saisis le mot formé par les 4 lettres restantes.",
+        crossword: "Jeu 3 — Gratte le tirage, coche les lettres correspondantes sur la grille 9×9, puis trouve le mot restant.",
+        chest: "Jeu 4 — Dernière charade ! Donne ta réponse pour ouvrir la Salle des Coffres et son coffre final."
       };
 
-      btnOk.onclick = () => { cleanup(); if (onConfirm) onConfirm(); };
-      btnCancel.onclick = cleanup;
-      modal.classList.add('active');
-    }
-
-    function toggleMenu() {
-      document.getElementById('nav-menu').classList.toggle('mobile-open');
-    }
-
-    function showModule(key, linkEl) {
-      document.querySelectorAll('.module-slot').forEach(slot => slot.classList.remove('active'));
-      const target = document.getElementById(`module-${key}`);
-      if (target) {
-        target.innerHTML = localStorage.getItem(`mod_${key}`) || PAGES_HTML[key] || '';
-        target.classList.add('active');
-        if (key === 'carte') renderCarteView('ALL');
+      function setComicLine(text) {
+        const el = document.getElementById("comic-text");
+        if (el) el.textContent = text;
       }
-      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
-      if (linkEl) linkEl.classList.add('active');
-      document.getElementById('nav-menu').classList.remove('mobile-open');
-    }
 
-    function confirmAge(isAdult) {
-      if (isAdult) {
-        localStorage.setItem('age_verified', 'true');
-        document.body.classList.remove('age-restricted');
-        document.getElementById('modal-age').classList.remove('active');
-        showToast('Bienvenue au Code Bar à Saumur !', 'success');
-      } else {
-        localStorage.removeItem('age_verified');
-        showToast('Accès réservé aux personnes majeures (18+).', 'error');
+      function loadCombo() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(COMBO_KEY) || "null");
+          if (Array.isArray(parsed) && parsed.length === 4) return parsed;
+        } catch {}
+        return [null, null, null, null];
       }
-    }
 
-    function forceResetAgeSecurity() {
-      localStorage.removeItem('age_verified');
-      closeAdmin();
-      document.body.classList.add('age-restricted');
-      document.getElementById('module-age').innerHTML = localStorage.getItem('mod_age') || PAGES_HTML.age;
-      document.getElementById('modal-age').classList.add('active');
-    }
-
-    function updatePinDots() {
-      const dots = document.querySelectorAll('#pin-dots-container .pin-dot');
-      dots.forEach((dot, idx) => dot.classList.toggle('filled', idx < currentPinInput.length));
-    }
-
-    function openPinModal() {
-      currentPinInput = "";
-      updatePinDots();
-      document.getElementById('modal-pin').classList.add('active');
-    }
-
-    function closePinModal() {
-      currentPinInput = "";
-      updatePinDots();
-      document.getElementById('modal-pin').classList.remove('active');
-    }
-
-    function pressNumpad(digit) {
-      if (currentPinInput.length < 4) {
-        currentPinInput += digit;
-        updatePinDots();
-        if (currentPinInput.length === 4) checkAdminPin();
+      function saveComboDigit(index, digit) {
+        const combo = loadCombo();
+        combo[index] = digit;
+        try { localStorage.setItem(COMBO_KEY, JSON.stringify(combo)); } catch {}
+        renderCombo(combo);
       }
-    }
 
-    function clearNumpad() {
-      currentPinInput = currentPinInput.slice(0, -1);
-      updatePinDots();
-    }
-
-    function checkAdminPin() {
-      if (currentPinInput === SECRET_PIN) {
-        closePinModal();
-        openAdmin();
-        showToast('Console concepteur déverrouillée.', 'success');
-      } else {
-        showToast('Code PIN incorrect.', 'error');
-        currentPinInput = "";
-        updatePinDots();
+      function switchTab(target) {
+        document.querySelectorAll(".module-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${target}`));
+        if (COMIC_LINES[target]) setComicLine(COMIC_LINES[target]);
       }
-    }
 
-    function openAdmin() {
-      const firstBtn = document.querySelector('.admin-module-btn');
-      selectAdminCarteEditor(firstBtn);
-      document.getElementById('modal-admin').classList.add('active');
-    }
+      function renderCombo(combo = loadCombo()) {
+        document.querySelectorAll(".combo-slot").forEach((el, i) => {
+          const val = combo[i];
+          el.textContent = val ?? "·";
+          el.classList.toggle("filled", val !== null);
+        });
 
-    function closeAdmin() {
-      document.getElementById('modal-admin').classList.remove('active');
-    }
-
-    function selectAdminCarteEditor(btnEl) {
-      document.querySelectorAll('.admin-module-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      document.getElementById('admin-html-editor').style.display = 'none';
-      const panel = document.getElementById('admin-carte-visual');
-      panel.classList.add('active');
-      draftCarteData = getCarteData();
-      renderCarteEditorForm();
-    }
-
-    function buildIllustrationSelect(selectedKey, cIdx, iIdx) {
-      const options = Object.keys(CARTE_ILLUSTRATIONS).map(key => {
-        const selected = (selectedKey || 'soft') === key ? 'selected' : '';
-        return `<option value="${key}" ${selected}>${CARTE_ILLUSTRATIONS[key].label}</option>`;
-      }).join('');
-      return `<select class="editor-select" onchange="updateCarteField(${cIdx}, ${iIdx}, 'illus', this.value)">${options}</select>`;
-    }
-
-    function renderCarteEditorForm() {
-      const container = document.getElementById('carte-editor-list');
-      if (!container) return;
-
-      container.innerHTML = draftCarteData.map((cat, cIdx) => `
-        <div class="editor-cat-box">
-          <div class="editor-cat-header">
-            <input class="editor-input" style="font-weight:700; color:var(--gold-bright);" value="${escapeHtml(cat.categorie)}" placeholder="Nom de la catégorie" onchange="updateCarteCat(${cIdx}, this.value)">
-            <button class="admin-secondary-btn" style="white-space:nowrap;" onclick="addCarteItem(${cIdx})">+ Produit</button>
-            <button class="editor-del-btn" onclick="deleteCarteCat(${cIdx})" title="Supprimer catégorie">✕</button>
-          </div>
-          ${(cat.items || []).map((item, iIdx) => `
-            <div class="editor-item-row">
-              ${buildIllustrationSelect(item.illus, cIdx, iIdx)}
-              <input class="editor-input" value="${escapeHtml(item.nom)}" placeholder="Produit" onchange="updateCarteField(${cIdx}, ${iIdx}, 'nom', this.value)">
-              <input class="editor-input" value="${escapeHtml(item.detail)}" placeholder="Description" onchange="updateCarteField(${cIdx}, ${iIdx}, 'detail', this.value)">
-              <input class="editor-input" value="${escapeHtml(item.format)}" placeholder="Format (20CL)" onchange="updateCarteField(${cIdx}, ${iIdx}, 'format', this.value)">
-              <input class="editor-input" style="color:var(--gold-bright); font-weight:700;" value="${escapeHtml(item.prix)}" placeholder="Prix (4,00 €)" onchange="updateCarteField(${cIdx}, ${iIdx}, 'prix', this.value)">
-              <input class="editor-input" value="${escapeHtml(item.badge)}" placeholder="Badge (opt.)" onchange="updateCarteField(${cIdx}, ${iIdx}, 'badge', this.value)">
-              <button class="editor-del-btn" onclick="deleteCarteItem(${cIdx}, ${iIdx})" title="Supprimer produit">🗑</button>
-            </div>
-          `).join('')}
-        </div>
-      `).join('');
-    }
-
-    function updateCarteCat(cIdx, val) { draftCarteData[cIdx].categorie = val; }
-    function updateCarteField(cIdx, iIdx, field, val) { draftCarteData[cIdx].items[iIdx][field] = val; }
-
-    function addCarteCategory() {
-      draftCarteData.push({
-        categorie: "✨ Nouvelle Catégorie",
-        items: [{ illus: "soft", nom: "Nouveau produit", detail: "Description au comptoir", format: "25CL", prix: "3,50 €", badge: "", featured: false }]
-      });
-      renderCarteEditorForm();
-    }
-
-    function deleteCarteCat(cIdx) {
-      draftCarteData.splice(cIdx, 1);
-      renderCarteEditorForm();
-    }
-
-    function addCarteItem(cIdx) {
-      draftCarteData[cIdx].items.push({ illus: "soft", nom: "Nouveau produit", detail: "", format: "25CL", prix: "3,00 €", badge: "", featured: false });
-      renderCarteEditorForm();
-    }
-
-    function deleteCarteItem(cIdx, iIdx) {
-      draftCarteData[cIdx].items.splice(iIdx, 1);
-      renderCarteEditorForm();
-    }
-
-    function saveCarteVisualEditor() {
-      localStorage.setItem('codebar_carte_data', JSON.stringify(draftCarteData));
-      renderCarteView(activeCarteFilter);
-      showToast('Carte illustrée mise à jour !', 'success');
-    }
-
-    function confirmResetCarteData() {
-      showCustomDialog(
-        'Réinitialiser la Carte',
-        'Restaurer les produits et tarifs par défaut ?',
-        () => {
-          localStorage.removeItem('codebar_carte_data');
-          draftCarteData = getCarteData();
-          renderCarteEditorForm();
-          renderCarteView('ALL');
-          showToast('Carte réinitialisée aux tarifs par défaut.', 'success');
+        const isComplete = combo.every(v => v !== null);
+        if (isComplete) {
+          document.getElementById("global-bubble").textContent = `4 indices réunis (${combo.join("·")}) — Salle des Coffres prête !`;
+          if (!vaultOpenedOnce) {
+            vaultOpenedOnce = true;
+            setTimeout(() => openVaultRoom(), 750);
+          }
+        } else {
+          vaultOpenedOnce = false;
         }
-      );
-    }
+      }
 
-    function copyCarteConfigForGithub() {
-      const codeBlock = `const DEFAULT_CARTE_DATA = ${JSON.stringify(draftCarteData, null, 2)};`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(codeBlock).then(() => {
-          showToast('Bloc DEFAULT_CARTE_DATA copié ! Colle-le dans index.html sur GitHub.', 'success');
-        }).catch(() => {
-          showToast('Copie automatique bloquée par le navigateur.', 'error');
+      // Intro cinématique Canvas
+      const introCanvas = document.getElementById("intro-canvas");
+      const introCtx = introCanvas.getContext("2d");
+      const introStart = performance.now();
+
+      function renderIntro(now) {
+        if (introDismissed) return;
+        const dpr = Math.min(2, devicePixelRatio || 1);
+        const w = introCanvas.clientWidth || innerWidth;
+        const h = introCanvas.clientHeight || innerHeight;
+        if (introCanvas.width !== w * dpr || introCanvas.height !== h * dpr) {
+          introCanvas.width = w * dpr;
+          introCanvas.height = h * dpr;
+        }
+        introCtx.save();
+        introCtx.scale(dpr, dpr);
+        const t = (now - introStart) / 1000;
+        introCtx.fillStyle = "#070605";
+        introCtx.fillRect(0, 0, w, h);
+
+        const beamX = w * (0.5 + Math.sin(t * 0.55) * 0.14);
+        const grad = introCtx.createRadialGradient(beamX, h * 0.34, 10, beamX, h * 0.42, Math.max(w, h) * 0.65);
+        grad.addColorStop(0, "rgba(212, 168, 87, 0.24)");
+        grad.addColorStop(0.55, "rgba(198, 120, 86, 0.08)");
+        grad.addColorStop(1, "rgba(7, 6, 5, 0)");
+        introCtx.fillStyle = grad;
+        introCtx.fillRect(0, 0, w, h);
+
+        for (let i = 0; i < 24; i++) {
+          const px = ((i * 97 + t * 18) % (w + 40)) - 20;
+          const py = h - ((i * 53 + t * (14 + (i % 5) * 3)) % (h + 40));
+          introCtx.fillStyle = `rgba(212, 168, 87, ${0.15 + (i % 4) * 0.08})`;
+          introCtx.beginPath();
+          introCtx.arc(px, py, 1.4 + (i % 2), 0, Math.PI * 2);
+          introCtx.fill();
+        }
+        introCtx.restore();
+        introRaf = requestAnimationFrame(renderIntro);
+      }
+      introRaf = requestAnimationFrame(renderIntro);
+
+      function dismissIntro() {
+        if (introDismissed) return;
+        introDismissed = true;
+        cancelAnimationFrame(introRaf);
+        document.getElementById("qr-intro").classList.add("hidden");
+        document.body.classList.remove("cinema-active");
+      }
+      document.getElementById("enter-btn").addEventListener("click", dismissIntro);
+
+      // Cinématique Salle des Coffres
+      const vaultCanvas = document.getElementById("vault-canvas");
+      const vaultCtx = vaultCanvas.getContext("2d");
+      let vaultStart = performance.now();
+
+      function startVaultCinematics() {
+        cancelAnimationFrame(vaultRaf);
+        vaultStart = performance.now();
+        const loop = (now) => {
+          const modal = document.getElementById("vault-modal");
+          if (!modal.classList.contains("open")) return;
+          const dpr = Math.min(2, devicePixelRatio || 1);
+          const w = vaultCanvas.clientWidth || 360;
+          const h = vaultCanvas.clientHeight || 146;
+          if (vaultCanvas.width !== w * dpr || vaultCanvas.height !== h * dpr) {
+            vaultCanvas.width = w * dpr;
+            vaultCanvas.height = h * dpr;
+          }
+          vaultCtx.save();
+          vaultCtx.scale(dpr, dpr);
+          const t = (now - vaultStart) / 1000;
+
+          vaultCtx.fillStyle = "#080706";
+          vaultCtx.fillRect(0, 0, w, h);
+
+          const glow = vaultCtx.createRadialGradient(w / 2, h / 2, 8, w / 2, h / 2, w * 0.55);
+          glow.addColorStop(0, vaultUnlocked ? "rgba(94, 194, 150, 0.34)" : "rgba(212, 168, 87, 0.25)");
+          glow.addColorStop(1, "rgba(8, 7, 6, 0)");
+          vaultCtx.fillStyle = glow;
+          vaultCtx.fillRect(0, 0, w, h);
+
+          const openProgress = vaultUnlocked ? Math.min(1, t / 1.45) : 0.14;
+          const eased = 1 - Math.pow(1 - openProgress, 3);
+          const doorW = (w / 2) * (1 - eased * 0.78);
+
+          vaultCtx.fillStyle = "#241d17";
+          vaultCtx.fillRect(0, 0, doorW, h);
+          vaultCtx.fillRect(w - doorW, 0, doorW, h);
+
+          vaultCtx.strokeStyle = "rgba(212, 168, 87, 0.75)";
+          vaultCtx.lineWidth = 2;
+          vaultCtx.strokeRect(2, 2, Math.max(0, doorW - 4), h - 4);
+          vaultCtx.strokeRect(w - doorW + 2, 2, Math.max(0, doorW - 4), h - 4);
+
+          vaultCtx.fillStyle = vaultUnlocked ? "#5ec296" : "#d4a857";
+          vaultCtx.font = "700 11px 'IBM Plex Mono', monospace";
+          vaultCtx.textAlign = "center";
+          vaultCtx.fillText(vaultUnlocked ? "COFFRE OUVERT · 2714" : "SAISIE DE COMBINAISON", w / 2, h / 2 + 4);
+
+          vaultCtx.restore();
+          vaultRaf = requestAnimationFrame(loop);
+        };
+        vaultRaf = requestAnimationFrame(loop);
+      }
+
+      function syncVaultInputsFromCombo() {
+        const combo = loadCombo();
+        for (let i = 0; i < 4; i++) {
+          const inp = document.getElementById(`vd-${i}`);
+          if (inp && !inp.value && combo[i]) inp.value = combo[i];
+        }
+      }
+
+      function openVaultRoom() {
+        const modal = document.getElementById("vault-modal");
+        modal.classList.add("open");
+        document.body.classList.add("cinema-active");
+        syncVaultInputsFromCombo();
+        startVaultCinematics();
+        spawnSparks(innerWidth / 2, innerHeight / 2, "#d4a857", 65);
+      }
+
+      document.getElementById("vault-close").addEventListener("click", () => {
+        document.getElementById("vault-modal").classList.remove("open");
+        document.body.classList.remove("cinema-active");
+      });
+
+      for (let i = 0; i < 4; i++) {
+        const inp = document.getElementById(`vd-${i}`);
+        inp.addEventListener("input", () => {
+          inp.value = inp.value.replace(/[^0-9]/g, "").slice(0, 1);
+          if (inp.value && i < 3) document.getElementById(`vd-${i + 1}`).focus();
+        });
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && !inp.value && i > 0) document.getElementById(`vd-${i - 1}`).focus();
         });
       }
-    }
 
-    function selectAdminModule(key, btnEl) {
-      currentAdminKey = key;
-      document.querySelectorAll('.admin-module-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      document.getElementById('admin-carte-visual').classList.remove('active');
-      document.getElementById('admin-html-editor').style.display = 'block';
-      document.getElementById('admin-code-input').value = localStorage.getItem(`mod_${key}`) || PAGES_HTML[key] || '';
-    }
+      document.getElementById("vault-unlock-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = [0, 1, 2, 3].map(i => (document.getElementById(`vd-${i}`).value || "").trim()).join("");
+        const statusEl = document.getElementById("vault-status");
+        const cardEl = document.getElementById("vault-card");
 
-    function saveModule() {
-      const code = document.getElementById('admin-code-input').value;
-      localStorage.setItem(`mod_${currentAdminKey}`, code);
-      if (currentAdminKey === 'age') {
-        document.getElementById('module-age').innerHTML = code;
-      } else {
-        const slot = document.getElementById(`module-${currentAdminKey}`);
-        if (slot) slot.innerHTML = code;
-        if (currentAdminKey === 'carte') renderCarteView('ALL');
-      }
-      showToast(`Module "${currentAdminKey}" publié.`, 'success');
-    }
-
-    function confirmResetModule() {
-      showCustomDialog(
-        'Réinitialiser le module',
-        `Restaurer le contenu d'origine pour "${currentAdminKey}" ?`,
-        () => {
-          localStorage.removeItem(`mod_${currentAdminKey}`);
-          const def = PAGES_HTML[currentAdminKey] || '';
-          document.getElementById('admin-code-input').value = def;
-          if (currentAdminKey === 'age') {
-            document.getElementById('module-age').innerHTML = def;
-          } else {
-            const slot = document.getElementById(`module-${currentAdminKey}`);
-            if (slot) slot.innerHTML = def;
-            if (currentAdminKey === 'carte') renderCarteView('ALL');
-          }
-          showToast(`Module "${currentAdminKey}" réinitialisé.`, 'success');
+        if (entered === VAULT_CODE) {
+          vaultUnlocked = true;
+          startVaultCinematics();
+          document.getElementById("voucher-card").classList.add("open");
+          document.getElementById("vault-instruction").textContent = "Combinaison acceptée — le coffre s'est ouvert.";
+          statusEl.textContent = "Bon cadeau déverrouillé.";
+          statusEl.className = "status ok";
+          pigMood("happy", "BRAVO!");
+          setComicLine("Coffre ouvert ! Profitez de votre bon cadeau « À Copains Comme Cochons ».");
+          spawnSparks(innerWidth / 2, innerHeight / 2, "#d4a857", 90);
+        } else {
+          cardEl.classList.remove("shake");
+          void cardEl.offsetWidth;
+          cardEl.classList.add("shake");
+          statusEl.textContent = "Combinaison incorrecte.";
+          statusEl.className = "status err";
+          pigMood("alert", "ERR!");
         }
-      );
-    }
+      });
 
-    /* Initialisation au chargement */
-    Object.keys(PAGES_HTML).forEach(key => {
-      if (key !== 'age') {
-        const el = document.getElementById(`module-${key}`);
-        if (el) el.innerHTML = localStorage.getItem(`mod_${key}`) || PAGES_HTML[key];
-      }
-    });
-    renderCarteView('ALL');
+      document.getElementById("reset-combo-btn").addEventListener("click", () => {
+        try { localStorage.removeItem(COMBO_KEY); } catch {}
+        vaultUnlocked = false;
+        document.getElementById("voucher-card").classList.remove("open");
+        document.getElementById("vault-status").textContent = "";
+        [0, 1, 2, 3].forEach(i => { document.getElementById(`vd-${i}`).value = ""; });
+        document.getElementById("vault-modal").classList.remove("open");
+        document.body.classList.remove("cinema-active");
+        renderCombo([null, null, null, null]);
+        switchTab("pairs");
+        pigMood("alert", "RESET");
+        document.getElementById("global-bubble").textContent = "Progression réinitialisée à l'étape 01.";
+      });
 
-    document.getElementById('module-age').innerHTML = localStorage.getItem('mod_age') || PAGES_HTML.age;
+      // =====================================================================
+      // MODULE 01 : JEU DES PAIRES (Slot 0 -> "2" => Module 02)
+      // =====================================================================
+      (() => {
+        const PAIRS = [
+          { id: "PIG_XMAS", code: "NOËL" },
+          { id: "MENU",     code: "MENU" },
+          { id: "TREE",     code: "SAPIN" },
+          { id: "ROAST",    code: "RÔTI" },
+          { id: "LOG",      code: "BÛCHE" },
+          { id: "CANDLE",   code: "TABLE" }
+        ];
+        let deck = [], flipped = [], matched = new Set(), moves = 0, lock = false, riddleUnlocked = false;
 
-    if (localStorage.getItem('age_verified') === 'true') {
-      document.body.classList.remove('age-restricted');
-    } else {
-      document.getElementById('modal-age').classList.add('active');
-    }
+        function art(id) {
+          if (id === "PIG_XMAS") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><path d="M13 18 L24 7 L35 18 Z" fill="#d4a857" fill-opacity="0.3" stroke="#d4a857" stroke-width="1.8"/><circle cx="24" cy="29" r="12" stroke="#f4ece1" stroke-width="1.8"/><circle cx="20" cy="27" r="1.6" fill="#d4a857"/><circle cx="28" cy="27" r="1.6" fill="#d4a857"/></svg>`;
+          if (id === "MENU") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="13" stroke="#d4a857" stroke-width="1.8"/><path d="M13 15 V33 M35 15 V33" stroke="#f4ece1" stroke-width="1.8"/></svg>`;
+          if (id === "TREE") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><path d="M24 8 L13 23 H35 Z M24 18 L10 35 H38 Z" stroke="#5ec296" stroke-width="1.8"/></svg>`;
+          if (id === "ROAST") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><ellipse cx="22" cy="26" rx="11" ry="8" stroke="#d4a857" stroke-width="1.8"/><path d="M32 22 L40 16" stroke="#f4ece1" stroke-width="2"/></svg>`;
+          if (id === "LOG") return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><rect x="10" y="20" width="28" height="13" rx="6.5" stroke="#d4a857" stroke-width="1.8"/></svg>`;
+          return `<svg class="card-art" viewBox="0 0 48 48" fill="none"><rect x="20" y="19" width="8" height="17" rx="2" stroke="#d4a857" stroke-width="1.8"/><line x1="13" y1="38" x2="35" y2="38" stroke="#f4ece1" stroke-width="2"/></svg>`;
+        }
+
+        function setStatus(msg, cls = "") {
+          const s = document.getElementById("pairs-status");
+          s.textContent = msg; s.className = `status ${cls}`;
+        }
+
+        function render() {
+          document.getElementById("pairs-txt").textContent = `${matched.size / 2}/${PAIRS.length}`;
+          document.getElementById("pairs-moves").textContent = `${moves} coups`;
+          document.getElementById("pairs-scan").style.width = `${(matched.size / 2 / PAIRS.length) * 100}%`;
+          const grid = document.getElementById("pairs-grid");
+          grid.innerHTML = deck.map(card => {
+            const cls = ["card-tile", flipped.includes(card.uid) ? "flipped" : "", matched.has(card.uid) ? "matched" : ""].filter(Boolean).join(" ");
+            return `<button type="button" class="${cls}" data-uid="${card.uid}"><div class="card-face card-back">2714</div><div class="card-face card-front">${art(card.pairId)}<span class="card-code">${card.code}</span></div></button>`;
+          }).join("");
+
+          grid.querySelectorAll(".card-tile").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+              if (lock) return;
+              const uid = btn.dataset.uid;
+              if (matched.has(uid) || flipped.includes(uid)) return;
+              flipped.push(uid); render();
+              if (flipped.length < 2) return;
+              moves += 1;
+              const [a, b] = flipped.map(id => deck.find(c => c.uid === id));
+              if (a.pairId === b.pairId) {
+                matched.add(a.uid); matched.add(b.uid); flipped = [];
+                pigMood("happy", "OINK!");
+                spawnSparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, "#5ec296", 16);
+                setStatus(`Paire ${a.code} trouvée.`);
+                render();
+                if (matched.size === deck.length) {
+                  riddleUnlocked = true;
+                  document.getElementById("pairs-riddle-box").classList.add("open");
+                  setStatus("Toutes les paires sont trouvées — résous l'énigme.", "ok");
+                }
+              } else {
+                lock = true; pigMood("alert", "NOPE!"); setStatus("Pas la même paire.", "err");
+                setTimeout(() => { flipped = []; lock = false; render(); }, 650);
+              }
+            });
+          });
+        }
+
+        function shuffle() {
+          deck = [];
+          PAIRS.forEach(p => { deck.push({ uid: `${p.id}-a`, ...p }, { uid: `${p.id}-b`, ...p }); });
+          for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+          flipped = []; matched.clear(); moves = 0; lock = false; riddleUnlocked = false;
+          document.getElementById("pairs-riddle-box").classList.remove("open");
+          setStatus(""); render();
+        }
+
+        document.getElementById("pairs-restart").addEventListener("click", shuffle);
+        document.getElementById("pairs-submit").addEventListener("click", (e) => {
+          if (!riddleUnlocked) { pigMood("alert", "PAIRES!"); return setStatus("Trouve d'abord les 6 paires.", "err"); }
+          const raw = (document.getElementById("pairs-ans").value || "").trim().toUpperCase();
+          if (raw === "2" || raw === "DEUX") {
+            saveComboDigit(0, "2");
+            pigMood("happy", "GG!");
+            spawnSparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, "#d4a857", 36);
+            setStatus("Chiffre 2 validé → Passage aux Mots Mêlés.", "ok");
+            setTimeout(() => switchTab("wordsearch"), 650);
+          } else {
+            pigMood("alert", "ERR!"); setStatus("Réponse incorrecte.", "err");
+          }
+        });
+        shuffle();
+      })();
+
+      // =====================================================================
+      // MODULE 02 : MOTS MÊLÉS 7x7 (Slot 1 -> "7" => Module 03)
+      // =====================================================================
+      (() => {
+        const SIZE = 7;
+        const LEFTOVER_SPECS = [{ r: 0, c: 5 }, { r: 2, c: 3 }, { r: 5, c: 0 }, { r: 6, c: 5 }];
+        const GRID = [
+          ["C","O","D","E","M","S","R"],
+          ["H","E","O","E","A","E","S"],
+          ["A","P","N","E","G","T","U"],
+          ["T","P","L","A","I","R","E"],
+          ["S","A","G","U","E","I","L"],
+          ["P","N","H","O","T","E","L"],
+          ["E","T","U","D","E","T","E"]
+        ];
+        const WORDS = [
+          { word: "CODE", cells: [[0,0],[0,1],[0,2],[0,3]] },
+          { word: "NEM", cells: [[2,2],[1,3],[0,4]] },
+          { word: "MAGIE", cells: [[0,4],[1,4],[2,4],[3,4],[4,4]] },
+          { word: "ENGAGER", cells: [[6,0],[5,1],[4,2],[3,3],[2,4],[1,5],[0,6]] },
+          { word: "DON", cells: [[0,2],[1,2],[2,2]] },
+          { word: "CHATS", cells: [[0,0],[1,0],[2,0],[3,0],[4,0]] },
+          { word: "PLAIRE", cells: [[3,1],[3,2],[3,3],[3,4],[3,5],[3,6]] },
+          { word: "ELLE", cells: [[3,6],[4,6],[5,6],[6,6]] },
+          { word: "ETUDE", cells: [[6,0],[6,1],[6,2],[6,3],[6,4]] },
+          { word: "HOTEL", cells: [[5,2],[5,3],[5,4],[5,5],[5,6]] },
+          { word: "HUIT", cells: [[5,2],[4,3],[3,4],[2,5]] },
+          { word: "SUE", cells: [[1,6],[2,6],[3,6]] },
+          { word: "TIE", cells: [[5,4],[4,5],[3,6]] },
+          { word: "NAPPE", cells: [[5,1],[4,1],[3,1],[2,1],[1,1]] }
+        ];
+        const foundWords = new Set(), foundCells = new Set();
+        let hintCells = new Set(), hintTimer = null, dragStart = null, tapAnchor = null, currentLine = [];
+
+        function setStatus(msg, cls = "") {
+          const s = document.getElementById("ws-status");
+          s.textContent = msg; s.className = `status ${cls}`;
+        }
+
+        function computeLine(a, b) {
+          const dr = b[0] - a[0], dc = b[1] - a[1];
+          if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) return [a];
+          const steps = Math.max(Math.abs(dr), Math.abs(dc));
+          const sr = steps ? dr / steps : 0, sc = steps ? dc / steps : 0;
+          return Array.from({ length: steps + 1 }, (_, i) => [a[0] + sr * i, a[1] + sc * i]);
+        }
+
+        function commitLine(line, e) {
+          if (!line.length) return;
+          const seq = line.map(([r, c]) => GRID[r][c]).join("");
+          const rev = [...seq].reverse().join("");
+          const keyLine = line.map(([r, c]) => `${r},${c}`).join("|");
+          const match = WORDS.find(w => {
+            if (foundWords.has(w.word)) return false;
+            const wk = w.cells.map(([r, c]) => `${r},${c}`).join("|");
+            const wr = [...w.cells].reverse().map(([r, c]) => `${r},${c}`).join("|");
+            return keyLine === wk || keyLine === wr || seq === w.word || rev === w.word;
+          });
+          if (match) {
+            foundWords.add(match.word);
+            match.cells.forEach(([r, c]) => foundCells.add(`${r},${c}`));
+            pigMood("happy", "OINK!");
+            spawnSparks(e?.clientX || innerWidth / 2, e?.clientY || innerHeight / 2, "#5ec296", 16);
+            setStatus(`Mot ${match.word} barré.`);
+          } else if (line.length > 1) {
+            pigMood("alert", "NOPE!"); setStatus(`${seq} n'est pas dans la liste.`, "err");
+          }
+        }
+
+        function render() {
+          const rem = 49 - foundCells.size;
+          document.getElementById("ws-words-txt").textContent = `${foundWords.size}/${WORDS.length}`;
+          document.getElementById("ws-rem-txt").textContent = `${rem}`;
+          document.getElementById("ws-leftover-txt").textContent = `${rem} cases`;
+          document.getElementById("ws-scan").style.width = `${(foundWords.size / WORDS.length) * 100}%`;
+
+          const wl = document.getElementById("ws-words-list");
+          wl.innerHTML = WORDS.map(w => `<span class="w-tag ${foundWords.has(w.word) ? "found" : ""}" data-word="${w.word}">${w.word}</span>`).join("");
+          wl.querySelectorAll(".w-tag").forEach(tag => tag.addEventListener("click", () => {
+            const w = WORDS.find(item => item.word === tag.dataset.word);
+            if (!w) return;
+            hintCells = new Set(w.cells.map(([r, c]) => `${r},${c}`));
+            clearTimeout(hintTimer);
+            hintTimer = setTimeout(() => { hintCells.clear(); render(); }, 2200);
+            render();
+          }));
+
+          const selSet = new Set(currentLine.map(([r, c]) => `${r},${c}`));
+          const gridEl = document.getElementById("ws-grid");
+          let html = "";
+          for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+            const k = `${r},${c}`;
+            const isAnchor = tapAnchor && tapAnchor[0] === r && tapAnchor[1] === c;
+            const cls = ["m-cell", foundCells.has(k) ? "found" : "", (selSet.has(k) || isAnchor) ? "sel" : "", hintCells.has(k) ? "hint-hit" : ""].filter(Boolean).join(" ");
+            html += `<div class="${cls}" data-r="${r}" data-c="${c}">${GRID[r][c]}</div>`;
+          }
+          gridEl.innerHTML = html;
+
+          gridEl.querySelectorAll(".m-cell").forEach(el => {
+            el.onpointerdown = e => {
+              e.preventDefault();
+              const pos = [Number(el.dataset.r), Number(el.dataset.c)];
+              dragStart = pos; currentLine = [pos];
+              try { el.setPointerCapture?.(e.pointerId); } catch {}
+              render();
+            };
+            el.onpointerenter = () => {
+              if (!dragStart) return;
+              currentLine = computeLine(dragStart, [Number(el.dataset.r), Number(el.dataset.c)]);
+              render();
+            };
+            el.onpointerup = e => {
+              if (!dragStart) return;
+              const target = [Number(el.dataset.r), Number(el.dataset.c)];
+              const line = currentLine;
+              const single = dragStart[0] === target[0] && dragStart[1] === target[1];
+              dragStart = null; currentLine = [];
+              if (single) {
+                if (!tapAnchor) { tapAnchor = target; setStatus("Sélectionne la case de fin."); }
+                else { commitLine(computeLine(tapAnchor, target), e); tapAnchor = null; }
+              } else { tapAnchor = null; commitLine(line, e); }
+              render();
+            };
+          });
+        }
+
+        document.getElementById("ws-reset").addEventListener("click", () => { foundWords.clear(); foundCells.clear(); hintCells.clear(); setStatus(""); render(); });
+        document.getElementById("ws-submit").addEventListener("click", (e) => {
+          const v = (document.getElementById("ws-ans").value || "").trim().toUpperCase();
+          const sept = LEFTOVER_SPECS.map(s => GRID[s.r][s.c]).join("");
+          if (v === "SEPT" && sept === "SEPT") {
+            saveComboDigit(1, "7");
+            pigMood("happy", "GG!");
+            spawnSparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, "#d4a857", 40);
+            setStatus("SEPT validé → Chiffre 7 enregistré.", "ok");
+            setTimeout(() => switchTab("crossword"), 650);
+          } else { pigMood("alert", "ERR!"); setStatus("Mot final incorrect.", "err"); }
+        });
+        render();
+      })();
+
+      // =====================================================================
+      // MODULE 03 : MOTS CROISÉS 9x9 (Slot 2 -> "1" => Module 04)
+      // =====================================================================
+      (() => {
+        const MYSTERY = ["T","A","B","L","E","S","O","R","C","P","G","I","X","V"];
+        const GRID = [
+          "TABLES###",
+          "A#O#TERRE",
+          "C#L##R###",
+          "L#SEPT#UN",
+          "E###E#G##",
+          "SIX#T#AIL",
+          "###LIVRE#",
+          "#PLAT#E#A",
+          "###C##RAS"
+        ];
+        const scratched = new Set(), checked = new Set();
+
+        function setStatus(msg, cls = "") {
+          const s = document.getElementById("cw-status");
+          s.textContent = msg; s.className = `status ${cls}`;
+        }
+
+        function render() {
+          const pool = new Set([...scratched].map(i => MYSTERY[i]));
+          document.getElementById("cw-pool-txt").textContent = `${scratched.size}/14`;
+          document.getElementById("cw-chk-txt").textContent = `${checked.size} ✓`;
+          document.getElementById("cw-scan").style.width = `${Math.min(100, (scratched.size / 14) * 50 + (checked.size ? 50 : 0))}%`;
+
+          const drawEl = document.getElementById("cw-draw");
+          drawEl.innerHTML = MYSTERY.map((ch, i) => `<div class="d-cell ${scratched.has(i) ? "" : "foil"}" data-i="${i}">${ch}</div>`).join("");
+
+          const gridEl = document.getElementById("cw-grid");
+          let html = "";
+          for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
+            const ch = GRID[r][c], k = `${r},${c}`;
+            if (ch === "#") { html += `<div class="g-cell wall"></div>`; continue; }
+            html += `<div class="g-cell ${checked.has(k) ? "chk" : ""}" data-k="${k}" data-ch="${ch}">${ch}</div>`;
+          }
+          gridEl.innerHTML = html;
+
+          const scratchAt = (i, e) => {
+            if (scratched.has(i)) return;
+            scratched.add(i); pigMood("happy", "SNORT!");
+            spawnSparks(e?.clientX || innerWidth / 2, e?.clientY || innerHeight / 2, "#d4a857", 12);
+            render();
+          };
+          drawEl.querySelectorAll(".d-cell").forEach(el => el.addEventListener("click", e => scratchAt(Number(el.dataset.i), e)));
+          drawEl.onpointermove = e => {
+            if (e.buttons !== 1 && e.pointerType === "mouse") return;
+            const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest(".d-cell.foil");
+            if (hit) scratchAt(Number(hit.dataset.i), e);
+          };
+
+          gridEl.querySelectorAll(".g-cell:not(.wall)").forEach(el => el.addEventListener("click", e => {
+            const k = el.dataset.k, ch = el.dataset.ch;
+            if (!pool.has(ch) && !checked.has(k)) { pigMood("alert", "NOPE!"); return setStatus(`${ch} absent du tirage.`, "err"); }
+            checked.has(k) ? checked.delete(k) : checked.add(k);
+            pigMood("happy", "OINK!"); setStatus(""); render();
+          }));
+        }
+
+        document.getElementById("cw-clear-chk").addEventListener("click", () => { checked.clear(); setStatus(""); render(); });
+        document.getElementById("cw-auto").addEventListener("click", () => {
+          const pool = new Set([...scratched].map(i => MYSTERY[i]));
+          if (!pool.size) { pigMood("alert", "SCAN!"); return setStatus("Gratte d'abord des lettres.", "err"); }
+          for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) { const ch = GRID[r][c]; if (ch !== "#" && pool.has(ch)) checked.add(`${r},${c}`); }
+          pigMood("happy", "LOCK!"); setStatus(""); render();
+        });
+        document.getElementById("cw-submit").addEventListener("click", (e) => {
+          const v = (document.getElementById("cw-ans").value || "").trim().toUpperCase();
+          if (v === "UN") {
+            saveComboDigit(2, "1");
+            pigMood("happy", "GG!");
+            spawnSparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, "#d4a857", 40);
+            setStatus("Chiffre 1 validé → Dernière charade.", "ok");
+            setTimeout(() => switchTab("chest"), 650);
+          } else { pigMood("alert", "ERR!"); setStatus("Mot restant incorrect.", "err"); }
+        });
+        render();
+      })();
+
+      // =====================================================================
+      // MODULE 04 : CHARADE FINALE (Slot 3 -> "4" => Salle des Coffres)
+      // =====================================================================
+      (() => {
+        document.getElementById("chest-hint-btn").addEventListener("click", () => {
+          document.getElementById("chest-hint-txt").textContent = "Troie (3) + plus (1) + Ain → fais le compte : 4.";
+          setComicLine("Indice : Troie + plus + Ain… fais l'addition !");
+        });
+        document.getElementById("chest-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const raw = (document.getElementById("chest-ans").value || "").trim().toUpperCase();
+          const status = document.getElementById("chest-status");
+          if (raw === "4" || raw === "QUATRE") {
+            saveComboDigit(3, "4");
+            pigMood("happy", "GG!");
+            spawnSparks(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, "#d4a857", 60);
+            setComicLine("Bien joué ! La Salle des Coffres s'ouvre — entre la combinaison sur le coffre !");
+            status.textContent = "Charade résolue → Ouverture de la Salle des Coffres !";
+            status.className = "status ok";
+          } else {
+            pigMood("alert", "ERR!");
+            setComicLine("Pas tout à fait… relis bien les trois morceaux de la charade.");
+            status.textContent = "Réponse incorrecte pour la charade.";
+            status.className = "status err";
+          }
+        });
+      })();
+
+      renderCombo();
+    })();
   </script>
 </body>
 </html>
